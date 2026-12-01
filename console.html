@@ -56,6 +56,7 @@
   .item span { font-size: 13px; color: var(--muted); }
   .badge { display: inline-block; font-size: 11px; padding: 1px 8px; border-radius: 9px; background: var(--soft); color: var(--muted); }
   .badge.received { background: var(--gold); color: #2E2305; }
+  .badge.pending_payment { background: var(--soft); color: var(--muted); border: 1px dashed var(--muted); }
   .badge.confirmed { background: var(--ok); color: #fff; }
   .badge.failed { background: var(--no); color: #fff; }
   .badge.hold { background: var(--hold); color: #2E2305; }
@@ -151,6 +152,7 @@
           <option value="change_requested">변경 요청</option>
         <option value="cancel_requested">취소 요청</option>
           <option value="confirmed">확정됨</option>
+          <option value="pending_payment">결제 대기(미결제)</option>
           <option value="test">테스트 건</option>
           <option value="all">전체</option>
         </select>

@@ -431,6 +431,7 @@
 </main>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
+<script src="https://pay.nicepay.co.kr/v1/js/"></script>
 <script>
 (function () {
   "use strict";
@@ -548,6 +549,7 @@
       connOff: "未接続 — プレビューのみ動作します", connOn: "接続済み — リクエストが保存されます",
       errVenue: "地図リンク・店名・電話番号のいずれかを入力してください。", errSlot: "希望日時を1つ以上入力してください。",
       errAgree: "AI通話への同意が必要です。",
+      payOpening: "決済画面を開いています…", payFail: "お支払いが完了しませんでした。カードは請求されていません。もう一度お試しください。",
       saving: "送信中…", saved: "送信しました。照会コード ",
       failed: "送信に失敗しました: ", offline: "未接続のため保存されていません。入力内容のみ作成しました。",
       footer: "パスポート番号やクレジットカード情報はお預かりしません。"
@@ -663,6 +665,7 @@
       connOff: "未連線 — 僅能預覽", connOn: "已連線 — 委託將會儲存",
       errVenue: "請填寫地圖連結、店名或電話號碼其中一項。", errSlot: "請至少填寫一個希望時間。",
       errAgree: "需要同意AI致電。",
+      payOpening: "正在開啟付款畫面…", payFail: "付款未完成，卡片沒有被扣款。請再試一次。",
       saving: "傳送中…", saved: "已送出。查詢碼 ",
       failed: "送出失敗: ", offline: "未連線，尚未儲存，僅建立了資料。",
       footer: "我們不會收集護照號碼或信用卡資訊。"
@@ -778,6 +781,7 @@
       connOff: "未连接 — 仅能预览", connOn: "已连接 — 委托将被保存",
       errVenue: "请填写地图链接、店名或电话号码中的一项。", errSlot: "请至少填写一个希望时间。",
       errAgree: "需要同意AI致电。",
+      payOpening: "正在打开付款页面…", payFail: "付款未完成，银行卡未被扣款。请再试一次。",
       saving: "提交中…", saved: "已提交。查询码 ",
       failed: "提交失败: ", offline: "未连接，尚未保存，仅创建了数据。",
       footer: "我们不会收集护照号码或信用卡信息。"
@@ -893,6 +897,7 @@
       connOff: "Not connected — preview only", connOn: "Connected — requests are saved",
       errVenue: "Please enter a map link, the restaurant name, or its phone number.", errSlot: "Please enter at least one preferred time.",
       errAgree: "Please agree to the AI call.",
+      payOpening: "Opening the payment window…", payFail: "Payment was not completed and your card was not charged. Please try again.",
       saving: "Sending…", saved: "Sent. Your lookup code is ",
       failed: "Could not send: ", offline: "Not connected, so nothing was saved. Data structure only.",
       footer: "We never collect passport numbers or card details."
@@ -1008,6 +1013,7 @@
       connOff: "연결 전 — 미리보기만 동작", connOn: "연결됨 — 요청이 저장됩니다",
       errVenue: "지도 링크, 식당 이름, 전화번호 중 하나를 입력해 주세요.", errSlot: "희망 일시를 최소 1개 입력해 주세요.",
       errAgree: "AI 통화 동의가 필요합니다.",
+      payOpening: "결제창을 여는 중…", payFail: "결제가 완료되지 않았습니다. 카드에 청구되지 않았으니 다시 시도해 주세요.",
       saving: "저장 중…", saved: "접수 완료. 조회 코드 ",
       failed: "저장 실패: ", offline: "연결 전입니다. 저장되지 않았고 데이터 구조만 만들었습니다.",
       footer: "여권번호나 카드 정보는 수집하지 않습니다."
@@ -1599,6 +1605,47 @@
     };
   }
 
+  /* ---------- 카드 결제 (나이스페이) ---------- */
+  var pendingPay = null;   // 저장은 끝났고 결제가 남은 요청
+  var NP_LANG = { ko: "KO", "zh-TW": "CN", "zh-CN": "CN" };
+
+  function payFailed() {
+    toast("err", t("payFail"));
+    $("pay").disabled = !$("ok").checked;
+  }
+
+  function startPay() {
+    if (!pendingPay) return;
+    if (!window.AUTHNICE) { payFailed(); return; }
+    toast("info", t("payOpening"));
+    freshToken().then(function () {
+      return fetch(cfg.url + "/functions/v1/nicepay-order", {
+        method: "POST",
+        headers: { "apikey": cfg.key, "Authorization": "Bearer " + (authToken || cfg.key),
+                   "Content-Type": "application/json" },
+        body: JSON.stringify({ request_id: pendingPay.request, plan: pendingPay.plan, lang: lang })
+      });
+    })
+      .then(function (r) { return r.json(); })
+      .then(function (o) {
+        if (!o || !o.ok) throw new Error((o && o.msg) || "order");
+        $("toast").style.display = "none";
+        AUTHNICE.requestPay({
+          clientId: o.clientId,
+          method: "card",
+          orderId: o.orderId,
+          amount: o.amount,
+          goodsName: o.goodsName,
+          buyerEmail: pendingPay.email || "",
+          buyerName: (pendingPay.name || "").slice(0, 10),
+          language: NP_LANG[lang] || "EN",
+          returnUrl: cfg.url + "/functions/v1/nicepay-approve",
+          fnError: function () { payFailed(); }
+        });
+      })
+      .catch(function () { payFailed(); });
+  }
+
   function toast(kind, msg) {
     var el = $("toast");
     el.className = "toast " + kind;
@@ -1607,6 +1654,8 @@
   }
 
   $("pay").addEventListener("click", function () {
+    // 이미 저장했고 결제만 남은 요청이면 결제창만 다시 연다
+    if (pendingPay) { $("pay").disabled = true; startPay(); return; }
     var d = collect();
     if (d.venue.phone === null) { toast("err", t("errPhone")); $("vphone").focus(); return; }
     if (!d.venue.name && !d.venue.link && !d.venue.phone) { toast("err", t("errVenue")); return; }
@@ -1627,6 +1676,10 @@
 
     $("pay").disabled = true;
     toast("info", t("saving"));
+
+    // 패스로 처리하지 않는 요청은 결제가 끝나야 운영자 대기열에 들어간다
+    var needPay = !(useCredit && myCredit);
+    d.request.status = needPay ? "pending_payment" : "received";
 
     var ids = { customer: uuid() };
     d.customer.id = ids.customer;
@@ -1665,10 +1718,9 @@
         // 패스 처리는 서버 함수가 본인 확인 후 수행한다 (브라우저는 횟수를 직접 고칠 수 없다)
         if (authToken) {
           var fn = null, arg = null;
+          // 3회 패스는 결제 승인 후 서버(nicepay-approve)가 지급한다
           if (useCredit && myCredit) {
             fn = "use_credit"; arg = { p_request_id: ids.request };
-          } else if (plan === "pass3") {
-            fn = "buy_pass"; arg = { p_request_id: ids.request, p_count: 3, p_price: PRICE.pass3 };
           }
           if (fn) {
             fetch(cfg.url + "/rest/v1/rpc/" + fn, {
@@ -1692,7 +1744,7 @@
       .then(function () {
         var showCode = ids.code || ids.request.slice(0, 8).toUpperCase();
         try {
-          fetch(cfg.url + "/functions/v1/notify", {
+          if (!needPay) fetch(cfg.url + "/functions/v1/notify", {
             method: "POST",
             headers: { "Content-Type": "application/json", "apikey": cfg.key },
             body: JSON.stringify({ code: ids.code, venue: d.request.venue_name_raw,
@@ -1708,6 +1760,13 @@
             keepalive: true
           }).catch(function () {});
         } catch (e) {}
+        if (needPay) {
+          // 결제 완료 후 나이스페이 → nicepay-approve → intake.html?paid=코드 로 돌아온다
+          pendingPay = { request: ids.request, plan: plan, email: d.customer.email,
+                         name: d.customer.display_name };
+          startPay();
+          return;
+        }
         showDone(showCode);
       })
       .catch(function (e) {
@@ -1757,6 +1816,16 @@
   drawPlan();
   initAuth();
   checkOpen();
+
+  /* 결제를 마치고 돌아온 경우: ?paid=조회코드 / ?pay=fail */
+  (function () {
+    try {
+      var q = new URLSearchParams(location.search);
+      var paid = (q.get("paid") || "").replace(/[^A-Z0-9]/gi, "").slice(0, 16);
+      if (paid) { showDone(paid); history.replaceState(null, "", location.pathname + "?lang=" + lang); }
+      else if (q.get("pay") === "fail") { toast("err", t("payFail")); }
+    } catch (e) {}
+  })();
 })();
 </script>
 </body>
