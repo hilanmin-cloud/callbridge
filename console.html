@@ -661,11 +661,37 @@
       body: { status: "cancelled", refundable: ok }
     })
       .then(function () {
-        alert("취소 처리했습니다." + (ok ? " 환불 대상입니다." : " 환불 없음입니다."));
+        return ok ? refundCard(cur.id, "고객 요청 취소(예약일 전)") : "";
+      })
+      .then(function (msg) {
+        alert("취소 처리했습니다." + (ok ? " 환불 대상입니다." : " 환불 없음입니다.") + (msg ? "\n" + msg : ""));
         loadList();
       })
       .catch(function (e) { alert("처리 실패: " + e.message); });
   });
+
+  /* ---------- 카드 결제 자동 취소 (나이스페이) ----------
+     예약 실패·환불 대상 취소 시 호출. 1건 카드 결제만 취소하고, 패스 건은 건드리지 않는다. */
+  function refundCard(requestId, reason) {
+    return fetch(cfg.url + "/functions/v1/nicepay-cancel", {
+      method: "POST",
+      headers: { "apikey": cfg.key, "Authorization": "Bearer " + authToken,
+                 "Content-Type": "application/json" },
+      body: JSON.stringify({ request_id: requestId, reason: reason })
+    })
+      .then(function (r) { return r.json(); })
+      .then(function (d) {
+        if (d && d.ok) return "카드 결제 ₩" + Number(d.amount || 0).toLocaleString() +
+          (d.msg === "already" ? " 이미 취소됨" : " 자동 취소 완료");
+        var m = d && d.msg;
+        if (m === "no_payment") return "카드 결제 없음 (패스 사용 건이거나 결제 전 건)";
+        if (m === "pass") return "3회 패스 결제 건 — 카드 취소 대신 패스 횟수로 처리하세요";
+        return "⚠ 카드 취소 실패(" + (m || "알 수 없음") + ") — 나이스페이 관리자 > 결제내역에서 직접 취소하세요";
+      })
+      .catch(function (e) {
+        return "⚠ 카드 취소 실패(" + e.message + ") — 나이스페이 관리자 > 결제내역에서 직접 취소하세요";
+      });
+  }
 
   /* ---------- 패스 지급 ---------- */
   $("giveCredit").addEventListener("click", function () {
@@ -1901,6 +1927,12 @@
       alternatives: S.offered
     };
     var newStatus = S.kind === "ok" ? "confirmed" : S.kind === "hold" ? "hold" : "failed";
+    if (newStatus === "failed" &&
+        !window.confirm("예약 불가로 저장합니다.\n카드로 결제한 건이면 결제가 자동으로 전액 취소됩니다. 진행할까요?")) {
+      $("saveResult").disabled = false; $("saveMsg").textContent = "";
+      return;
+    }
+    var refundMsg = "";
 
     api("results", { method: "POST", body: body, prefer: "resolution=merge-duplicates,return=representation" })
       .then(function () {
@@ -1917,7 +1949,10 @@
         }
       })
       .then(function () {
-        $("saveMsg").textContent = "저장 완료 — 요청 상태: " + newStatus +
+        if (newStatus === "failed") return refundCard(cur.id, "예약 불가").then(function (m) { refundMsg = m; });
+      })
+      .then(function () {
+        $("saveMsg").textContent = "저장 완료 — 요청 상태: " + newStatus + (refundMsg ? " · " + refundMsg : "") +
           (matchedVenue && S.turns > 0 ? " · 식당 번호 검증 기록됨" : "");
         loadList();
       })

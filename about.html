@@ -1,0 +1,594 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>TAMO（タモ）について｜名前の由来と私たちの約束｜TamoCall</title>
+<meta name="description" content="TAMOはTrip・AI・Move・On-demandの頭文字。TamoCallを運営するTAMOの名前の由来と、私たちの約束をご紹介します。">
+<link rel="canonical" href="https://tamocall.com/about.html">
+
+<link rel="alternate" hreflang="ja" href="https://tamocall.com/about.html?lang=ja">
+<link rel="alternate" hreflang="zh-Hant" href="https://tamocall.com/about.html?lang=zh-TW">
+<link rel="alternate" hreflang="zh-Hans" href="https://tamocall.com/about.html?lang=zh-CN">
+<link rel="alternate" hreflang="en" href="https://tamocall.com/about.html?lang=en">
+<link rel="alternate" hreflang="ko" href="https://tamocall.com/about.html?lang=ko">
+<link rel="alternate" hreflang="x-default" href="https://tamocall.com/about.html">
+
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="TamoCall">
+<meta property="og:title" content="TAMO（タモ）について — Trip · AI · Move · On-demand">
+<meta property="og:description" content="旅のあいだ、AIがあなたの代わりに動きます。必要なときに、すぐに。">
+<meta property="og:url" content="https://tamocall.com/about.html">
+<meta name="robots" content="index, follow">
+<meta name="theme-color" content="#0F5E5C">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://tamocall.com/#org",
+      "name": "TAMO",
+      "alternateName": [
+        "타모",
+        "タモ"
+      ],
+      "url": "https://tamocall.com/",
+      "email": "contact@tamocall.com",
+      "taxID": "845-18-02857",
+      "slogan": "Trip · AI · Move · On-demand",
+      "founder": {
+        "@type": "Person",
+        "name": "김민규"
+      },
+      "address": {
+        "@type": "PostalAddress",
+        "addressLocality": "춘천시",
+        "addressRegion": "강원특별자치도",
+        "addressCountry": "KR"
+      },
+      "brand": {
+        "@type": "Brand",
+        "name": "TamoCall"
+      }
+    },
+    {
+      "@type": "AboutPage",
+      "url": "https://tamocall.com/about.html",
+      "about": {
+        "@id": "https://tamocall.com/#org"
+      }
+    }
+  ]
+}
+</script>
+
+<style>
+  :root {
+    color-scheme: light only;
+    --teal: #0F5E5C; --teal-d: #0A4443; --teal-l: #2E7D7A;
+    --coral: #F0603F; --coral-d: #D4482A;
+    --gold: #C9962F;
+    --ink: #1A2422; --muted: #6B7A77; --line: #E6E2DD;
+    --soft: #FFF1EB; --mist: #F3F7F6; --bg: #FFFBF8; --card: #FFFFFF;
+    box-sizing: border-box;
+  }
+  * { box-sizing: inherit; }
+  body { margin: 0; background: var(--bg); color: var(--ink);
+    font-family: "Pretendard", "Noto Sans JP", "Noto Sans TC", system-ui, sans-serif;
+    font-size: 16px; line-height: 1.7; }
+  .skip { position: absolute; left: -9999px; }
+  .skip:focus { left: 14px; top: 14px; z-index: 100; background: var(--teal); color: #fff; padding: 10px 16px; border-radius: 8px; }
+  .wrap { max-width: 860px; margin: 0 auto; padding-left: 24px; padding-right: 24px; }
+
+  /* 상단 바 — index.html과 동일 */
+  .bar { border-bottom: 1px solid var(--line); background: rgba(255,251,248,.92);
+    backdrop-filter: blur(8px); position: sticky; top: 0; z-index: 20; }
+  .bar .in { max-width: 1200px; min-height: 64px; display: flex; gap: 9px; align-items: center;
+    justify-content: space-between; padding-top: 10px; padding-bottom: 10px; }
+  .logo { display: flex; align-items: center; gap: 9px; font-size: 18px; font-weight: 800; color: var(--teal); text-decoration: none; }
+  .logo .dot { width: 10px; height: 10px; border-radius: 5px; background: var(--coral); }
+  .right { display: flex; align-items: center; gap: 9px; }
+  .langwrap { position: relative; }
+  .langbtn { display: inline-flex; align-items: center; gap: 7px; font: inherit; font-size: 13.5px;
+    min-height: 38px; padding: 0 13px; border-radius: 19px; border: 1px solid var(--line);
+    background: var(--card); color: var(--ink); cursor: pointer; }
+  .langbtn:hover, .langbtn[aria-expanded="true"] { border-color: var(--teal); }
+  .langbtn svg { width: 16px; height: 16px; fill: none; stroke: var(--teal); stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+  @media (max-width: 600px) { .langTxt { display: none; } .langbtn { padding: 0 11px; } }
+  .langs { display: none; position: absolute; right: 0; top: calc(100% + 7px); z-index: 30;
+    flex-direction: column; gap: 2px; min-width: 150px; padding: 6px; background: var(--card);
+    border: 1px solid var(--line); border-radius: 12px; box-shadow: 0 8px 26px rgba(15,94,92,.14); }
+  .langs.open { display: flex; }
+  .langs button { font: inherit; font-size: 14px; min-height: 42px; padding: 0 13px; border-radius: 8px;
+    border: 0; background: transparent; color: var(--ink); cursor: pointer; text-align: left; }
+  .langs button:hover { background: var(--mist); }
+  .langs button[aria-pressed="true"] { background: var(--mist); color: var(--teal); font-weight: 700; }
+
+  .btn { display: inline-flex; align-items: center; justify-content: center; min-height: 56px;
+    padding: 0 30px; border-radius: 11px; font-size: 16px; font-weight: 700; text-decoration: none;
+    border: 0; background: var(--coral); color: #fff; box-shadow: 0 2px 10px rgba(240,96,63,.22);
+    transition: transform .18s, background .18s; }
+  .btn:hover { background: var(--coral-d); transform: translateY(-2px); }
+  .btn.sm { min-height: 44px; padding: 0 18px; font-size: 14px; }
+
+  /* 회사 소개 */
+  .letters { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin: 8px 0 0; }
+  .lt { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 18px 14px; text-align: center; }
+  .lt b { display: block; font-size: 40px; line-height: 1; color: var(--teal); font-weight: 800; }
+  .lt .w { display: block; margin-top: 10px; font-weight: 800; font-size: 16px; }
+  .lt .d { display: block; margin-top: 6px; font-size: 13.5px; color: var(--muted); line-height: 1.55; }
+  @media (max-width: 600px) { .letters { grid-template-columns: repeat(2, 1fr); } }
+  .motto { margin: 22px 0 0; padding: 18px 20px; border-left: 5px solid var(--coral); background: var(--soft); border-radius: 12px; font-size: 18px; font-weight: 700; }
+  .vals { display: grid; gap: 12px; }
+  .val { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 16px 18px; }
+  .val strong { display: block; color: var(--teal-d); margin-bottom: 4px; }
+  .val span { color: var(--ink); }
+
+  /* 본문 */
+  .crumb { font-size: 13px; color: var(--muted); margin: 22px 0 0; }
+  .crumb a { color: var(--muted); }
+  .hero { padding: 18px 0 30px; }
+  .tag { display: inline-block; font-size: 12.5px; font-weight: 700; color: var(--coral-d);
+    background: var(--soft); border-radius: 999px; padding: 4px 12px; }
+  h1 { font-size: clamp(26px, 5vw, 36px); line-height: 1.3; margin: 12px 0 6px; letter-spacing: -.01em; }
+  .ko-name { font-size: 15px; color: var(--muted); margin: 0 0 16px; }
+  .lead { font-size: 17px; margin: 0 0 22px; }
+  h2 { font-size: 22px; margin: 44px 0 14px; color: var(--teal-d); }
+
+  .keybox { background: var(--card); border: 1px solid var(--line); border-left: 5px solid var(--coral);
+    border-radius: 12px; padding: 18px 20px; }
+  .keybox dl { display: grid; grid-template-columns: max-content 1fr; gap: 8px 18px; margin: 0; }
+  .keybox dt { font-weight: 700; color: var(--teal); }
+  .keybox dd { margin: 0; }
+
+  table.info { width: 100%; border-collapse: collapse; background: var(--card);
+    border: 1px solid var(--line); border-radius: 12px; overflow: hidden; }
+  table.info th, table.info td { text-align: left; vertical-align: top; padding: 12px 16px; border-bottom: 1px solid var(--line); }
+  table.info tr:last-child th, table.info tr:last-child td { border-bottom: 0; }
+  table.info th { width: 30%; background: var(--mist); font-weight: 700; color: var(--teal-d); font-size: 15px; }
+  html[lang="ko"] .ko { display: none; }
+  .ko { display: block; font-size: 14px; color: var(--muted); margin-top: 3px; }
+  .menu { margin: 0; padding-left: 18px; }
+  .sz { margin: 6px 0 0; font-size: 14px; color: var(--muted, #6b6b6b); }
+
+  ol.steps { counter-reset: s; list-style: none; padding: 0; margin: 0; display: grid; gap: 12px; }
+  ol.steps li { counter-increment: s; position: relative; background: var(--card); border: 1px solid var(--line);
+    border-radius: 12px; padding: 16px 18px 16px 62px; }
+  ol.steps li::before { content: counter(s); position: absolute; left: 18px; top: 16px; width: 30px; height: 30px;
+    border-radius: 15px; background: var(--teal); color: #fff; font-weight: 800; display: grid; place-items: center; font-size: 15px; }
+  ol.steps strong { display: block; margin-bottom: 2px; }
+
+  ul.notes { margin: 0; padding-left: 20px; display: grid; gap: 8px; }
+
+  .card-ko { background: var(--teal); color: #fff; border-radius: 14px; padding: 20px 22px; }
+  .card-ko .big { font-size: 22px; font-weight: 800; margin: 6px 0; }
+  .card-ko .sub { opacity: .85; font-size: 14px; margin: 0; }
+
+  details { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 0 18px; margin-bottom: 10px; }
+  summary { cursor: pointer; font-weight: 700; padding: 15px 0; list-style: none; }
+  summary::-webkit-details-marker { display: none; }
+  summary::after { content: "＋"; float: right; color: var(--teal); }
+  details[open] summary::after { content: "－"; }
+  details p { margin: 0 0 16px; }
+
+  .close { background: var(--soft); border-radius: 16px; padding: 28px 24px; text-align: center; margin: 48px 0 0; }
+  .close p { margin: 0 0 16px; font-size: 17px; font-weight: 700; }
+  .checked { font-size: 13px; color: var(--muted); margin: 28px 0 0; }
+
+  footer { border-top: 1px solid var(--line); padding: 26px 0 44px; font-size: 13px; color: var(--muted); margin-top: 56px; }
+  footer .in { display: flex; flex-wrap: wrap; gap: 14px; justify-content: space-between; }
+  footer a { color: var(--muted); }
+  @media (max-width: 600px) {
+    table.info th { width: 36%; padding: 11px 12px; }
+    table.info td { padding: 11px 12px; }
+    .keybox dl { grid-template-columns: 1fr; gap: 2px 0; }
+    .keybox dd { margin-bottom: 8px; }
+  }
+</style>
+<!-- 방문 통계: Cloudflare Web Analytics (쿠키 없음) -->
+<script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "98c5f690cf8c470f8c30abceac907850"}'></script>
+<script>
+/* 유입 경로 기억(30일): 처음 들어온 페이지·이전 사이트·홍보 꼬리표(utm). 예약 요청을 보낼 때만 함께 전송된다. */
+(function () {
+  try {
+    var K = "tc-src", now = Date.now(), q = new URLSearchParams(location.search), u = {}, old = null, ref = "";
+    ["utm_source", "utm_medium", "utm_campaign"].forEach(function (k) { var v = q.get(k); if (v) u[k.slice(4)] = v.slice(0, 60); });
+    try { old = JSON.parse(localStorage.getItem(K) || "null"); } catch (e) {}
+    try { var r = document.referrer && new URL(document.referrer); if (r && r.hostname !== location.hostname) ref = r.hostname; } catch (e) {}
+    if (!old || now - (old.t || 0) > 2592e6 || u.source) {
+      localStorage.setItem(K, JSON.stringify({ lp: location.pathname.slice(0, 100), ref: ref, utm: u, t: now }));
+    }
+  } catch (e) {}
+})();
+</script>
+</head>
+<body>
+
+<a class="skip" href="#main" data-t="skip">本文へスキップ</a>
+
+<header class="bar">
+  <div class="wrap in">
+    <a class="logo" href="index.html"><span class="dot"></span>TamoCall</a>
+    <div class="right">
+      <a href="intake.html" data-cta class="btn sm" data-t="navCta">予約する</a>
+      <div class="langwrap">
+        <button type="button" class="langbtn" id="langBtn" aria-expanded="false" aria-haspopup="listbox" aria-label="Language">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18"/><path d="M12 3a15 15 0 0 1 0 18a15 15 0 0 1 0-18"/></svg>
+          <span id="langNow" class="langTxt">日本語</span>
+        </button>
+        <nav class="langs" id="langs" role="listbox" aria-label="Language"></nav>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main id="main" class="wrap">
+  <p class="crumb"><a href="index.html">TamoCall</a> › <span data-t="crumb">TAMOについて</span></p>
+
+  <section class="hero">
+    <span class="tag">Trip · AI · Move · On-demand</span>
+    <h1 data-t="h1">TAMO（タモ）について</h1>
+    <p data-t="lead" class="lead">TamoCallを運営する会社、TAMOの名前の由来と、私たちが大切にしていることをご紹介します。</p>
+  </section>
+
+  <h2 data-t="hName">名前に込めた意味</h2>
+  <p data-t="nameIntro">TAMOは4つの言葉の頭文字です。</p>
+  <div class="letters">
+    <div class="lt"><b>T</b><span class="w" data-t="wT">Trip</span><span class="d" data-t="dT">旅</span></div>
+    <div class="lt"><b>A</b><span class="w" data-t="wA">AI</span><span class="d" data-t="dA">人工知能</span></div>
+    <div class="lt"><b>M</b><span class="w" data-t="wM">Move</span><span class="d" data-t="dM">あなたの代わりに動く</span></div>
+    <div class="lt"><b>O</b><span class="w" data-t="wO">On-demand</span><span class="d" data-t="dO">必要なとき、すぐに</span></div>
+  </div>
+  <p data-t="motto" class="motto">旅のあいだ、AIがあなたの代わりに動きます。必要なときに、すぐに。</p>
+  <p data-t="nameNote" class="sz">「タモ」は2音節なので、日本語・中国語・英語・韓国語のどれでも同じように読めます。国や言語を選ばない名前にしたいという思いから選びました。</p>
+
+  <h2 data-t="hWhy">なぜ始めたのか</h2>
+  <p data-t="why">韓国には、予約アプリに入っておらず、韓国語の電話でしか予約を受け付けない人気店がたくさんあります。とくに地方の老舗は、ご年配のご主人がひとりで電話を受けていることも少なくありません。行きたいお店もメニューも決まっているのに、言葉の壁だけで予約できない。その壁を取り除くために、TAMOは最初のサービスとしてTamoCallを始めました。</p>
+
+  <h2 data-t="hVal">私たちの約束</h2>
+  <div class="vals">
+    <div class="val"><strong data-t="v1t">結果にだけ料金をいただきます</strong><span data-t="v1d">予約が取れなかった場合は全額返金します。電話をかけたことではなく、結果に対して料金をいただきます。</span></div>
+    <div class="val"><strong data-t="v2t">韓国人が直接運営します</strong><span data-t="v2d">韓国で暮らす韓国人が運営しています。お店の事情や電話のやり取りを、現地の感覚で判断します。</span></div>
+    <div class="val"><strong data-t="v3t">地方の小さなお店まで</strong><span data-t="v3d">ソウルの有名店だけでなく、電話予約しか受けない地方のお店こそ、私たちが力になれる場所だと考えています。</span></div>
+    <div class="val"><strong data-t="v4t">わかりやすい料金</strong><span data-t="v4d">料金は韓国ウォンで固定、付加価値税込みです。後から料金が加わることはありません。</span></div>
+  </div>
+
+  <h2 data-t="hSvc">TAMOのサービス</h2>
+  <p data-t="svc">TamoCall（タモコール）— 韓国のお店に、韓国語で代わりに電話して予約するサービス。今後、旅先での「電話が必要な用事」を順に広げていく予定です。</p>
+
+  <h2 data-t="hCo">会社情報</h2>
+  <table class="info">
+    <tr><th data-t="kName">商号</th><td>TAMO（타모）</td></tr>
+    <tr><th data-t="kRep">代表者</th><td data-t="vRep">キム・ミンギュ（김민규）</td></tr>
+    <tr><th data-t="kNo">事業者登録番号</th><td>845-18-02857</td></tr>
+    <tr><th data-t="kMo">通信販売業届出番号</th><td>제2026-강원춘천-0941호</td></tr>
+    <tr><th data-t="kAddr">所在地</th><td data-t="vAddr">大韓民国 江原特別自治道 春川市</td></tr>
+    <tr><th data-t="kMail">お問い合わせ</th><td><a href="mailto:contact@tamocall.com">contact@tamocall.com</a></td></tr>
+    <tr><th data-t="kCard">代表者の名刺</th><td><a href="/card">tamocall.com/card</a></td></tr>
+  </table>
+
+  <div class="close">
+    <a href="intake.html" data-cta class="btn" data-t="cta">お店の予約を依頼する</a>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap in">
+    <span>TamoCall by TAMO</span>
+    <a href="terms.html" data-t="tosLink">利用規約</a>
+    <a href="privacy.html" data-t="privLink">プライバシーポリシー</a>
+    <a href="contact.html" data-t="contactLink">お問い合わせ</a>
+  </div>
+</footer>
+
+<script>
+(function () {
+  "use strict";
+  var T = {
+  "ja": {
+    "label": "日本語",
+    "skip": "本文へスキップ",
+    "navCta": "予約する",
+    "crumb": "TAMOについて",
+    "h1": "TAMO（タモ）について",
+    "lead": "TamoCallを運営する会社、TAMOの名前の由来と、私たちが大切にしていることをご紹介します。",
+    "hName": "名前に込めた意味",
+    "nameIntro": "TAMOは4つの言葉の頭文字です。",
+    "wT": "Trip",
+    "dT": "旅",
+    "wA": "AI",
+    "dA": "人工知能",
+    "wM": "Move",
+    "dM": "あなたの代わりに動く",
+    "wO": "On-demand",
+    "dO": "必要なとき、すぐに",
+    "motto": "旅のあいだ、AIがあなたの代わりに動きます。必要なときに、すぐに。",
+    "nameNote": "「タモ」は2音節なので、日本語・中国語・英語・韓国語のどれでも同じように読めます。国や言語を選ばない名前にしたいという思いから選びました。",
+    "hWhy": "なぜ始めたのか",
+    "why": "韓国には、予約アプリに入っておらず、韓国語の電話でしか予約を受け付けない人気店がたくさんあります。とくに地方の老舗は、ご年配のご主人がひとりで電話を受けていることも少なくありません。行きたいお店もメニューも決まっているのに、言葉の壁だけで予約できない。その壁を取り除くために、TAMOは最初のサービスとしてTamoCallを始めました。",
+    "hVal": "私たちの約束",
+    "v1t": "結果にだけ料金をいただきます",
+    "v1d": "予約が取れなかった場合は全額返金します。電話をかけたことではなく、結果に対して料金をいただきます。",
+    "v2t": "韓国人が直接運営します",
+    "v2d": "韓国で暮らす韓国人が運営しています。お店の事情や電話のやり取りを、現地の感覚で判断します。",
+    "v3t": "地方の小さなお店まで",
+    "v3d": "ソウルの有名店だけでなく、電話予約しか受けない地方のお店こそ、私たちが力になれる場所だと考えています。",
+    "v4t": "わかりやすい料金",
+    "v4d": "料金は韓国ウォンで固定、付加価値税込みです。後から料金が加わることはありません。",
+    "hSvc": "TAMOのサービス",
+    "svc": "TamoCall（タモコール）— 韓国のお店に、韓国語で代わりに電話して予約するサービス。今後、旅先での「電話が必要な用事」を順に広げていく予定です。",
+    "cta": "お店の予約を依頼する",
+    "hCo": "会社情報",
+    "kName": "商号",
+    "kRep": "代表者",
+    "vRep": "キム・ミンギュ（김민규）",
+    "kNo": "事業者登録番号",
+    "kAddr": "所在地",
+    "vAddr": "大韓民国 江原特別自治道 春川市",
+    "kMail": "お問い合わせ",
+    "kMo": "通信販売業届出番号",
+    "kCard": "代表者の名刺",
+    "tosLink": "利用規約",
+    "privLink": "プライバシーポリシー",
+    "contactLink": "お問い合わせ",
+    "title": "TAMO（タモ）について｜名前の由来と私たちの約束｜TamoCall"
+  },
+  "zh-TW": {
+    "label": "繁體中文",
+    "skip": "跳到主要內容",
+    "navCta": "預約",
+    "crumb": "關於 TAMO",
+    "h1": "關於 TAMO",
+    "lead": "介紹經營 TamoCall 的公司 TAMO 的名稱由來，以及我們重視的事。",
+    "hName": "名稱的意義",
+    "nameIntro": "TAMO 取自四個英文單字的字首。",
+    "wT": "Trip",
+    "dT": "旅行",
+    "wA": "AI",
+    "dA": "人工智慧",
+    "wM": "Move",
+    "dM": "代替您行動",
+    "wO": "On-demand",
+    "dO": "需要時，立刻",
+    "motto": "旅途中，AI 代替您行動。需要時，立刻。",
+    "nameNote": "「TAMO」只有兩個音節，在日語、中文、英語、韓語中讀法都一樣。我們希望這是一個不受國家與語言限制的名字。",
+    "hWhy": "為什麼開始",
+    "why": "韓國有許多人氣餐廳沒有加入訂位 App，只接受韓語電話預約。尤其是地方老店，常常是年長的老闆一個人接電話。明明已經決定好要去的店和菜色，卻只因為語言而訂不到位。為了拆除這道牆，TAMO 推出了第一項服務 TamoCall。",
+    "hVal": "我們的承諾",
+    "v1t": "只為結果收費",
+    "v1d": "沒訂到就全額退款。我們收的是結果的費用，而不是打電話的費用。",
+    "v2t": "由韓國人親自經營",
+    "v2d": "由住在韓國的韓國人經營，以在地的角度判斷餐廳的狀況與電話溝通。",
+    "v3t": "連地方小店也能訂",
+    "v3d": "不只首爾名店，只接受電話預約的地方小店，正是我們最能幫上忙的地方。",
+    "v4t": "清楚的價格",
+    "v4d": "價格以韓元固定，並已含附加價值稅，不會事後追加費用。",
+    "hSvc": "TAMO 的服務",
+    "svc": "TamoCall — 用韓語代替您打電話向韓國餐廳訂位的服務。之後將陸續擴大到旅途中各種「需要打電話」的事。",
+    "cta": "委託預約餐廳",
+    "hCo": "公司資訊",
+    "kName": "商號",
+    "kRep": "負責人",
+    "vRep": "金珉奎（김민규）",
+    "kNo": "營業登記號碼",
+    "kAddr": "所在地",
+    "vAddr": "大韓民國 江原特別自治道 春川市",
+    "kMail": "聯絡我們",
+    "kMo": "通信銷售業申報號碼",
+    "kCard": "代表名片",
+    "tosLink": "服務條款",
+    "privLink": "隱私權政策",
+    "contactLink": "聯絡我們",
+    "title": "關於 TAMO｜名稱由來與我們的承諾｜TamoCall"
+  },
+  "zh-CN": {
+    "label": "简体中文",
+    "skip": "跳到主要内容",
+    "navCta": "预约",
+    "crumb": "关于 TAMO",
+    "h1": "关于 TAMO",
+    "lead": "介绍运营 TamoCall 的公司 TAMO 的名称由来，以及我们重视的事情。",
+    "hName": "名称的含义",
+    "nameIntro": "TAMO 取自四个英文单词的首字母。",
+    "wT": "Trip",
+    "dT": "旅行",
+    "wA": "AI",
+    "dA": "人工智能",
+    "wM": "Move",
+    "dM": "代替您行动",
+    "wO": "On-demand",
+    "dO": "需要时，马上",
+    "motto": "旅途中，AI 代替您行动。需要时，马上。",
+    "nameNote": "“TAMO”只有两个音节，在日语、中文、英语、韩语中读法都一样。我们希望这是一个不受国家和语言限制的名字。",
+    "hWhy": "为什么开始",
+    "why": "韩国有很多人气餐厅没有加入订位 App，只接受韩语电话预约。尤其是地方老店，常常是年长的老板一个人接电话。明明已经想好了要去的店和菜，却只因为语言而订不到。为了拆掉这堵墙，TAMO 推出了第一项服务 TamoCall。",
+    "hVal": "我们的承诺",
+    "v1t": "只为结果收费",
+    "v1d": "没订到就全额退款。我们收的是结果的费用，而不是打电话的费用。",
+    "v2t": "由韩国人亲自运营",
+    "v2d": "由住在韩国的韩国人运营，用本地人的眼光判断餐厅情况和电话沟通。",
+    "v3t": "连地方小店也能订",
+    "v3d": "不只是首尔名店，只接受电话预约的地方小店，才是我们最能帮上忙的地方。",
+    "v4t": "清楚的价格",
+    "v4d": "价格以韩元固定，已含增值税，不会事后追加费用。",
+    "hSvc": "TAMO 的服务",
+    "svc": "TamoCall — 用韩语代替您给韩国餐厅打电话订位的服务。之后会逐步扩展到旅途中各种“需要打电话”的事情。",
+    "cta": "委托预约餐厅",
+    "hCo": "公司信息",
+    "kName": "商号",
+    "kRep": "负责人",
+    "vRep": "金珉奎（김민규）",
+    "kNo": "营业执照号码",
+    "kAddr": "所在地",
+    "vAddr": "大韩民国 江原特别自治道 春川市",
+    "kMail": "联系我们",
+    "kMo": "通信销售业申报号码",
+    "kCard": "代表名片",
+    "tosLink": "服务条款",
+    "privLink": "隐私政策",
+    "contactLink": "联系我们",
+    "title": "关于 TAMO｜名称由来与我们的承诺｜TamoCall"
+  },
+  "en": {
+    "label": "English",
+    "skip": "Skip to content",
+    "navCta": "Book",
+    "crumb": "About TAMO",
+    "h1": "About TAMO",
+    "lead": "Where the name of TAMO, the company behind TamoCall, comes from, and what we care about.",
+    "hName": "What the name means",
+    "nameIntro": "TAMO is made from the first letters of four words.",
+    "wT": "Trip",
+    "dT": "Travel",
+    "wA": "AI",
+    "dA": "Artificial intelligence",
+    "wM": "Move",
+    "dM": "We act on your behalf",
+    "wO": "On-demand",
+    "dO": "Right when you need it",
+    "motto": "While you travel, AI moves for you. Right when you need it.",
+    "nameNote": "TAMO has just two syllables, so it sounds the same in Japanese, Chinese, English and Korean. We wanted a name that isn't tied to any one country or language.",
+    "hWhy": "Why we started",
+    "why": "Many popular restaurants in Korea aren't on booking apps and only take reservations by phone, in Korean. Long-running local places outside Seoul are often run by an older owner who answers the phone alone. Travelers already know where they want to eat and what to order, yet the language barrier alone stops them from booking. TAMO launched TamoCall as its first service to remove that barrier.",
+    "hVal": "Our promises",
+    "v1t": "You pay for a result",
+    "v1d": "If we can't get a table, you get a full refund. We charge for the outcome, not for making the call.",
+    "v2t": "Run by Koreans in Korea",
+    "v2d": "TamoCall is run by a Korean living in Korea, who reads each restaurant and each call with local judgment.",
+    "v3t": "Small local restaurants too",
+    "v3d": "Not just famous Seoul spots. Places outside the big cities that only take phone bookings are where we can help most.",
+    "v4t": "Clear pricing",
+    "v4d": "Prices are fixed in Korean won with VAT included. Nothing is added later.",
+    "hSvc": "TAMO's services",
+    "svc": "TamoCall — we call Korean restaurants in Korean and book on your behalf. Over time we plan to cover more of the travel errands that need a phone call.",
+    "cta": "Ask us to book a restaurant",
+    "hCo": "Company details",
+    "kName": "Business name",
+    "kRep": "Representative",
+    "vRep": "Kim Mingyu (김민규)",
+    "kNo": "Business registration no.",
+    "kAddr": "Location",
+    "vAddr": "Chuncheon, Gangwon-do, Republic of Korea",
+    "kMail": "Contact",
+    "kMo": "Mail-order sales reg. no.",
+    "kCard": "Founder's card",
+    "tosLink": "Terms",
+    "privLink": "Privacy",
+    "contactLink": "Contact",
+    "title": "About TAMO | The meaning of our name and our promises | TamoCall"
+  },
+  "ko": {
+    "label": "한국어",
+    "skip": "본문으로 건너뛰기",
+    "navCta": "예약하기",
+    "crumb": "TAMO 소개",
+    "h1": "TAMO(타모) 소개",
+    "lead": "TamoCall을 운영하는 회사 TAMO의 이름에 담긴 뜻과, 저희가 지키려는 것들을 소개합니다.",
+    "hName": "이름에 담은 뜻",
+    "nameIntro": "TAMO는 네 단어의 머리글자입니다.",
+    "wT": "Trip",
+    "dT": "여행",
+    "wA": "AI",
+    "dA": "인공지능",
+    "wM": "Move",
+    "dM": "당신 대신 움직인다",
+    "wO": "On-demand",
+    "dO": "필요할 때 바로",
+    "motto": "여행하는 동안, AI가 당신 대신 움직입니다. 필요할 때 바로.",
+    "nameNote": "'타모'는 두 음절이라 일본어·중국어·영어·한국어 어디서나 똑같이 읽힙니다. 특정 나라나 언어에 묶이지 않는 이름이길 바라며 골랐습니다.",
+    "hWhy": "왜 시작했나",
+    "why": "한국에는 예약 앱에 없고 한국어 전화로만 예약을 받는 인기 식당이 많습니다. 특히 지방의 오래된 식당은 연세 있는 사장님이 혼자 전화를 받는 경우가 흔합니다. 가고 싶은 식당도, 먹을 메뉴도 다 정해 왔는데 말이 통하지 않아 예약을 못 하는 여행자들이 있습니다. 그 벽을 없애기 위해 TAMO는 첫 서비스로 TamoCall을 시작했습니다.",
+    "hVal": "저희의 약속",
+    "v1t": "결과에만 요금을 받습니다",
+    "v1d": "예약하지 못하면 전액 환불합니다. 전화를 건 수고가 아니라 결과에 대해 요금을 받습니다.",
+    "v2t": "한국인이 직접 운영합니다",
+    "v2d": "한국에 사는 한국인이 운영하며, 식당 사정과 통화 내용을 현지 감각으로 판단합니다.",
+    "v3t": "지방의 작은 식당까지",
+    "v3d": "서울 유명 식당만이 아니라, 전화 예약만 받는 지방 식당이야말로 저희가 도울 수 있는 곳이라고 생각합니다.",
+    "v4t": "알기 쉬운 가격",
+    "v4d": "요금은 원화로 고정하고 부가세를 포함했습니다. 나중에 따로 붙는 요금은 없습니다.",
+    "hSvc": "TAMO의 서비스",
+    "svc": "TamoCall(타모콜) — 한국 식당에 한국어로 대신 전화해 예약해 드리는 서비스입니다. 앞으로 여행 중 '전화가 필요한 일'로 차례로 넓혀 갈 계획입니다.",
+    "cta": "식당 예약 맡기기",
+    "hCo": "회사 정보",
+    "kName": "상호",
+    "kRep": "대표자",
+    "vRep": "김민규",
+    "kNo": "사업자등록번호",
+    "kAddr": "소재지",
+    "vAddr": "강원특별자치도 춘천시",
+    "kMail": "문의",
+    "kMo": "통신판매업 신고번호",
+    "kCard": "대표 명함",
+    "tosLink": "이용약관",
+    "privLink": "개인정보처리방침",
+    "contactLink": "문의하기",
+    "title": "TAMO(타모) 소개 | 이름의 뜻과 저희의 약속 | TamoCall"
+  }
+};
+
+  var ORDER = ["ja", "zh-TW", "zh-CN", "en", "ko"];
+  var HTML_LANG = { ja: "ja", "zh-TW": "zh-Hant", "zh-CN": "zh-Hans", en: "en", ko: "ko" };
+  var lang = "ja";
+
+  // index.html과 같은 순서: 저장값 → URL 파라미터 → 브라우저 설정
+  var saved = null;
+  try { saved = localStorage.getItem("cb-lang"); } catch (e) {}
+  if (saved && T[saved]) lang = saved;
+  var p = (location.search.match(/[?&]lang=([^&]+)/) || [])[1];
+  if (p && T[decodeURIComponent(p)]) lang = decodeURIComponent(p);
+  else if (!saved) {
+    var nav = (navigator.language || "ja").toLowerCase();
+    if (nav.indexOf("ko") === 0) lang = "ko";
+    else if (nav.indexOf("zh-tw") === 0 || nav.indexOf("zh-hant") === 0 || nav.indexOf("zh-hk") === 0) lang = "zh-TW";
+    else if (nav.indexOf("zh") === 0) lang = "zh-CN";
+    else if (nav.indexOf("ja") === 0) lang = "ja";
+    else lang = "en";
+  }
+
+  function t(k) { var v = T[lang] && T[lang][k]; return v === undefined ? (T.ja[k] || "") : v; }
+
+  var box = document.getElementById("langs");
+  var langBtn = document.getElementById("langBtn");
+  var langNow = document.getElementById("langNow");
+  box.innerHTML = ORDER.map(function (l) {
+    return "<button type='button' data-l='" + l + "' lang='" + HTML_LANG[l] + "'>" + T[l].label + "</button>";
+  }).join("");
+
+  function apply() {
+    document.documentElement.lang = HTML_LANG[lang];
+    document.title = t("title");
+    Array.prototype.forEach.call(document.querySelectorAll("[data-t]"), function (el) {
+      el.textContent = t(el.getAttribute("data-t"));
+    });
+    Array.prototype.forEach.call(box.querySelectorAll("button"), function (b) {
+      b.setAttribute("aria-pressed", b.getAttribute("data-l") === lang ? "true" : "false");
+    });
+    langNow.textContent = T[lang].label;
+    try { localStorage.setItem("cb-lang", lang); } catch (e) {}
+    var href = "intake.html?lang=" + encodeURIComponent(lang);
+    Array.prototype.forEach.call(document.querySelectorAll("a[data-cta]"), function (a) { a.href = href; });
+  }
+
+  function closeLang() { box.classList.remove("open"); langBtn.setAttribute("aria-expanded", "false"); }
+  langBtn.addEventListener("click", function (e) {
+    e.stopPropagation();
+    var open = box.classList.toggle("open");
+    langBtn.setAttribute("aria-expanded", open ? "true" : "false");
+  });
+  document.addEventListener("click", function (e) { if (!box.contains(e.target) && e.target !== langBtn) closeLang(); });
+  document.addEventListener("keydown", function (e) { if (e.key === "Escape") closeLang(); });
+  box.addEventListener("click", function (e) {
+    var b = e.target.closest("button[data-l]");
+    if (!b) return;
+    lang = b.getAttribute("data-l");
+    apply(); closeLang();
+  });
+
+  apply();
+})();
+</script>
+</body>
+</html>
