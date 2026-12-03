@@ -211,6 +211,14 @@
   .acctmenu .out { color: var(--muted); font-size: 13.5px; }
 
   /* 알림 */
+  .payBox { border: 1px solid var(--line); border-radius: 12px; padding: 14px; display: grid; gap: 10px; }
+  .payBox .ttl { font-weight: 700; font-size: 15px; }
+  .payBox .sub { font-size: 12.5px; color: var(--muted); margin: -4px 0 0; }
+  .payBox .or { text-align: center; font-size: 12.5px; color: var(--muted); }
+  .payBox .kr { min-height: 48px; border-radius: 10px; border: 1px solid var(--line); background: #fff; font: inherit;
+    font-weight: 700; cursor: pointer; color: var(--ink); }
+  .payBox .kr:hover { border-color: var(--ink); }
+  .payBox .usd { font-size: 12.5px; color: var(--muted); }
   .toast { display: none; border-radius: 11px; padding: 14px 16px; font-size: 14.5px; font-weight: 600; }
   .toast.ok { background: var(--gold); color: #fff; }
   .toast.err { background: #8A3B3B; color: #fff; }
@@ -420,6 +428,7 @@
       <div class="toast" id="toast"></div>
 
       <button type="button" class="pay" id="pay" disabled data-t="submitBtn"></button>
+      <div class="payBox" id="payBox" style="display:none"></div>
 
       <div class="note"><span class="chk"></span><span data-t="refundShort"></span></div>
       <div class="legal"><span data-t="agreeTerms"></span>
@@ -549,6 +558,7 @@
       connOff: "未接続 — プレビューのみ動作します", connOn: "接続済み — リクエストが保存されます",
       errVenue: "地図リンク・店名・電話番号のいずれかを入力してください。", errSlot: "希望日時を1つ以上入力してください。",
       errAgree: "AI通話への同意が必要です。",
+      payChoose: "お支払い方法を選んでください", payPP: "PayPal・海外発行カード（米ドル）", payKr: "韓国発行カードで支払う", payUsd: "海外発行カードはPayPalの画面で「デビットカードまたはクレジットカード」を選ぶと、PayPalアカウントなしで支払えます。", payOr: "または",
       payOpening: "決済画面を開いています…", payFail: "お支払いが完了しませんでした。カードは請求されていません。もう一度お試しください。",
       saving: "送信中…", saved: "送信しました。照会コード ",
       failed: "送信に失敗しました: ", offline: "未接続のため保存されていません。入力内容のみ作成しました。",
@@ -665,6 +675,7 @@
       connOff: "未連線 — 僅能預覽", connOn: "已連線 — 委託將會儲存",
       errVenue: "請填寫地圖連結、店名或電話號碼其中一項。", errSlot: "請至少填寫一個希望時間。",
       errAgree: "需要同意AI致電。",
+      payChoose: "請選擇付款方式", payPP: "PayPal・海外發行卡（美元）", payKr: "使用韓國發行的卡付款", payUsd: "海外發行的卡可在 PayPal 畫面選擇「簽帳金融卡或信用卡」，不需 PayPal 帳戶即可付款。", payOr: "或",
       payOpening: "正在開啟付款畫面…", payFail: "付款未完成，卡片沒有被扣款。請再試一次。",
       saving: "傳送中…", saved: "已送出。查詢碼 ",
       failed: "送出失敗: ", offline: "未連線，尚未儲存，僅建立了資料。",
@@ -781,6 +792,7 @@
       connOff: "未连接 — 仅能预览", connOn: "已连接 — 委托将被保存",
       errVenue: "请填写地图链接、店名或电话号码中的一项。", errSlot: "请至少填写一个希望时间。",
       errAgree: "需要同意AI致电。",
+      payChoose: "请选择付款方式", payPP: "PayPal・海外发行银行卡（美元）", payKr: "使用韩国发行的卡付款", payUsd: "海外发行的银行卡可在 PayPal 页面选择“借记卡或信用卡”，无需 PayPal 账户即可付款。", payOr: "或",
       payOpening: "正在打开付款页面…", payFail: "付款未完成，银行卡未被扣款。请再试一次。",
       saving: "提交中…", saved: "已提交。查询码 ",
       failed: "提交失败: ", offline: "未连接，尚未保存，仅创建了数据。",
@@ -897,6 +909,7 @@
       connOff: "Not connected — preview only", connOn: "Connected — requests are saved",
       errVenue: "Please enter a map link, the restaurant name, or its phone number.", errSlot: "Please enter at least one preferred time.",
       errAgree: "Please agree to the AI call.",
+      payChoose: "Choose how to pay", payPP: "PayPal · cards issued outside Korea (USD)", payKr: "Pay with a Korean-issued card", payUsd: "Cards issued outside Korea: choose \"Debit or Credit Card\" in the PayPal window — no PayPal account needed.", payOr: "or",
       payOpening: "Opening the payment window…", payFail: "Payment was not completed and your card was not charged. Please try again.",
       saving: "Sending…", saved: "Sent. Your lookup code is ",
       failed: "Could not send: ", offline: "Not connected, so nothing was saved. Data structure only.",
@@ -1013,6 +1026,7 @@
       connOff: "연결 전 — 미리보기만 동작", connOn: "연결됨 — 요청이 저장됩니다",
       errVenue: "지도 링크, 식당 이름, 전화번호 중 하나를 입력해 주세요.", errSlot: "희망 일시를 최소 1개 입력해 주세요.",
       errAgree: "AI 통화 동의가 필요합니다.",
+      payChoose: "결제 방법을 선택해 주세요", payPP: "PayPal · 해외 발급 카드 (미국 달러)", payKr: "한국 발급 카드로 결제", payUsd: "해외 발급 카드는 PayPal 창에서 \"직불카드 또는 신용카드\"를 고르면 PayPal 계정 없이 결제할 수 있습니다.", payOr: "또는",
       payOpening: "결제창을 여는 중…", payFail: "결제가 완료되지 않았습니다. 카드에 청구되지 않았으니 다시 시도해 주세요.",
       saving: "저장 중…", saved: "접수 완료. 조회 코드 ",
       failed: "저장 실패: ", offline: "연결 전입니다. 저장되지 않았고 데이터 구조만 만들었습니다.",
@@ -1207,6 +1221,7 @@
   /* 결제 방법 선택 — 패스가 있으면 숨기고, 없으면 1건/3회 패스 중 고르게 한다 */
   var plan = "single", planTouched = false;   // single | pass3
   var PRICE = { single: 9900, pass3: 19900 };
+  var USD_PRICE = { single: "7.49", pass3: "14.99" };   // 페이팔 결제 금액 (서버 paypal-order와 같아야 함)
 
   function drawPlan() {
     var box = $("planBox");
@@ -1257,7 +1272,7 @@
     var el = $("totalAmt");
     if (!el) return;
     el.textContent = (useCredit && myCredit) ? "₩0"
-      : "₩" + PRICE[plan].toLocaleString();
+      : "₩" + PRICE[plan].toLocaleString() + " · US$" + USD_PRICE[plan];
   }
 
   /* ---------- 화면 ---------- */
@@ -1609,8 +1624,76 @@
   var pendingPay = null;   // 저장은 끝났고 결제가 남은 요청
   var NP_LANG = { ko: "KO", "zh-TW": "CN", "zh-CN": "CN" };
 
+  /* 결제 방법 고르기: 해외 고객은 PayPal(해외 카드), 한국 카드는 나이스페이 */
+  var PP_CLIENT = "BAAxH1UIIrpu1YHwORQ3IZCxYvRK7IN8JkeypM5qFaCMftfviedl2iUsxaaOG22bU0Ib_iHIduNAipUQYI";
+  var PP_LOCALE = { ja: "ja_JP", "zh-TW": "zh_TW", "zh-CN": "zh_CN", en: "en_US", ko: "ko_KR" };
+  var ppLoading = null;
+
+  function loadPayPal() {
+    if (window.paypal) return Promise.resolve();
+    if (ppLoading) return ppLoading;
+    ppLoading = new Promise(function (ok, no) {
+      var sc = document.createElement("script");
+      sc.src = "https://www.paypal.com/sdk/js?client-id=" + PP_CLIENT +
+        "&currency=USD&intent=capture&components=buttons&disable-funding=paylater,venmo&locale=" + (PP_LOCALE[lang] || "en_US");
+      sc.onload = ok; sc.onerror = function () { ppLoading = null; no(); };
+      document.head.appendChild(sc);
+    });
+    return ppLoading;
+  }
+
+  function showPayChoice() {
+    if (!pendingPay) return;
+    $("pay").style.display = "none";
+    $("toast").style.display = "none";
+    var box = $("payBox");
+    var pp = "<div><div class='usd' style='margin-bottom:6px'><b>" + t("payPP") + " — US$" + USD_PRICE[pendingPay.plan] + "</b></div>" +
+             "<div id='ppBtns'></div><p class='usd' style='margin:6px 0 0'>" + t("payUsd") + "</p></div>";
+    var kr = "<button type='button' class='kr' id='krPay'>" + t("payKr") + " — ₩" + PRICE[pendingPay.plan].toLocaleString() + "</button>";
+    box.innerHTML = "<div class='ttl'>" + t("payChoose") + "</div>" +
+      (lang === "ko" ? kr + "<div class='or'>" + t("payOr") + "</div>" + pp
+                     : pp + "<div class='or'>" + t("payOr") + "</div>" + kr);
+    box.style.display = "grid";
+    $("krPay").addEventListener("click", function () { startPay(); });
+
+    loadPayPal().then(function () {
+      window.paypal.Buttons({
+        style: { layout: "vertical", shape: "rect", label: "pay", height: 45 },
+        createOrder: function () {
+          return freshToken().then(function () {
+            return fetch(cfg.url + "/functions/v1/paypal-order", {
+              method: "POST",
+              headers: { "apikey": cfg.key, "Authorization": "Bearer " + (authToken || cfg.key),
+                         "Content-Type": "application/json" },
+              body: JSON.stringify({ request_id: pendingPay.request, plan: pendingPay.plan, lang: lang })
+            });
+          }).then(function (r) { return r.json(); })
+            .then(function (o) { if (!o || !o.ok) throw new Error((o && o.msg) || "order"); return o.id; });
+        },
+        onApprove: function (data) {
+          toast("info", t("saving"));
+          return fetch(cfg.url + "/functions/v1/paypal-capture", {
+            method: "POST",
+            headers: { "apikey": cfg.key, "Content-Type": "application/json" },
+            body: JSON.stringify({ order_id: data.orderID })
+          }).then(function (r) { return r.json(); })
+            .then(function (o) {
+              if (!o || !o.ok) { toast("err", t("payFail")); return; }
+              pendingPay = null;
+              showDone(o.code);
+            });
+        },
+        onCancel: function () { /* 창을 닫은 경우: 그대로 다시 고를 수 있음 */ },
+        onError: function () { toast("err", t("payFail")); }
+      }).render("#ppBtns");
+    }).catch(function () {
+      var el = $("ppBtns"); if (el) el.innerHTML = "<p class='usd'>" + t("payFail") + "</p>";
+    });
+  }
+
   function payFailed() {
     toast("err", t("payFail"));
+    if (pendingPay) { $("toast").style.display = "block"; return; }
     $("pay").disabled = !$("ok").checked;
   }
 
@@ -1655,7 +1738,7 @@
 
   $("pay").addEventListener("click", function () {
     // 이미 저장했고 결제만 남은 요청이면 결제창만 다시 연다
-    if (pendingPay) { $("pay").disabled = true; startPay(); return; }
+    if (pendingPay) { showPayChoice(); return; }
     var d = collect();
     if (d.venue.phone === null) { toast("err", t("errPhone")); $("vphone").focus(); return; }
     if (!d.venue.name && !d.venue.link && !d.venue.phone) { toast("err", t("errVenue")); return; }
@@ -1764,7 +1847,7 @@
           // 결제 완료 후 나이스페이 → nicepay-approve → intake.html?paid=코드 로 돌아온다
           pendingPay = { request: ids.request, plan: plan, email: d.customer.email,
                          name: d.customer.display_name };
-          startPay();
+          showPayChoice();
           return;
         }
         showDone(showCode);

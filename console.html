@@ -681,7 +681,8 @@
     })
       .then(function (r) { return r.json(); })
       .then(function (d) {
-        if (d && d.ok) return "카드 결제 ₩" + Number(d.amount || 0).toLocaleString() +
+        if (d && d.ok) return (d.currency === "USD" ? "페이팔 결제 $" + (Number(d.amount || 0) / 100).toFixed(2)
+                                                 : "카드 결제 ₩" + Number(d.amount || 0).toLocaleString()) +
           (d.msg === "already" ? " 이미 취소됨" : " 자동 취소 완료");
         var m = d && d.msg;
         if (m === "no_payment") return "카드 결제 없음 (패스 사용 건이거나 결제 전 건)";
