@@ -1625,7 +1625,10 @@
   var NP_LANG = { ko: "KO", "zh-TW": "CN", "zh-CN": "CN" };
 
   /* 결제 방법 고르기: 해외 고객은 PayPal(해외 카드), 한국 카드는 나이스페이 */
-  var PP_CLIENT = "BAAxH1UIIrpu1YHwORQ3IZCxYvRK7IN8JkeypM5qFaCMftfviedl2iUsxaaOG22bU0Ib_iHIduNAipUQYI";
+  // ?test=1 테스트 모드는 페이팔 샌드박스(가짜 결제), 평소에는 실제 페이팔
+  var PP_CLIENT = TEST_MODE
+    ? "Ab4WBZHLLR1ZNlcUpFaY1pgskBLnAWLG0r4pxvRQYhlYQU0z5zKzFWi_30-HlncQdxs-PvpGchiqZ5Lk"
+    : "BAAxH1UIIrpu1YHwORQ3IZCxYvRK7IN8JkeypM5qFaCMftfviedl2iUsxaaOG22bU0Ib_iHIduNAipUQYI";
   var PP_LOCALE = { ja: "ja_JP", "zh-TW": "zh_TW", "zh-CN": "zh_CN", en: "en_US", ko: "ko_KR" };
   var ppLoading = null;
 
@@ -1665,7 +1668,7 @@
               method: "POST",
               headers: { "apikey": cfg.key, "Authorization": "Bearer " + (authToken || cfg.key),
                          "Content-Type": "application/json" },
-              body: JSON.stringify({ request_id: pendingPay.request, plan: pendingPay.plan, lang: lang })
+              body: JSON.stringify({ request_id: pendingPay.request, plan: pendingPay.plan, lang: lang, sandbox: TEST_MODE })
             });
           }).then(function (r) { return r.json(); })
             .then(function (o) { if (!o || !o.ok) throw new Error((o && o.msg) || "order"); return o.id; });
