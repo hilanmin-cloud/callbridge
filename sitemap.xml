@@ -60,4 +60,37 @@
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
   </url>
+  <url>
+    <loc>https://tamocall.com/guide/jinmi-sikdang.html</loc>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://tamocall.com/guide/jinmi-sikdang.html?lang=ja"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://tamocall.com/guide/jinmi-sikdang.html?lang=zh-TW"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://tamocall.com/guide/jinmi-sikdang.html?lang=zh-CN"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://tamocall.com/guide/jinmi-sikdang.html?lang=en"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://tamocall.com/guide/jinmi-sikdang.html?lang=ko"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://tamocall.com/guide/jinmi-sikdang.html"/>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://tamocall.com/guide/daechunamu-tongyeong.html</loc>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://tamocall.com/guide/daechunamu-tongyeong.html?lang=ja"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://tamocall.com/guide/daechunamu-tongyeong.html?lang=zh-TW"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://tamocall.com/guide/daechunamu-tongyeong.html?lang=zh-CN"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://tamocall.com/guide/daechunamu-tongyeong.html?lang=en"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://tamocall.com/guide/daechunamu-tongyeong.html?lang=ko"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://tamocall.com/guide/daechunamu-tongyeong.html"/>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://tamocall.com/guide/kkachigumeongjip-andong.html</loc>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://tamocall.com/guide/kkachigumeongjip-andong.html?lang=ja"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://tamocall.com/guide/kkachigumeongjip-andong.html?lang=zh-TW"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://tamocall.com/guide/kkachigumeongjip-andong.html?lang=zh-CN"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://tamocall.com/guide/kkachigumeongjip-andong.html?lang=en"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://tamocall.com/guide/kkachigumeongjip-andong.html?lang=ko"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://tamocall.com/guide/kkachigumeongjip-andong.html"/>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
 </urlset>
