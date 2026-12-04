@@ -101,7 +101,7 @@
           "name": "団体でも予約できますか？",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "約180席あります。人数が多い場合は日程が決まったら早めにご依頼ください。"
+            "text": "約180席あります。「ソンヒョンサン」（4人以上）は事前予約が必須なので、日程が決まったら早めにご依頼ください。"
           }
         },
         {
@@ -220,7 +220,7 @@
 
   footer { border-top: 1px solid var(--line); padding: 26px 0 44px; font-size: 13px; color: var(--muted); margin-top: 56px; }
   footer .in { display: flex; flex-wrap: wrap; gap: 14px; justify-content: space-between; }
-  footer a { color: var(--muted); }
+  footer a { color: var(--muted); text-decoration: none; } footer a:hover, footer a:focus-visible { color: var(--teal); text-decoration: underline; text-underline-offset: 3px; }
   @media (max-width: 600px) {
     table.info th { width: 36%; padding: 11px 12px; }
     table.info td { padding: 11px 12px; }
@@ -296,11 +296,13 @@
     <tr><th data-t="iCardL">カード</th><td data-t="iCard">使えます</td></tr>
     <tr><th data-t="iMenuL">主なメニュー</th><td>
       <ul class="menu">
-        <li><span data-t="m1">ホッチェサパプ（ヤンバンサンなど）</span> <span class="ko" lang="ko">헛제사밥</span></li>
-        <li><span data-t="m2">安東カンコドゥンオ（塩サバ焼き）</span> <span class="ko" lang="ko">안동간고등어</span></li>
-        <li><span data-t="m3">タンピョンチェ・クジョルパン</span> <span class="ko" lang="ko">탕평채 · 구절판</span></li>
+        <li><span data-t="m1">ホッチェサパプ 15,000ウォン／ホッチェサパプ＋サバのセット 22,000ウォン</span> <span class="ko" lang="ko">헛제사밥 · 고등어 세트</span></li>
+        <li><span data-t="m2">ヤンバンサン（両班膳） 25,000ウォン</span> <span class="ko" lang="ko">양반상</span></li>
+        <li><span data-t="m3">ソンヒョンサン 50,000ウォン（4人以上・事前予約必須）</span> <span class="ko" lang="ko">성현상</span></li>
+        <li><span data-t="m4">安東カンコドゥンオ（塩サバ） 15,000ウォン／牛肉の串焼き 15,000ウォン／サメの串 15,000ウォン</span> <span class="ko" lang="ko">안동간고등어 · 쇠고기산적 · 상어꼬치</span></li>
+        <li><span data-t="m5">クジョルパン 25,000ウォン／ジャガイモのチヂミなど 12,000ウォン</span> <span class="ko" lang="ko">구절판 · 감자전</span></li>
       </ul>
-      <p data-t="mInc" class="sz">最新の価格は公開情報で確認できませんでした。予約の電話で確認してお知らせします。</p>
+      <p data-t="mInc" class="sz">価格は地図アプリに掲載されたメニュー（2026年2月更新）によるもので、変わることがあります。</p>
     </td></tr>
   </table>
 
@@ -314,7 +316,7 @@
   <h2 data-t="hNote">行く前に知っておきたいこと</h2>
   <ul class="notes">
     <li data-t="n1">ホッチェサパプは、祭祀（チェサ）の料理を普段の食事として出したのが始まりとされる安東の郷土料理。ナムルをのせたご飯を醤油で混ぜ、スープやチヂミ、焼き物と一緒にいただきます。</li>
-    <li data-t="n2">約180席と広く、団体でも利用しやすいお店です。</li>
+    <li data-t="n2">約180席と広く、団体でも利用しやすいお店です。いちばん豪華な「ソンヒョンサン」は4人以上で、事前予約が必要です。</li>
     <li data-t="n3">全席禁煙です。</li>
   </ul>
 
@@ -327,7 +329,7 @@
 
   <h2 data-t="hFaq">よくある質問</h2>
   <details><summary data-t="q1">アプリで予約できますか？</summary><p data-t="a1">韓国の予約アプリでは見つかりません。予約はお店への電話です。</p></details>
-  <details><summary data-t="q2">団体でも予約できますか？</summary><p data-t="a2">約180席あります。人数が多い場合は日程が決まったら早めにご依頼ください。</p></details>
+  <details><summary data-t="q2">団体でも予約できますか？</summary><p data-t="a2">約180席あります。「ソンヒョンサン」（4人以上）は事前予約が必須なので、日程が決まったら早めにご依頼ください。</p></details>
   <details><summary data-t="q3">予約が取れなかったら？</summary><p data-t="a3">料金はいただきません。全額返金します。</p></details>
 
   <div class="close">
@@ -402,19 +404,21 @@
   "iClose": "年中無休",
   "iPark": "あり（約50台）",
   "iCard": "使えます",
-  "m1": "ホッチェサパプ（ヤンバンサンなど）",
-  "m2": "安東カンコドゥンオ（塩サバ焼き）",
-  "m3": "タンピョンチェ・クジョルパン",
-  "mInc": "最新の価格は公開情報で確認できませんでした。予約の電話で確認してお知らせします。",
+  "mInc": "価格は地図アプリに掲載されたメニュー（2026年2月更新）によるもので、変わることがあります。",
   "n1": "ホッチェサパプは、祭祀（チェサ）の料理を普段の食事として出したのが始まりとされる安東の郷土料理。ナムルをのせたご飯を醤油で混ぜ、スープやチヂミ、焼き物と一緒にいただきます。",
-  "n2": "約180席と広く、団体でも利用しやすいお店です。",
+  "n2": "約180席と広く、団体でも利用しやすいお店です。いちばん豪華な「ソンヒョンサン」は4人以上で、事前予約が必要です。",
   "n3": "全席禁煙です。",
   "q1": "アプリで予約できますか？",
   "a1": "韓国の予約アプリでは見つかりません。予約はお店への電話です。",
   "q2": "団体でも予約できますか？",
-  "a2": "約180席あります。人数が多い場合は日程が決まったら早めにご依頼ください。",
+  "a2": "約180席あります。「ソンヒョンサン」（4人以上）は事前予約が必須なので、日程が決まったら早めにご依頼ください。",
   "checked": "この情報は2026年12月時点で確認できた韓国観光公社などの公開情報をもとにしています。訪問前に変更がないかご確認ください。",
-  "title": "カチグモンチプ（까치구멍집）の予約方法｜安東ホッチェサパプ・電話予約｜TamoCall"
+  "title": "カチグモンチプ（까치구멍집）の予約方法｜安東ホッチェサパプ・電話予約｜TamoCall",
+  "m1": "ホッチェサパプ 15,000ウォン／ホッチェサパプ＋サバのセット 22,000ウォン",
+  "m2": "ヤンバンサン（両班膳） 25,000ウォン",
+  "m3": "ソンヒョンサン 50,000ウォン（4人以上・事前予約必須）",
+  "m4": "安東カンコドゥンオ（塩サバ） 15,000ウォン／牛肉の串焼き 15,000ウォン／サメの串 15,000ウォン",
+  "m5": "クジョルパン 25,000ウォン／ジャガイモのチヂミなど 12,000ウォン"
  },
  "zh-TW": {
   "label": "繁體中文",
@@ -467,19 +471,21 @@
   "iClose": "全年無休",
   "iPark": "有（約 50 個車位）",
   "iCard": "可以刷卡",
-  "m1": "假祭祀飯（兩班床等）",
-  "m2": "安東鹽漬鯖魚",
-  "m3": "蕩平菜・九折坂",
-  "mInc": "公開資訊中查不到最新價格，我們會在預約電話中確認後告訴您。",
+  "mInc": "價格依據地圖 App 上的菜單（2026 年 2 月更新），可能有所變動。",
   "n1": "假祭祀飯據說源自把祭祀料理當成平日餐點，是安東的鄉土料理。把野菜放在飯上用醬油拌勻，搭配湯、煎餅和烤物一起吃。",
-  "n2": "約 180 個座位，空間寬敞，團體也方便。",
+  "n2": "約 180 個座位，團體也方便。最豐盛的「聖賢床」需 4 人以上並事先預約。",
   "n3": "全面禁菸。",
   "q1": "可以用 App 預約嗎？",
   "a1": "韓國訂位 App 上找不到。預約要打電話到店裡。",
   "q2": "團體可以預約嗎？",
-  "a2": "約有 180 個座位。人數較多時，行程確定後請盡早委託。",
+  "a2": "約有 180 個座位。「聖賢床」（4 人以上）必須事先預約，行程確定後請盡早委託。",
   "checked": "本資訊依據 2026 年 12 月可查到的韓國觀光公社等公開資訊整理。前往前請再確認是否有變動。",
-  "title": "喜鵲洞家（까치구멍집）預約方法｜安東假祭祀飯・電話預約｜TamoCall"
+  "title": "喜鵲洞家（까치구멍집）預約方法｜安東假祭祀飯・電話預約｜TamoCall",
+  "m1": "假祭祀飯 15,000韓元／假祭祀飯＋鯖魚套餐 22,000韓元",
+  "m2": "兩班床 25,000韓元",
+  "m3": "聖賢床 50,000韓元（4 人以上・必須事先預約）",
+  "m4": "安東鹽漬鯖魚 15,000韓元／牛肉串 15,000韓元／鯊魚串 15,000韓元",
+  "m5": "九折坂 25,000韓元／馬鈴薯煎餅等 12,000韓元"
  },
  "zh-CN": {
   "label": "简体中文",
@@ -532,19 +538,21 @@
   "iClose": "全年无休",
   "iPark": "有（约 50 个车位）",
   "iCard": "可以刷卡",
-  "m1": "假祭祀饭（两班床等）",
-  "m2": "安东盐渍鲭鱼",
-  "m3": "荡平菜・九折坂",
-  "mInc": "公开信息中查不到最新价格，我们会在预约电话中确认后告诉您。",
+  "mInc": "价格依据地图 App 上的菜单（2026 年 2 月更新），可能有所变动。",
   "n1": "假祭祀饭据说源自把祭祀料理当作日常餐食，是安东的乡土料理。把野菜放在饭上用酱油拌匀，搭配汤、煎饼和烤物一起吃。",
-  "n2": "约 180 个座位，空间宽敞，团体也方便。",
+  "n2": "约 180 个座位，团体也方便。最丰盛的“圣贤床”需 4 人以上并提前预约。",
   "n3": "全面禁烟。",
   "q1": "可以用 App 预约吗？",
   "a1": "韩国订位 App 上找不到。预约需要打电话到店里。",
   "q2": "团体可以预约吗？",
-  "a2": "约有 180 个座位。人数较多时，行程确定后请尽早委托。",
+  "a2": "约有 180 个座位。“圣贤床”（4 人以上）必须提前预约，行程确定后请尽早委托。",
   "checked": "本信息依据 2026 年 12 月可查到的韩国观光公社等公开信息整理。前往前请再确认是否有变动。",
-  "title": "喜鹊洞家（까치구멍집）预约方法｜安东假祭祀饭・电话预约｜TamoCall"
+  "title": "喜鹊洞家（까치구멍집）预约方法｜安东假祭祀饭・电话预约｜TamoCall",
+  "m1": "假祭祀饭 15,000韩元／假祭祀饭＋鲭鱼套餐 22,000韩元",
+  "m2": "两班床 25,000韩元",
+  "m3": "圣贤床 50,000韩元（4 人以上・必须提前预约）",
+  "m4": "安东盐渍鲭鱼 15,000韩元／牛肉串 15,000韩元／鲨鱼串 15,000韩元",
+  "m5": "九折坂 25,000韩元／土豆煎饼等 12,000韩元"
  },
  "en": {
   "label": "English",
@@ -597,19 +605,21 @@
   "iClose": "Open every day",
   "iPark": "Yes (about 50 spaces)",
   "iCard": "Accepted",
-  "m1": "Heotjesabap (including the yangban set)",
-  "m2": "Andong salted mackerel",
-  "m3": "Tangpyeongchae · Gujeolpan",
-  "mInc": "We couldn't confirm current prices from public sources. We check them on the booking call and let you know.",
+  "mInc": "Prices are from the menu on the map app (updated February 2026) and may change.",
   "n1": "Heotjesabap is said to have started as ancestral-rite food served as an everyday meal. You mix rice and seasoned vegetables with soy sauce and eat it with soup, pancakes and grilled dishes.",
-  "n2": "With about 180 seats, it works well for groups.",
+  "n2": "With about 180 seats, it works well for groups. The most lavish Seonghyeon set is for four or more and must be booked in advance.",
   "n3": "The whole restaurant is non-smoking.",
   "q1": "Can I book in an app?",
   "a1": "It doesn't appear on Korean booking apps. Bookings are made by calling the restaurant.",
   "q2": "Can groups book?",
-  "a2": "There are about 180 seats. For a large group, send your request as soon as your dates are set.",
+  "a2": "There are about 180 seats. The Seonghyeon set (4+ people) requires advance booking, so send your request as soon as your dates are set.",
   "checked": "Based on public information, including the Korea Tourism Organization, available in December 2026. Please check for changes before you go.",
-  "title": "How to book Kkachigumeong-jip (까치구멍집), Andong heotjesabap — by phone | TamoCall"
+  "title": "How to book Kkachigumeong-jip (까치구멍집), Andong heotjesabap — by phone | TamoCall",
+  "m1": "Heotjesabap 15,000 won / heotjesabap + mackerel set 22,000 won",
+  "m2": "Yangban set 25,000 won",
+  "m3": "Seonghyeon set 50,000 won (4+ people, advance booking required)",
+  "m4": "Andong salted mackerel 15,000 won / beef skewers 15,000 won / shark skewers 15,000 won",
+  "m5": "Gujeolpan 25,000 won / potato pancake etc. 12,000 won"
  },
  "ko": {
   "label": "한국어",
@@ -662,19 +672,21 @@
   "iClose": "연중무휴",
   "iPark": "가능 (약 50대)",
   "iCard": "가능",
-  "m1": "헛제사밥 (양반상 등)",
-  "m2": "안동간고등어",
-  "m3": "탕평채 · 구절판",
-  "mInc": "최신 가격은 공개 정보에서 확인하지 못했습니다. 예약 전화에서 확인해 알려 드립니다.",
+  "mInc": "가격은 지도 앱에 올라온 메뉴(2026년 2월 업데이트) 기준이며 바뀔 수 있습니다.",
   "n1": "헛제사밥은 제사 음식을 평소 식사로 내놓은 데서 시작됐다고 알려진 안동 향토음식입니다. 나물을 올린 밥을 간장에 비벼 국, 전, 구이와 함께 먹습니다.",
-  "n2": "약 180석으로 넓어 단체 손님도 이용하기 좋습니다.",
+  "n2": "약 180석으로 넓어 단체 손님도 이용하기 좋습니다. 가장 푸짐한 성현상은 4인 이상이고 사전 예약이 필요합니다.",
   "n3": "전석 금연입니다.",
   "q1": "앱으로 예약할 수 있나요?",
   "a1": "예약 앱에서는 찾을 수 없습니다. 매장에 전화해 예약합니다.",
   "q2": "단체도 예약되나요?",
-  "a2": "약 180석입니다. 인원이 많으면 일정이 정해지는 대로 일찍 맡겨 주세요.",
+  "a2": "약 180석입니다. 성현상(4인 이상)은 사전 예약이 필수라 일정이 정해지는 대로 일찍 맡겨 주세요.",
   "checked": "2026년 12월에 확인한 한국관광공사 등 공개 정보를 바탕으로 정리했습니다. 방문 전에 바뀐 내용이 없는지 확인해 주세요.",
-  "title": "까치구멍집 예약 방법 | 안동 헛제사밥·전화 예약 | TamoCall"
+  "title": "까치구멍집 예약 방법 | 안동 헛제사밥·전화 예약 | TamoCall",
+  "m1": "헛제사밥 15,000원 / 헛제삿밥 고등어 세트 22,000원",
+  "m2": "양반상 25,000원",
+  "m3": "성현상 50,000원 (4인 이상, 사전 예약 필수)",
+  "m4": "안동간고등어 15,000원 / 쇠고기산적 15,000원 / 상어꼬치 15,000원",
+  "m5": "구절판 25,000원 / 감자전 등 12,000원"
  }
 };
 

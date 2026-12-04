@@ -108,7 +108,7 @@
           "name": "料金はいくらですか？",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "公開された価格表がありません。予約の電話で1人あたりの料金を確認してお伝えします。"
+            "text": "店内の価格表では、2人で80,000ウォンが基本で、お酒は別料金です。3人以上の料金は予約の電話で確認してお伝えします。"
           }
         },
         {
@@ -227,7 +227,7 @@
 
   footer { border-top: 1px solid var(--line); padding: 26px 0 44px; font-size: 13px; color: var(--muted); margin-top: 56px; }
   footer .in { display: flex; flex-wrap: wrap; gap: 14px; justify-content: space-between; }
-  footer a { color: var(--muted); }
+  footer a { color: var(--muted); text-decoration: none; } footer a:hover, footer a:focus-visible { color: var(--teal); text-decoration: underline; text-underline-offset: 3px; }
   @media (max-width: 600px) {
     table.info th { width: 36%; padding: 11px 12px; }
     table.info td { padding: 11px 12px; }
@@ -303,9 +303,10 @@
     <tr><th data-t="iCardL">カード</th><td data-t="iCard">使えます</td></tr>
     <tr><th data-t="iMenuL">主なメニュー</th><td>
       <ul class="menu">
-        <li><span data-t="m1">ダチ（お酒を頼むと、その日の海産物のおつまみが次々に出てくるスタイル）</span> <span class="ko" lang="ko">다찌 (반다찌)</span></li>
+        <li><span data-t="m1">ダチのお膳　2人基本 80,000ウォン（お酒は別料金）</span> <span class="ko" lang="ko">다찌 2인 기본</span></li>
+        <li><span data-t="m2">焼酎・ビール 各5,000ウォン／梅酒・清河など 15,000ウォン／覆盆子酒 20,000ウォン／法酒 30,000ウォン／ソフトドリンク 2,000ウォン</span> <span class="ko" lang="ko">주류</span></li>
       </ul>
-      <p data-t="mInc" class="sz">料金は人数や内容で変わり、公開された価格表がありません。予約の電話で一緒に確認してお知らせします。</p>
+      <p data-t="mInc" class="sz">料理はお任せで、その日の材料によって変わります。3人以上の料金は予約の電話で確認します。米・白菜・唐辛子粉は国産と表示されています。価格は店内の価格表によるものです。</p>
     </td></tr>
   </table>
 
@@ -332,7 +333,7 @@
 
   <h2 data-t="hFaq">よくある質問</h2>
   <details><summary data-t="q1">アプリで予約できますか？</summary><p data-t="a1">予約アプリには入っておらず、予約は電話のみです。</p></details>
-  <details><summary data-t="q2">料金はいくらですか？</summary><p data-t="a2">公開された価格表がありません。予約の電話で1人あたりの料金を確認してお伝えします。</p></details>
+  <details><summary data-t="q2">料金はいくらですか？</summary><p data-t="a2">店内の価格表では、2人で80,000ウォンが基本で、お酒は別料金です。3人以上の料金は予約の電話で確認してお伝えします。</p></details>
   <details><summary data-t="q3">予約が取れなかったら？</summary><p data-t="a3">料金はいただきません。全額返金します。</p></details>
 
   <div class="close">
@@ -407,17 +408,18 @@
   "iClose": "不定休（電話で確認）",
   "iPark": "統営中央伝統市場の公営駐車場",
   "iCard": "使えます",
-  "m1": "ダチ（お酒を頼むと、その日の海産物のおつまみが次々に出てくるスタイル）",
-  "mInc": "料金は人数や内容で変わり、公開された価格表がありません。予約の電話で一緒に確認してお知らせします。",
+  "mInc": "料理はお任せで、その日の材料によって変わります。3人以上の料金は予約の電話で確認します。米・白菜・唐辛子粉は国産と表示されています。価格は店内の価格表によるものです。",
   "n1": "「ダチ」は統営の方言で「全部ある」という意味。刺身を中心に、焼き物・煮物・チヂミ・鍋など、その日の材料でいろいろな料理が出てきます。「パンダチ」はダチを手頃な値段にしたものです。",
   "n2": "量がとても多いので、お腹をすかせて行くのがおすすめです。",
   "n3": "材料がなくなると早い時間でも閉まることがあります。",
   "q1": "アプリで予約できますか？",
   "a1": "予約アプリには入っておらず、予約は電話のみです。",
   "q2": "料金はいくらですか？",
-  "a2": "公開された価格表がありません。予約の電話で1人あたりの料金を確認してお伝えします。",
+  "a2": "店内の価格表では、2人で80,000ウォンが基本で、お酒は別料金です。3人以上の料金は予約の電話で確認してお伝えします。",
   "checked": "この情報は2026年12月時点で確認できた韓国観光公社などの公開情報をもとにしています。訪問前に変更がないかご確認ください。",
-  "title": "テチュナム（대추나무）の予約方法｜統営パンダチ・電話予約のみ｜TamoCall"
+  "title": "テチュナム（대추나무）の予約方法｜統営パンダチ・電話予約のみ｜TamoCall",
+  "m1": "ダチのお膳　2人基本 80,000ウォン（お酒は別料金）",
+  "m2": "焼酎・ビール 各5,000ウォン／梅酒・清河など 15,000ウォン／覆盆子酒 20,000ウォン／法酒 30,000ウォン／ソフトドリンク 2,000ウォン"
  },
  "zh-TW": {
   "label": "繁體中文",
@@ -470,17 +472,18 @@
   "iClose": "不定期公休（請電話確認）",
   "iPark": "統營中央傳統市場公營停車場",
   "iCard": "可以刷卡",
-  "m1": "多吉（點酒後，店家會依當天食材一道道送上海鮮下酒菜）",
-  "mInc": "價格依人數與內容而定，沒有公開價目表。我們會在預約電話中一併確認後告訴您。",
+  "mInc": "菜色由店家決定，依當天食材而變。3 人以上的價格會在預約電話中確認。店內標示米、白菜、辣椒粉為韓國產。價格依據店內價目表。",
   "n1": "「多吉」是統營方言「什麼都有」的意思。以生魚片為主，還有烤物、燉菜、煎餅、湯等，依當天食材送上各種料理。「半多吉」是價格較實惠的版本。",
   "n2": "份量非常多，建議空腹前往。",
   "n3": "食材用完時，即使時間還早也可能打烊。",
   "q1": "可以用 App 預約嗎？",
   "a1": "沒有加入訂位 App，只能電話預約。",
   "q2": "價格多少？",
-  "a2": "沒有公開價目表。我們會在預約電話中確認每人價格後告訴您。",
+  "a2": "依店內價目表，2 人基本 80,000韓元，酒水另計。3 人以上的價格我們會在預約電話中確認後告訴您。",
   "checked": "本資訊依據 2026 年 12 月可查到的韓國觀光公社等公開資訊整理。前往前請再確認是否有變動。",
-  "title": "大棗樹（대추나무）預約方法｜統營半多吉・僅限電話｜TamoCall"
+  "title": "大棗樹（대추나무）預約方法｜統營半多吉・僅限電話｜TamoCall",
+  "m1": "多吉套餐　2 人基本 80,000韓元（酒水另計）",
+  "m2": "燒酒、啤酒 各5,000韓元／梅酒、清河等 15,000韓元／覆盆子酒 20,000韓元／法酒 30,000韓元／飲料 2,000韓元"
  },
  "zh-CN": {
   "label": "简体中文",
@@ -533,17 +536,18 @@
   "iClose": "不定期休息（请电话确认）",
   "iPark": "统营中央传统市场公营停车场",
   "iCard": "可以刷卡",
-  "m1": "多吉（点酒后，店家会按当天食材一道道送上海鲜下酒菜）",
-  "mInc": "价格按人数和内容而定，没有公开价目表。我们会在预约电话中一并确认后告诉您。",
+  "mInc": "菜品由店家决定，随当天食材变化。3 人以上的价格会在预约电话中确认。店内标示大米、白菜、辣椒粉为韩国产。价格依据店内价目表。",
   "n1": "“多吉”是统营方言“什么都有”的意思。以生鱼片为主，还有烤物、炖菜、煎饼、汤等，按当天食材送上各种料理。“半多吉”是价格更实惠的版本。",
   "n2": "分量非常多，建议空腹前往。",
   "n3": "食材用完时，即使时间还早也可能关门。",
   "q1": "可以用 App 预约吗？",
   "a1": "没有加入订位 App，只能电话预约。",
   "q2": "价格多少？",
-  "a2": "没有公开价目表。我们会在预约电话中确认每人价格后告诉您。",
+  "a2": "根据店内价目表，2 人基本 80,000韩元，酒水另计。3 人以上的价格我们会在预约电话中确认后告诉您。",
   "checked": "本信息依据 2026 年 12 月可查到的韩国观光公社等公开信息整理。前往前请再确认是否有变动。",
-  "title": "大枣树（대추나무）预约方法｜统营半多吉・仅限电话｜TamoCall"
+  "title": "大枣树（대추나무）预约方法｜统营半多吉・仅限电话｜TamoCall",
+  "m1": "多吉套餐　2 人基本 80,000韩元（酒水另计）",
+  "m2": "烧酒、啤酒 各5,000韩元／梅酒、清河等 15,000韩元／覆盆子酒 20,000韩元／法酒 30,000韩元／饮料 2,000韩元"
  },
  "en": {
   "label": "English",
@@ -596,17 +600,18 @@
   "iClose": "Irregular (check by phone)",
   "iPark": "Public car park of Tongyeong Jungang Traditional Market",
   "iCard": "Accepted",
-  "m1": "Dachi (order drinks and the kitchen keeps sending out seafood dishes made from the day's catch)",
-  "mInc": "The price depends on the number of people and what is served, and there is no public price list. We confirm it on the booking call and let you know.",
+  "mInc": "The kitchen decides the dishes based on the day's catch. We confirm the price for three or more on the booking call. Rice, cabbage and chilli powder are labelled as Korean. Prices are from the price board in the restaurant.",
   "n1": "\"Dachi\" means \"everything's here\" in the Tongyeong dialect. Expect raw fish plus grilled, braised and fried dishes and stews from whatever came in that day. \"Ban-dachi\" is the more affordable version.",
   "n2": "Portions are huge — come hungry.",
   "n3": "It may close early in the evening once the food runs out.",
   "q1": "Can I book in an app?",
   "a1": "It isn't on booking apps. Reservations are by phone only.",
   "q2": "How much does it cost?",
-  "a2": "There is no public price list. We confirm the price per person on the booking call and tell you.",
+  "a2": "The price board says 80,000 won is the base for two people, with drinks extra. We confirm the price for three or more on the booking call.",
   "checked": "Based on public information, including the Korea Tourism Organization, available in December 2026. Please check for changes before you go.",
-  "title": "How to book Daechunamu (대추나무), Tongyeong ban-dachi — phone only | TamoCall"
+  "title": "How to book Daechunamu (대추나무), Tongyeong ban-dachi — phone only | TamoCall",
+  "m1": "Dachi spread — 80,000 won base for two (drinks extra)",
+  "m2": "Soju, beer 5,000 won each / plum wine, Cheongha etc. 15,000 won / bokbunja wine 20,000 won / beopju 30,000 won / soft drinks 2,000 won"
  },
  "ko": {
   "label": "한국어",
@@ -659,17 +664,18 @@
   "iClose": "비정기 휴무 (전화 확인)",
   "iPark": "통영중앙전통시장 공영주차장",
   "iCard": "가능",
-  "m1": "다찌 (술을 시키면 그날 재료로 만든 해산물 안주가 계속 나오는 방식)",
-  "mInc": "가격은 인원과 구성에 따라 달라지고 공개된 가격표가 없습니다. 예약 전화에서 함께 확인해 알려 드립니다.",
+  "mInc": "안주는 주방에서 그날 재료로 알아서 냅니다. 3인 이상 가격은 예약 전화에서 확인합니다. 쌀·배추·고춧가루는 국내산으로 표기돼 있습니다. 가격은 매장 가격표 기준입니다.",
   "n1": "다찌는 '다 있지'라는 뜻의 통영 사투리입니다. 회를 중심으로 구이, 찜, 전, 탕 등 그날 재료로 여러 음식이 나옵니다. 반다찌는 다찌를 저렴하게 즐기는 곳입니다.",
   "n2": "양이 매우 많으니 빈속으로 가는 것이 좋습니다.",
   "n3": "재료가 떨어지면 이른 시간에도 문을 닫을 수 있습니다.",
   "q1": "앱으로 예약할 수 있나요?",
   "a1": "예약 앱에는 없고 전화로만 예약을 받습니다.",
   "q2": "가격은 얼마인가요?",
-  "a2": "공개된 가격표가 없습니다. 예약 전화에서 1인 가격을 확인해 알려 드립니다.",
+  "a2": "매장 가격표 기준 2인 기본 80,000원이고 주류는 별도입니다. 3인 이상 가격은 예약 전화에서 확인해 알려 드립니다.",
   "checked": "2026년 12월에 확인한 한국관광공사 등 공개 정보를 바탕으로 정리했습니다. 방문 전에 바뀐 내용이 없는지 확인해 주세요.",
-  "title": "대추나무 예약 방법 | 통영 반다찌·전화 예약만 | TamoCall"
+  "title": "대추나무 예약 방법 | 통영 반다찌·전화 예약만 | TamoCall",
+  "m1": "다찌 상차림　2인 기본 80,000원 (주류 별도)",
+  "m2": "소주·맥주 각 5,000원 / 매실마을·청하 등 15,000원 / 복분자 20,000원 / 법주 30,000원 / 음료수 2,000원"
  }
 };
 
