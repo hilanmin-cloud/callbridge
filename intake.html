@@ -94,14 +94,14 @@
 
   label { display: block; font-size: 13.5px; font-weight: 600; color: var(--muted); margin-bottom: 7px; }
   .fld { position: relative; }
-  input[type=text], input[type=url], input[type=tel], input[type=email], input[type=date], select.tm, textarea {
+  input[type=text], input[type=url], input[type=tel], input[type=email], input[type=date], select.tm, select.gsel, textarea {
     width: 100%; min-height: 54px; padding: 0 16px; font: inherit; font-size: 16px;
     border: 1px solid var(--line); border-radius: 11px; background: var(--card); color: var(--ink);
     transition: border-color .18s, box-shadow .18s; }
   /* 시간: 브라우저 기본 시계(오전/오후가 기기 언어로 표시됨) 대신 24시간 목록 */
-  select.tm { appearance: none; -webkit-appearance: none; cursor: pointer; padding-right: 38px;
+  select.tm, select.gsel { appearance: none; -webkit-appearance: none; cursor: pointer; padding-right: 38px;
     background: var(--card) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%236B7A77' stroke-width='1.8'/%3E%3C/svg%3E") no-repeat right 14px center; }
-  select.tm:focus { outline: 0; border-color: var(--teal); box-shadow: 0 0 0 3px rgba(15,94,92,.12); }
+  select.tm:focus, select.gsel:focus { outline: 0; border-color: var(--teal); box-shadow: 0 0 0 3px rgba(15,94,92,.12); }
   textarea { min-height: 88px; padding: 14px 16px; resize: vertical; line-height: 1.6; }
   input:focus, textarea:focus { outline: 0; border-color: var(--teal);
     box-shadow: 0 0 0 3px rgba(15,94,92,.12); }
@@ -132,6 +132,12 @@
 
   /* 칩 */
   .chips { display: flex; flex-wrap: wrap; gap: 9px; }
+  .grp { border: 1px solid var(--line); border-left: 4px solid var(--coral, #F0603F); border-radius: 14px;
+    padding: 16px 18px; display: grid; gap: 12px; background: var(--card, #fff); }
+  .grp[hidden] { display: none; }
+  .grp .grpT { margin: 0; font-weight: 800; font-size: 16px; }
+  .grp label { display: block; font-size: 13.5px; font-weight: 600; margin-bottom: 6px; }
+  .grp select.gsel { width: 100%; }
   .chip { min-height: 46px; padding: 0 18px; border-radius: 23px; border: 1px solid var(--line);
     background: var(--card); color: var(--muted); font: inherit; font-size: 14px; cursor: pointer;
     display: inline-flex; align-items: center; gap: 8px;
@@ -361,6 +367,33 @@
         </div>
       </div>
 
+      <div id="grpBox" class="grp" hidden>
+        <p class="grpT" data-t="grpTitle"></p>
+        <p class="hint" data-t="grpLead" style="margin-top:4px"></p>
+        <div class="two">
+          <div class="fld">
+            <label for="gMenu" data-t="grpMenu"></label>
+            <select id="gMenu" class="gsel">
+              <option value="course" data-t="grpM1"></option>
+              <option value="alacarte" data-t="grpM2"></option>
+              <option value="venue" data-t="grpM3"></option>
+            </select>
+          </div>
+          <div class="fld">
+            <label for="gBudget" data-t="grpBudget"></label>
+            <input type="text" id="gBudget" inputmode="numeric" placeholder="30000">
+          </div>
+        </div>
+        <div class="fld">
+          <label for="gDiet" data-t="grpDiet"></label>
+          <input type="text" id="gDiet">
+        </div>
+        <div class="fld">
+          <label for="gNote" data-t="grpNote"></label>
+          <input type="text" id="gNote">
+        </div>
+      </div>
+
       <div>
         <label data-t="condLabel"></label>
         <div class="chips">
@@ -454,7 +487,8 @@
       errEmail: "メールアドレスを正しく入力してください。",
       errName: "予約者名を入力してください。",
       errPast: "過去の日時は選べません。",
-      errParty: "8名以上は団体予約のため、別途ご相談ください。",
+      grpTitle: "団体予約（8〜30名）・₩29,900", grpLead: "人数にかかわらず定額です。お店にコース・予算・予約金の条件を確認し、条件をお知らせしてご承認いただいてから確定します。結果は48時間以内にお知らせします。予約金を銀行振込でしか受け付けないお店は予約できず、その場合は全額返金します。", grpMenu: "メニューの希望", grpM1: "コース料理", grpM2: "単品をいくつか注文", grpM3: "お店のおすすめでOK", grpBudget: "1人あたりの予算（ウォン・任意）", grpDiet: "食べられないもの・アレルギー（任意）", grpNote: "その他のご要望（任意）例：到着時間が違う人がいる、子ども連れ", planGrp: "団体予約", planGrpD: "8〜30名・人数にかかわらず定額・条件確認後に確定",
+      errParty: "31名以上はお問い合わせページからご相談ください。",
       planTitle: "お支払い方法",
       plan1: "今回の1件",
       plan1d: "1件のご依頼",
@@ -571,7 +605,8 @@
       errEmail: "請輸入正確的電子郵件。",
       errName: "請輸入訂位人姓名。",
       errPast: "無法選擇過去的時間。",
-      errParty: "8人以上屬於團體訂位，請另外聯繫我們。",
+      grpTitle: "團體訂位（8〜30人）・₩29,900", grpLead: "不論人數皆為固定費用。我們會向店家確認套餐、預算與訂金條件，告知您並取得同意後才確定。48小時內通知結果。只接受銀行轉帳訂金的店家無法預約，此時全額退款。", grpMenu: "餐點希望", grpM1: "套餐", grpM2: "單點數道", grpM3: "交給店家推薦", grpBudget: "每人預算（韓元・選填）", grpDiet: "不能吃的食物・過敏（選填）", grpNote: "其他要求（選填）例：有人較晚抵達、帶小孩", planGrp: "團體訂位", planGrpD: "8〜30人・不論人數固定費用・確認條件後確定",
+      errParty: "31人以上請從聯絡我們頁面洽詢。",
       planTitle: "付款方式",
       plan1: "本次1件",
       plan1d: "單次委託",
@@ -688,7 +723,8 @@
       errEmail: "请输入正确的电子邮件。",
       errName: "请输入预订人姓名。",
       errPast: "无法选择过去的时间。",
-      errParty: "8人以上属于团体预订，请另外联系我们。",
+      grpTitle: "团体预订（8〜30人）・₩29,900", grpLead: "不论人数均为固定费用。我们会向店家确认套餐、预算和订金条件，告知您并取得同意后才确定。48小时内通知结果。只接受银行转账订金的店家无法预订，此时全额退款。", grpMenu: "餐点希望", grpM1: "套餐", grpM2: "单点几道", grpM3: "交给店家推荐", grpBudget: "每人预算（韩元・选填）", grpDiet: "不能吃的食物・过敏（选填）", grpNote: "其他要求（选填）例：有人较晚到、带小孩", planGrp: "团体预订", planGrpD: "8〜30人・不论人数固定费用・确认条件后确定",
+      errParty: "31人以上请从联系我们页面咨询。",
       planTitle: "付款方式",
       plan1: "本次1件",
       plan1d: "单次委托",
@@ -805,7 +841,8 @@
       errEmail: "Please enter a valid email address.",
       errName: "Please enter the booking name.",
       errPast: "You cannot choose a time in the past.",
-      errParty: "Groups of 8 or more need a separate arrangement. Please contact us.",
+      grpTitle: "Group booking (8–30 people) · ₩29,900", grpLead: "One flat fee, whatever the group size. We check the set menu, budget and deposit terms with the restaurant, send them to you, and confirm only after you approve. Results within 48 hours. Restaurants that only accept a deposit by Korean bank transfer can't be booked — in that case you get a full refund.", grpMenu: "Menu preference", grpM1: "Set course", grpM2: "Several dishes to share", grpM3: "Whatever the restaurant recommends", grpBudget: "Budget per person (KRW, optional)", grpDiet: "Foods to avoid / allergies (optional)", grpNote: "Other requests (optional), e.g. some arrive later, children", planGrp: "Group booking", planGrpD: "8–30 people · flat fee · confirmed after you approve the terms",
+      errParty: "For 31 or more people, please contact us.",
       planTitle: "How to pay",
       plan1: "This one booking",
       plan1d: "A single request",
@@ -922,7 +959,8 @@
       errEmail: "이메일을 올바르게 입력해 주세요.",
       errName: "예약자명을 입력해 주세요.",
       errPast: "지난 일시는 선택할 수 없습니다.",
-      errParty: "8명 이상은 단체 예약이라 별도로 문의해 주세요.",
+      grpTitle: "단체 예약 (8~30명) · 29,900원", grpLead: "인원과 관계없이 정액입니다. 식당에 코스·예산·예약금 조건을 확인해 알려 드리고, 승인해 주시면 확정합니다. 결과는 48시간 안에 안내합니다. 예약금을 계좌이체로만 받는 식당은 예약할 수 없으며, 이 경우 전액 환불합니다.", grpMenu: "메뉴 희망", grpM1: "코스 요리", grpM2: "단품 여러 개", grpM3: "식당 추천대로", grpBudget: "1인 예산 (원, 선택)", grpDiet: "못 먹는 음식·알레르기 (선택)", grpNote: "기타 요청 (선택) 예: 늦게 오는 사람이 있음, 아이 동반", planGrp: "단체 예약", planGrpD: "8~30명 · 인원 무관 정액 · 조건 확인 후 확정",
+      errParty: "31명 이상은 문의하기로 상담해 주세요.",
       planTitle: "결제 방법",
       plan1: "이번 1건",
       plan1d: "한 건 요청",
@@ -1176,6 +1214,10 @@
 
   /* ---------- 패스(잔여 횟수) ---------- */
   var myCredit = null, useCredit = false, creditTouched = false;
+  var GROUP_MIN = 8, PARTY_MAX = 30;
+  function isGroup() { return party >= GROUP_MIN; }
+  // 패스는 1건 예약에만 쓴다 (단체 예약에는 쓰지 않는다)
+  function creditOn() { return !!(useCredit && myCredit && !isGroup()); }
 
   function loadCredits() {
     var box = $("creditBox");
@@ -1220,15 +1262,29 @@
 
   /* 결제 방법 선택 — 패스가 있으면 숨기고, 없으면 1건/3회 패스 중 고르게 한다 */
   var plan = "single", planTouched = false;   // single | pass3
-  var PRICE = { single: 9900, pass3: 19900 };
-  var USD_PRICE = { single: "7.49", pass3: "14.99" };   // 페이팔 결제 금액 (서버 paypal-order와 같아야 함)
+  var PRICE = { single: 9900, pass3: 19900, group: 29900 };
+  var USD_PRICE = { single: "7.49", pass3: "14.99", group: "22.49" };   // 페이팔 결제 금액 (서버 paypal-order와 같아야 함)
 
   function drawPlan() {
     var box = $("planBox");
     if (!box) return;
 
     // 쓸 수 있는 패스가 있으면 상품을 고를 필요가 없다
-    if (myCredit && useCredit) { box.innerHTML = ""; return; }
+    if (creditOn()) { box.innerHTML = ""; return; }
+
+    // 단체(8명 이상)는 정액 단체 요금 하나만
+    if (isGroup()) {
+      plan = "group";
+      box.innerHTML = "<div class='planPick'>" +
+        "<span class='lbl'>" + t("planTitle") + "</span>" +
+        "<label class='planOpt on' data-p='group'>" +
+          "<input type='radio' name='plan' value='group' checked>" +
+          "<span class='t'><b>" + t("planGrp") + "</b><span>" + t("planGrpD") + "</span></span>" +
+          "<span class='amt'>₩" + PRICE.group.toLocaleString() + "</span></label>" +
+        "</div>";
+      return;
+    }
+    if (plan === "group") plan = "single";
 
     function opt(id, nm, ds, amt, save) {
       return "<label class='planOpt" + (plan === id ? " on" : "") + "' data-p='" + id + "'>" +
@@ -1271,7 +1327,7 @@
   function drawTotal() {
     var el = $("totalAmt");
     if (!el) return;
-    el.textContent = (useCredit && myCredit) ? "₩0"
+    el.textContent = creditOn() ? "₩0"
       : "₩" + PRICE[plan].toLocaleString() + " · US$" + USD_PRICE[plan];
   }
 
@@ -1323,9 +1379,14 @@
 
   /* ---------- 인원 ---------- */
   var party = 2;
-  function drawParty() { $("party").textContent = party; drawSummary(); }
+  function drawParty() {
+    $("party").textContent = party;
+    var g = $("grpBox"); if (g) g.hidden = !isGroup();
+    var cb = $("creditBox"); if (cb && myCredit) cb.style.display = isGroup() ? "none" : "";
+    drawPlan(); drawTotal(); drawSummary();
+  }
   $("minus").addEventListener("click", function () { if (party > 1) { party--; drawParty(); } });
-  $("plus").addEventListener("click", function () { if (party < 20) { party++; drawParty(); } });
+  $("plus").addEventListener("click", function () { if (party < PARTY_MAX) { party++; drawParty(); } });
 
   /* ---------- 칩 ---------- */
   Array.prototype.forEach.call(document.querySelectorAll(".chip"), function (b) {
@@ -1612,6 +1673,12 @@
         party_size: party,
         booking_name: ($("bname").value || "").trim(),
         note_to_venue: ($("note").value || "").trim() || null,
+        group_info: party >= 8 ? {
+          menu: $("gMenu").value,
+          budget_pp: parseInt(String($("gBudget").value || "").replace(/[^0-9]/g, ""), 10) || null,
+          diet: ($("gDiet").value || "").trim().slice(0, 200) || null,
+          note: ($("gNote").value || "").trim().slice(0, 300) || null
+        } : null,
         status: "received"
       },
       slots: slots,
@@ -1750,7 +1817,7 @@
     if (!d.customer.email || !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(d.customer.email)) {
       toast("err", t("errEmail")); $("email").focus(); return;
     }
-    if (d.request.party_size >= 8) { toast("err", t("errParty")); return; }
+    if (d.request.party_size > PARTY_MAX) { toast("err", t("errParty")); return; }
     var now = Date.now();
     var past = d.slots.some(function (s) { return new Date(s.slot_at).getTime() < now; });
     if (past) { toast("err", t("errPast")); return; }
@@ -1764,7 +1831,7 @@
     toast("info", t("saving"));
 
     // 패스로 처리하지 않는 요청은 결제가 끝나야 운영자 대기열에 들어간다
-    var needPay = !(useCredit && myCredit);
+    var needPay = !creditOn();
     d.request.status = needPay ? "pending_payment" : "received";
 
     var ids = { customer: uuid() };
@@ -1805,7 +1872,7 @@
         if (authToken) {
           var fn = null, arg = null;
           // 3회 패스는 결제 승인 후 서버(nicepay-approve)가 지급한다
-          if (useCredit && myCredit) {
+          if (creditOn()) {
             fn = "use_credit"; arg = { p_request_id: ids.request };
           }
           if (fn) {
@@ -1848,7 +1915,7 @@
         } catch (e) {}
         if (needPay) {
           // 결제 완료 후 나이스페이 → nicepay-approve → intake.html?paid=코드 로 돌아온다
-          pendingPay = { request: ids.request, plan: plan, email: d.customer.email,
+          pendingPay = { request: ids.request, plan: isGroup() ? "group" : plan, email: d.customer.email,
                          name: d.customer.display_name };
           showPayChoice();
           return;
