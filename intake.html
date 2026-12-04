@@ -1965,6 +1965,11 @@
     } catch (e) {}
   })();
 
+  /* 홈페이지 단체 요금에서 들어오면(?group=1) 8명부터 시작한다 */
+  try {
+    if (/[?&]group=1\b/.test(location.search) && party < GROUP_MIN) { party = GROUP_MIN; drawParty(); }
+  } catch (e) {}
+
   applyLang();
   drawPlan();
   initAuth();
