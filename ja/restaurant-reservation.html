@@ -1,0 +1,296 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>韓国レストランの電話予約代行｜電話でしか予約できないお店も｜TamoCall</title>
+<meta name="description" content="韓国の飲食店は「電話予約のみ」のお店が多く、韓国語や韓国の電話番号がないと予約できません。TamoCallは韓国語で代わりに電話し、席を確保します。1件₩9,900、予約が取れなければ料金はいただきません。">
+<link rel="canonical" href="https://tamocall.com/ja/restaurant-reservation.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="TamoCall">
+<meta property="og:title" content="韓国レストランの電話予約代行｜TamoCall">
+<meta property="og:description" content="電話でしか予約できない韓国のお店も、韓国語で代わりに電話して予約します。取れなければ無料。">
+<meta property="og:url" content="https://tamocall.com/ja/restaurant-reservation.html">
+<meta property="og:locale" content="ja_JP">
+<meta name="robots" content="index, follow">
+<meta name="theme-color" content="#0F5E5C">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Service",
+      "@id": "https://tamocall.com/ja/restaurant-reservation.html#service",
+      "name": "韓国レストラン電話予約代行",
+      "serviceType": "Restaurant reservation by phone (Korea)",
+      "provider": { "@type": "Organization", "name": "TamoCall (TAMO)", "url": "https://tamocall.com/" },
+      "areaServed": { "@type": "Country", "name": "South Korea" },
+      "availableLanguage": ["ja", "zh-Hant", "zh-Hans", "en", "ko"],
+      "offers": [
+        { "@type": "Offer", "name": "レストラン予約（1件）", "price": "9900", "priceCurrency": "KRW" },
+        { "@type": "Offer", "name": "3回パス（3か月有効）", "price": "19900", "priceCurrency": "KRW" },
+        { "@type": "Offer", "name": "団体（8〜30名）", "price": "29900", "priceCurrency": "KRW" }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "TamoCall", "item": "https://tamocall.com/?lang=ja" },
+        { "@type": "ListItem", "position": 2, "name": "韓国レストランの電話予約代行" }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        { "@type": "Question", "name": "予約が取れなかった場合の料金は？",
+          "acceptedAnswer": { "@type": "Answer", "text": "料金はいただきません。全額返金し、そのお店の空いている時間をお知らせします。" } },
+        { "@type": "Question", "name": "韓国の電話番号がなくても予約できますか？",
+          "acceptedAnswer": { "@type": "Answer", "text": "はい。お店には私たちの番号を予約連絡先として伝え、お店からの確認の電話も私たちが受けて内容をお伝えします。" } },
+        { "@type": "Question", "name": "誰がお店に電話するのですか？",
+          "acceptedAnswer": { "@type": "Answer", "text": "AIアシスタントが身元を明かしたうえで韓国語で電話します。お店が人との通話を希望された場合や、やりとりが複雑な場合は担当者が引き継ぎます。" } },
+        { "@type": "Question", "name": "何日前までに依頼すればいいですか？",
+          "acceptedAnswer": { "@type": "Answer", "text": "受付は韓国時間9:00〜24:00で、24時間以内に結果をご連絡します。当日分しか受け付けないお店は、前日までにご依頼いただければ受付開始時刻に電話します。" } },
+        { "@type": "Question", "name": "希望の時間が満席だったら？",
+          "acceptedAnswer": { "@type": "Answer", "text": "依頼時に第2・第3希望を伺います。その範囲内であれば、通話中にその場で確定します。" } }
+      ]
+    }
+  ]
+}
+</script>
+<style>
+  :root {
+    color-scheme: light only;
+    --teal: #0F5E5C; --teal-d: #0A4443; --teal-l: #2E7D7A;
+    --coral: #F0603F; --coral-d: #D4482A;
+    --gold: #C9962F;
+    --ink: #1A2422; --muted: #6B7A77; --line: #E6E2DD;
+    --soft: #FFF1EB; --mist: #F3F7F6; --bg: #FFFBF8; --card: #FFFFFF;
+    box-sizing: border-box;
+  }
+  * { box-sizing: inherit; }
+  body { margin: 0; background: var(--bg); color: var(--ink);
+    font-family: "Pretendard", "Noto Sans JP", "Noto Sans TC", system-ui, sans-serif;
+    font-size: 16px; line-height: 1.7; }
+  .skip { position: absolute; left: -9999px; }
+  .skip:focus { left: 14px; top: 14px; z-index: 100; background: var(--teal); color: #fff; padding: 10px 16px; border-radius: 8px; }
+  .wrap { max-width: 860px; margin: 0 auto; padding-left: 24px; padding-right: 24px; }
+
+  /* 상단 바 — index.html과 동일 */
+  .bar { border-bottom: 1px solid var(--line); background: rgba(255,251,248,.92);
+    backdrop-filter: blur(8px); position: sticky; top: 0; z-index: 20; }
+  .bar .in { max-width: 1200px; min-height: 64px; display: flex; gap: 9px; align-items: center;
+    justify-content: space-between; padding-top: 10px; padding-bottom: 10px; }
+  .logo { display: flex; align-items: center; gap: 9px; font-size: 18px; font-weight: 800; color: var(--teal); text-decoration: none; }
+  .logo .dot { width: 10px; height: 10px; border-radius: 5px; background: var(--coral); }
+  .right { display: flex; align-items: center; gap: 9px; }
+  .langwrap { position: relative; }
+  .langbtn { display: inline-flex; align-items: center; gap: 7px; font: inherit; font-size: 13.5px;
+    min-height: 38px; padding: 0 13px; border-radius: 19px; border: 1px solid var(--line);
+    background: var(--card); color: var(--ink); cursor: pointer; }
+  .langbtn:hover, .langbtn[aria-expanded="true"] { border-color: var(--teal); }
+  .langbtn svg { width: 16px; height: 16px; fill: none; stroke: var(--teal); stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+  @media (max-width: 600px) { .langTxt { display: none; } .langbtn { padding: 0 11px; } }
+  .langs { display: none; position: absolute; right: 0; top: calc(100% + 7px); z-index: 30;
+    flex-direction: column; gap: 2px; min-width: 150px; padding: 6px; background: var(--card);
+    border: 1px solid var(--line); border-radius: 12px; box-shadow: 0 8px 26px rgba(15,94,92,.14); }
+  .langs.open { display: flex; }
+  .langs button { font: inherit; font-size: 14px; min-height: 42px; padding: 0 13px; border-radius: 8px;
+    border: 0; background: transparent; color: var(--ink); cursor: pointer; text-align: left; }
+  .langs button:hover { background: var(--mist); }
+  .langs button[aria-pressed="true"] { background: var(--mist); color: var(--teal); font-weight: 700; }
+
+  .btn { display: inline-flex; align-items: center; justify-content: center; min-height: 56px;
+    padding: 0 30px; border-radius: 11px; font-size: 16px; font-weight: 700; text-decoration: none;
+    border: 0; background: var(--coral); color: #fff; box-shadow: 0 2px 10px rgba(240,96,63,.22);
+    transition: transform .18s, background .18s; }
+  .btn:hover { background: var(--coral-d); transform: translateY(-2px); }
+  .btn.sm { min-height: 44px; padding: 0 18px; font-size: 14px; }
+
+  /* 본문 */
+  .crumb { font-size: 13px; color: var(--muted); margin: 22px 0 0; }
+  .crumb a { color: var(--muted); }
+  .hero { padding: 18px 0 30px; }
+  .tag { display: inline-block; font-size: 12.5px; font-weight: 700; color: var(--coral-d);
+    background: var(--soft); border-radius: 999px; padding: 4px 12px; }
+  h1 { font-size: clamp(26px, 5vw, 36px); line-height: 1.3; margin: 12px 0 6px; letter-spacing: -.01em; }
+  .ko-name { font-size: 15px; color: var(--muted); margin: 0 0 16px; }
+  .lead { font-size: 17px; margin: 0 0 22px; }
+  h2 { font-size: 22px; margin: 44px 0 14px; color: var(--teal-d); }
+
+  .keybox { background: var(--card); border: 1px solid var(--line); border-left: 5px solid var(--coral);
+    border-radius: 12px; padding: 18px 20px; }
+  .keybox dl { display: grid; grid-template-columns: max-content 1fr; gap: 8px 18px; margin: 0; }
+  .keybox dt { font-weight: 700; color: var(--teal); }
+  .keybox dd { margin: 0; }
+
+  table.info { width: 100%; border-collapse: collapse; background: var(--card);
+    border: 1px solid var(--line); border-radius: 12px; overflow: hidden; }
+  table.info th, table.info td { text-align: left; vertical-align: top; padding: 12px 16px; border-bottom: 1px solid var(--line); }
+  table.info tr:last-child th, table.info tr:last-child td { border-bottom: 0; }
+  table.info th { width: 30%; background: var(--mist); font-weight: 700; color: var(--teal-d); font-size: 15px; }
+  .ko { display: block; font-size: 14px; color: var(--muted); margin-top: 3px; }
+  .menu { margin: 0; padding-left: 18px; }
+  .sz { margin: 6px 0 0; font-size: 14px; color: var(--muted, #6b6b6b); }
+
+  ol.steps { counter-reset: s; list-style: none; padding: 0; margin: 0; display: grid; gap: 12px; }
+  ol.steps li { counter-increment: s; position: relative; background: var(--card); border: 1px solid var(--line);
+    border-radius: 12px; padding: 16px 18px 16px 62px; }
+  ol.steps li::before { content: counter(s); position: absolute; left: 18px; top: 16px; width: 30px; height: 30px;
+    border-radius: 15px; background: var(--teal); color: #fff; font-weight: 800; display: grid; place-items: center; font-size: 15px; }
+  ol.steps strong { display: block; margin-bottom: 2px; }
+
+  ul.notes { margin: 0; padding-left: 20px; display: grid; gap: 8px; }
+
+  .card-ko { background: var(--teal); color: #fff; border-radius: 14px; padding: 20px 22px; }
+  .card-ko .big { font-size: 22px; font-weight: 800; margin: 6px 0; }
+  .card-ko .sub { opacity: .85; font-size: 14px; margin: 0; }
+
+  details { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 0 18px; margin-bottom: 10px; }
+  summary { cursor: pointer; font-weight: 700; padding: 15px 0; list-style: none; }
+  summary::-webkit-details-marker { display: none; }
+  summary::after { content: "＋"; float: right; color: var(--teal); }
+  details[open] summary::after { content: "－"; }
+  details p { margin: 0 0 16px; }
+
+  .close { background: var(--soft); border-radius: 16px; padding: 28px 24px; text-align: center; margin: 48px 0 0; }
+  .close p { margin: 0 0 16px; font-size: 17px; font-weight: 700; }
+  .checked { font-size: 13px; color: var(--muted); margin: 28px 0 0; }
+
+  footer { border-top: 1px solid var(--line); padding: 26px 0 44px; font-size: 13px; color: var(--muted); margin-top: 56px; }
+  footer .in { display: flex; flex-wrap: wrap; gap: 14px; justify-content: space-between; }
+  footer a { color: var(--muted); text-decoration: none; } footer a:hover, footer a:focus-visible { color: var(--teal); text-decoration: underline; text-underline-offset: 3px; }
+  @media (max-width: 600px) {
+    table.info th { width: 36%; padding: 11px 12px; }
+    table.info td { padding: 11px 12px; }
+    .keybox dl { grid-template-columns: 1fr; gap: 2px 0; }
+    .keybox dd { margin-bottom: 8px; }
+  }
+  .grid2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 12px; }
+  .pain { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 16px 18px; }
+  .pain strong { display: block; color: var(--teal-d); margin-bottom: 4px; }
+  .price .amt { display:block; font-weight: 800; color: var(--coral-d); white-space: nowrap; }
+  .glist { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 10px; }
+  .glist a { display: block; background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 13px 16px; color: var(--ink); text-decoration: none; }
+  .glist a:hover { border-color: var(--teal); }
+  .glist .area { font-size: 12.5px; color: var(--coral-d); font-weight: 700; }
+  .glist .nm { display: block; font-weight: 700; }
+  .glist .ds { display: block; font-size: 14px; color: var(--muted); }
+  table.phr td:first-child { width: 42%; }
+  table.phr .ko { font-size: 16px; color: var(--ink); font-weight: 700; margin: 0; }
+  table.phr .rd { display: block; font-size: 13px; color: var(--muted); }
+  .langlinks { font-size: 13px; color: var(--muted); }
+  .langlinks a { color: var(--muted); margin-left: 8px; }
+</style>
+<!-- 방문 통계: Cloudflare Web Analytics (쿠키 없음) -->
+<script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "98c5f690cf8c470f8c30abceac907850"}'></script>
+<script>
+/* 유입 경로 기억(30일): 처음 들어온 페이지·이전 사이트·홍보 꼬리표(utm). 예약 요청을 보낼 때만 함께 전송된다. */
+(function () {
+  try {
+    var K = "tc-src", now = Date.now(), q = new URLSearchParams(location.search), u = {}, old = null, ref = "";
+    ["utm_source", "utm_medium", "utm_campaign"].forEach(function (k) { var v = q.get(k); if (v) u[k.slice(4)] = v.slice(0, 60); });
+    try { old = JSON.parse(localStorage.getItem(K) || "null"); } catch (e) {}
+    try { var r = document.referrer && new URL(document.referrer); if (r && r.hostname !== location.hostname) ref = r.hostname; } catch (e) {}
+    if (!old || now - (old.t || 0) > 2592e6 || u.source) {
+      localStorage.setItem(K, JSON.stringify({ lp: location.pathname.slice(0, 100), ref: ref, utm: u, t: now }));
+    }
+  } catch (e) {}
+  try { localStorage.setItem("cb-lang", "ja"); } catch (e) {}
+})();
+</script>
+</head>
+<body>
+<a class="skip" href="#main">本文へスキップ</a>
+<header class="bar">
+  <div class="wrap in">
+    <a class="logo" href="../index.html?lang=ja"><span class="dot"></span>TamoCall</a>
+    <div class="right">
+      <a href="../intake.html?lang=ja" class="btn sm">予約する</a>
+    </div>
+  </div>
+</header>
+<main id="main" class="wrap">
+  <p class="crumb"><a href="../index.html?lang=ja">TamoCall</a> › 韓国レストランの電話予約代行</p>
+
+  <section class="hero">
+    <span class="tag">韓国旅行・電話予約代行</span>
+    <h1>韓国レストランの電話予約代行</h1>
+    <p class="ko-name" lang="ko">한국 식당 전화 예약 대행</p>
+    <p class="lead">韓国の人気店には「予約は電話のみ」というお店がたくさんあります。韓国語が話せなくても、韓国の電話番号がなくても大丈夫。TamoCallが韓国語で代わりにお店に電話して、席を確保します。予約が取れなければ料金はいただきません。</p>
+    <a href="../intake.html?lang=ja" class="btn">レストランを予約する ₩9,900</a>
+  </section>
+
+  <h2>こんなときにご利用ください</h2>
+  <div class="grid2">
+    <div class="pain"><strong>電話でしか予約できない</strong>キャッチテーブルなどの予約アプリに載っていない、地元の人が通う名店。</div>
+    <div class="pain"><strong>韓国語で話せない</strong>電話しても韓国語のみの対応で、人数や時間をうまく伝えられない。</div>
+    <div class="pain"><strong>韓国の電話番号がない</strong>お店から確認の折り返し電話が来ても受けられない。</div>
+    <div class="pain"><strong>受付開始と同時に電話が集中</strong>当日分のみ受付のお店など、時間ちょうどにかけ続ける必要がある。</div>
+  </div>
+
+  <h2>ご利用の流れ</h2>
+  <ol class="steps">
+    <li><strong>リクエストを送る</strong>お店の名前、日時、人数と、第1希望が満席だった場合に受け入れられる条件をお知らせください。お店の電話番号やNAVERマップのリンクがあれば一緒にどうぞ。</li>
+    <li><strong>韓国語でお店に電話します</strong>お店が落ち着いている時間に電話し、席やお店のルールを確認したうえで、お知らせいただいた範囲内で予約を確定します。</li>
+    <li><strong>結果を日本語で受け取る</strong>確定内容と、注文の単位や会計の仕方などお店の利用方法を日本語でお送りします。お店からの折り返し電話も私たちが受けます。</li>
+  </ol>
+
+  <h2>料金</h2>
+  <table class="info price">
+    <tr><th>レストラン予約</th><td><span class="amt">₩9,900</span><span class="ko">1件・変更1回込み</span></td></tr>
+    <tr><th>3回パス</th><td><span class="amt">₩19,900</span><span class="ko">3件・3か月間有効・1件あたり約₩6,633</span></td></tr>
+    <tr><th>団体（8〜30名）</th><td><span class="amt">₩29,900</span><span class="ko">人数にかかわらず定額・コースや予約金の条件を確認してから確定</span></td></tr>
+  </table>
+  <p class="sz">表示料金はすべて税込（韓国付加価値税10%込み）です。予約が取れなかった場合、料金はいただきません。</p>
+
+  <h2>電話予約のみのお店の予約ガイド</h2>
+  <p>受付時間・定休日・メニューと、予約のコツをお店ごとにまとめました。</p>
+  <ul class="glist">
+    <li><a href="../guide/imone-saengseonjjim.html?lang=ja"><span class="area">江陵</span><span class="nm">イモネセンソンチム</span><span class="ds">当日分のみの電話予約。受付は昼9:30・夜15:30から</span></a></li>
+    <li><a href="../guide/yusujeong-ssambap.html?lang=ja"><span class="area">慶州</span><span class="nm">ユスジョン・サムパプ</span><span class="ds">仏国寺近くのサムパプ店。予約は韓国語の電話のみ</span></a></li>
+    <li><a href="../guide/jinmi-sikdang.html?lang=ja"><span class="area">ソウル・孔徳</span><span class="nm">真味食堂</span><span class="ds">ミシュラン掲載のカンジャンケジャン。予約は電話のみ・日曜定休</span></a></li>
+    <li><a href="../guide/ilmi-ganjang-gejang.html?lang=ja"><span class="area">ソウル・長安洞</span><span class="nm">一味カンジャンケジャン</span><span class="ds">日本のテレビでも紹介。24時間営業のケジャン店</span></a></li>
+    <li><a href="../guide/daechunamu-tongyeong.html?lang=ja"><span class="area">統営</span><span class="nm">テチュナム</span><span class="ds">統営名物ダチの小さなお店。材料がなくなると早じまい</span></a></li>
+    <li><a href="../guide/kkachigumeongjip-andong.html?lang=ja"><span class="area">安東</span><span class="nm">カチグモンチプ</span><span class="ds">安東の郷土料理ホッチェサパプの老舗。月映橋の近く</span></a></li>
+    <li><a href="../guide/jeolladoeumsik-jeonju.html?lang=ja"><span class="area">全州</span><span class="nm">全羅道料理物語</span><span class="ds">全州の伝統韓定食。2階に個室あり・月曜定休</span></a></li>
+    <li><a href="../guide/hwangso-sikdang-yeosu.html?lang=ja"><span class="area">麗水</span><span class="nm">ファンソ食堂</span><span class="ds">麗水名物トルケジャン定食。朝8時から・1人用定食あり</span></a></li>
+  </ul>
+  <p class="sz">ガイドにないお店も予約できます。お店の名前だけお知らせください。</p>
+
+  <h2>自分で電話する場合の韓国語フレーズ</h2>
+  <p>ご自身で電話してみたい方のために、予約でよく使う表現をまとめました。お店の方は早口のことが多いので、難しいと感じたらお気軽にご依頼ください。</p>
+  <table class="info phr">
+    <tr><td><p class="ko" lang="ko">예약하고 싶어요.</p><span class="rd">イェヤク ハゴ シポヨ</span></td><td>予約したいです。</td></tr>
+    <tr><td><p class="ko" lang="ko">○월 ○일 저녁 7시에 가능할까요?</p><span class="rd">○ウォル ○イル チョニョク イルゴプシエ カヌンハルッカヨ</span></td><td>○月○日の夜7時は空いていますか？</td></tr>
+    <tr><td><p class="ko" lang="ko">두 명이에요.</p><span class="rd">トゥ ミョンイエヨ</span></td><td>2名です。</td></tr>
+    <tr><td><p class="ko" lang="ko">예약자 이름은 ○○○예요.</p><span class="rd">イェヤクチャ イルムン ○○○イェヨ</span></td><td>予約者の名前は○○○です。</td></tr>
+    <tr><td><p class="ko" lang="ko">한국 전화번호가 없어요.</p><span class="rd">ハングク チョナボノガ オプソヨ</span></td><td>韓国の電話番号がありません。</td></tr>
+  </table>
+  <p class="sz">韓国の番号がないと予約を受けてもらえないお店もあります。その場合も、TamoCallなら私たちの番号を連絡先として伝えます。</p>
+
+  <h2>よくある質問</h2>
+  <details><summary>予約が取れなかった場合の料金は？</summary><p>料金はいただきません。全額返金し、そのお店の空いている時間をお知らせします。別の日時で再度ご依頼いただけます。</p></details>
+  <details><summary>韓国の電話番号がなくても予約できますか？</summary><p>はい。お店には私たちの番号を予約連絡先として伝え、お店からの確認の電話も私たちが受けて内容をお伝えします。</p></details>
+  <details><summary>誰がお店に電話するのですか？</summary><p>AIアシスタントが身元を明かしたうえで韓国語で電話します。お店が人との通話を希望された場合や、やりとりが複雑な場合は担当者が引き継ぎます。</p></details>
+  <details><summary>何日前までに依頼すればいいですか？</summary><p>受付は韓国時間9:00〜24:00で、24時間以内に結果をご連絡します。当日分しか受け付けないお店は、前日までにご依頼いただければ受付開始時刻に電話します。</p></details>
+  <details><summary>希望の時間が満席だったら？</summary><p>依頼時に第2・第3希望を伺います。その範囲内であれば、通話中にその場で確定します。</p></details>
+  <details><summary>8名以上の団体でも予約できますか？</summary><p>はい。8〜30名の団体は定額₩29,900です。コースや予約金などお店の条件を確認し、ご了承いただいてから確定します。</p></details>
+
+  <div class="close">
+    <p>行きたいお店はお決まりですか？ お店の名前だけ教えてください。</p>
+    <a href="../intake.html?lang=ja" class="btn">リクエストを始める</a>
+  </div>
+  <p class="checked">料金・受付時間は2026年12月時点のものです。</p>
+</main>
+<footer>
+  <div class="wrap in">
+    <span>TamoCall by TAMO</span>
+    <span class="langlinks">Other languages:<a href="../index.html?lang=zh-TW">繁體中文</a><a href="../index.html?lang=zh-CN">简体中文</a><a href="../index.html?lang=en">English</a><a href="../index.html?lang=ko">한국어</a></span>
+    <a href="../terms.html">利用規約</a>
+    <a href="../privacy.html">プライバシーポリシー</a>
+    <a href="../contact.html">お問い合わせ</a>
+  </div>
+</footer>
+</body>
+</html>
