@@ -710,6 +710,15 @@
   function apply() {
     document.documentElement.lang = HTML_LANG[lang];
     document.title = t("title");
+    /* 검색엔진용: ?lang= 주소로 들어오면 대표 주소(canonical)와 설명을 그 언어로 맞춘다 */
+    (function () {
+      var hasP = /[?&]lang=/.test(location.search);
+      var u = "https://tamocall.com" + location.pathname + (hasP ? "?lang=" + lang : "");
+      var c = document.querySelector('link[rel="canonical"]'); if (c) c.setAttribute("href", u);
+      var og = document.querySelector('meta[property="og:url"]'); if (og) og.setAttribute("content", u);
+      var d = t("lead"); var md = document.querySelector('meta[name="description"]');
+      if (d && md) md.setAttribute("content", d.length > 160 ? d.slice(0, 157) + "…" : d);
+    })();
     Array.prototype.forEach.call(document.querySelectorAll("[data-t]"), function (el) {
       el.textContent = t(el.getAttribute("data-t"));
     });
