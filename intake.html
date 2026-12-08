@@ -483,6 +483,7 @@
   var T = {
     ja: {
       errSoon: "お電話に時間がかかるため、3時間以上先の日時をお選びください。",
+      errFar: "ご予約希望日は本日から60日以内の日付をお選びください。",
       planNeedLogin: "パスのご購入にはログインが必要です。残りの回数はアカウントに保存されます。",
       errExpired: "ログインの有効期限が切れました。ページを再読み込みしてからもう一度お試しください。",
       errEmail: "メールアドレスを正しく入力してください。",
@@ -494,7 +495,7 @@
       plan1: "今回の1件",
       plan1d: "1件のご依頼",
       plan3: "3回パス",
-      plan3d: "今回1件を使い、2件が残ります・3か月間有効",
+      plan3d: "今回1件を使い、2件が残ります・60日間有効",
       planSave: "お得",
       planRefund: "残りの回数は返金できます。",
       doneSignIn: "ログインしておくと、コードがなくても確認できます。",
@@ -570,7 +571,7 @@
       partyLabel: "人数", nameLabel: "お名前（姓のみ）",
       nameHint: "お店に伝える名前です。フルネームは不要で、姓だけで十分です。",
       slotsLabel: "希望日時（第1〜第3希望）",
-      slotsHint: "第1希望が満席の場合、第2・第3希望の範囲内でその場で確定します。",
+      slotsHint: "第1希望が満席の場合、第2・第3希望の範囲内でその場で確定します。希望日は本日から60日以内で選べます。",
       r1: "第1", r2: "第2", r3: "第3",
       cTol: "記入した時刻の前後30分以内なら、早めても遅めても構いません",
       cSplit: "席が離れても構いません",
@@ -601,6 +602,7 @@
     },
     "zh-TW": {
       errSoon: "致電需要時間，請選擇3小時以後的時段。",
+      errFar: "希望日期請選擇今天起60天內的日期。",
       planNeedLogin: "購買次數券需要先登入，剩餘次數會存在您的帳號中。",
       errExpired: "登入已逾時，請重新整理頁面後再試一次。",
       errEmail: "請輸入正確的電子郵件。",
@@ -612,7 +614,7 @@
       plan1: "本次1件",
       plan1d: "單次委託",
       plan3: "3次券",
-      plan3d: "本次使用1次，剩餘2次・3個月有效",
+      plan3d: "本次使用1次，剩餘2次・60天有效",
       planSave: "划算",
       planRefund: "剩餘次數可以退款。",
       doneSignIn: "登入後即使沒有代碼也能查詢。",
@@ -688,7 +690,7 @@
       partyLabel: "人數", nameLabel: "姓氏",
       nameHint: "這是告訴餐廳的名字。不需要全名，只填姓氏即可。",
       slotsLabel: "希望時間（第1～第3順位）",
-      slotsHint: "若第1順位已滿，我們會在第2、第3順位範圍內當場確定。",
+      slotsHint: "若第1順位已滿，我們會在第2、第3順位範圍內當場確定。希望日期可選今天起60天內。",
       r1: "第1", r2: "第2", r3: "第3",
       cTol: "所填時間前後30分鐘內，提早或延後都可以",
       cSplit: "可以分開坐",
@@ -719,6 +721,7 @@
     },
     "zh-CN": {
       errSoon: "致电需要时间，请选择3小时以后的时段。",
+      errFar: "希望日期请选择今天起60天内的日期。",
       planNeedLogin: "购买次数券需要先登录，剩余次数会存在您的账号中。",
       errExpired: "登录已超时，请刷新页面后再试一次。",
       errEmail: "请输入正确的电子邮件。",
@@ -730,7 +733,7 @@
       plan1: "本次1件",
       plan1d: "单次委托",
       plan3: "3次券",
-      plan3d: "本次使用1次，剩余2次・3个月有效",
+      plan3d: "本次使用1次，剩余2次・60天有效",
       planSave: "划算",
       planRefund: "剩余次数可以退款。",
       doneSignIn: "登录后即使没有代码也能查询。",
@@ -806,7 +809,7 @@
       partyLabel: "人数", nameLabel: "姓氏",
       nameHint: "这是告诉餐厅的名字。不需要全名，只填姓氏即可。",
       slotsLabel: "希望时间（第1～第3顺位）",
-      slotsHint: "若第1顺位已满，我们会在第2、第3顺位范围内当场确定。",
+      slotsHint: "若第1顺位已满，我们会在第2、第3顺位范围内当场确定。希望日期可选今天起60天内。",
       r1: "第1", r2: "第2", r3: "第3",
       cTol: "所填时间前后30分钟内，提前或延后都可以",
       cSplit: "可以分开坐",
@@ -837,6 +840,7 @@
     },
     en: {
       errSoon: "We need time to call. Please choose a time at least 3 hours from now.",
+      errFar: "Please choose dates within 60 days from today.",
       planNeedLogin: "Sign in to buy a pass. Your remaining bookings are kept in your account.",
       errExpired: "Your sign-in expired. Please reload the page and try again.",
       errEmail: "Please enter a valid email address.",
@@ -848,7 +852,7 @@
       plan1: "This one booking",
       plan1d: "A single request",
       plan3: "3-booking pass",
-      plan3d: "One used now, two left · valid 3 months",
+      plan3d: "One used now, two left · valid 60 days",
       planSave: "Save",
       planRefund: "Unused bookings can be refunded.",
       doneSignIn: "Sign in and you can check without the code.",
@@ -924,7 +928,7 @@
       partyLabel: "People", nameLabel: "Last name only",
       nameHint: "This is the name we give the restaurant. A last name is enough — no need for your full name.",
       slotsLabel: "Preferred times (1st to 3rd choice)",
-      slotsHint: "If your 1st choice is full, we confirm on the spot within your 2nd and 3rd choices.",
+      slotsHint: "If your 1st choice is full, we confirm on the spot within your 2nd and 3rd choices. You can pick dates up to 60 days from today.",
       r1: "1st", r2: "2nd", r3: "3rd",
       cTol: "Within 30 minutes either side of the times above is fine",
       cSplit: "Separate tables are fine",
@@ -955,6 +959,7 @@
     },
     ko: {
       errSoon: "전화를 거는 데 시간이 필요합니다. 지금으로부터 3시간 이후로 선택해 주세요.",
+      errFar: "예약 희망일은 오늘부터 60일 이내의 날짜로 선택해 주세요.",
       planNeedLogin: "패스를 사시려면 로그인이 필요합니다. 남은 횟수는 계정에 보관됩니다.",
       errExpired: "로그인이 만료되었습니다. 새로고침 후 다시 시도해 주세요.",
       errEmail: "이메일을 올바르게 입력해 주세요.",
@@ -966,7 +971,7 @@
       plan1: "이번 1건",
       plan1d: "한 건 요청",
       plan3: "3회 패스",
-      plan3d: "이번에 1건 사용, 2건 남음 · 3개월 유효",
+      plan3d: "이번에 1건 사용, 2건 남음 · 60일 유효",
       planSave: "할인",
       planRefund: "남은 횟수는 환불받으실 수 있습니다.",
       doneSignIn: "로그인해 두시면 코드 없이도 확인하실 수 있습니다.",
@@ -1042,7 +1047,7 @@
       partyLabel: "인원", nameLabel: "성(姓)만",
       nameHint: "식당에 전할 이름입니다. 성만 적으셔도 충분합니다.",
       slotsLabel: "희망 일시 (1~3순위)",
-      slotsHint: "1순위가 만석이면 2·3순위 범위 안에서 통화 중에 바로 확정합니다.",
+      slotsHint: "1순위가 만석이면 2·3순위 범위 안에서 통화 중에 바로 확정합니다. 희망일은 오늘부터 60일 이내로 선택할 수 있습니다.",
       r1: "1순위", r2: "2순위", r3: "3순위",
       cTol: "적어둔 시각에서 ±30분이면 당겨도 미뤄도 괜찮습니다",
       cSplit: "자리를 나눠 앉아도 괜찮습니다",
@@ -1827,6 +1832,9 @@
       return new Date(s.slot_at).getTime() < now + 3 * 3600000;
     });
     if (soon) { toast("err", t("errSoon")); return; }
+    // 결제일로부터 60일 이내 날짜만 받는다 (PG 입점 기준)
+    var far = d.slots.some(function (s) { return s.slot_at.slice(0, 10) > maxDate(); });
+    if (far) { toast("err", t("errFar")); return; }
 
     $("pay").disabled = true;
     toast("info", t("saving"));
@@ -1943,15 +1951,20 @@
     document.body.insertBefore(bar, document.body.firstChild);
   }
 
-  // 날짜 칸에 지난 날을 고르지 못하게 한다
-  (function setMinDate() {
+  // 날짜 칸에 지난 날과 60일 넘는 날을 고르지 못하게 한다 (PG 입점 기준: 결제일로부터 60일 이내)
+  function kstYmd(addDays) {
     var kst = new Date(new Date().toLocaleString("en-US", { timeZone: "Asia/Seoul" }));
-    var ymd = kst.getFullYear() + "-" +
+    kst.setDate(kst.getDate() + (addDays || 0));
+    return kst.getFullYear() + "-" +
       String(kst.getMonth() + 1).padStart(2, "0") + "-" +
       String(kst.getDate()).padStart(2, "0");
+  }
+  function maxDate() { return kstYmd(60); }
+  (function setMinDate() {
+    var ymd = kstYmd(0), mx = maxDate();
     ["d1", "d2", "d3"].forEach(function (id) {
       var el = $(id);
-      if (el) el.min = ymd;
+      if (el) { el.min = ymd; el.max = mx; }
     });
   })();
 
