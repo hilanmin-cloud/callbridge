@@ -356,6 +356,7 @@
           </div>
         </div>
         <p class="hint" data-t="slotsHint"></p>
+        <p class="hint" id="nearHint" data-t="nearHint" style="display:none; color:#B4532A; font-weight:600"></p>
       </div>
 
       <div>
@@ -572,6 +573,7 @@
       nameHint: "お店に伝える名前です。フルネームは不要で、姓だけで十分です。",
       slotsLabel: "希望日時（第1〜第3希望）",
       slotsHint: "第1希望が満席の場合、第2・第3希望の範囲内でその場で確定します。希望日は本日から60日以内で選べます。",
+      nearHint: "近い日付は、お店が電話に出ない場合に時間が足りなくなることがあります。つながらなければ全額返金いたします。可能であれば、第2・第3希望に少し先の日付も入れてください。",
       r1: "第1", r2: "第2", r3: "第3",
       cTol: "記入した時刻の前後30分以内なら、早めても遅めても構いません",
       cSplit: "席が離れても構いません",
@@ -691,6 +693,7 @@
       nameHint: "這是告訴餐廳的名字。不需要全名，只填姓氏即可。",
       slotsLabel: "希望時間（第1～第3順位）",
       slotsHint: "若第1順位已滿，我們會在第2、第3順位範圍內當場確定。希望日期可選今天起60天內。",
+      nearHint: "日期太近時，若餐廳未接電話，可能來不及聯繫。無法聯繫上將全額退款。可以的話，請在第2、第3順位填入較晚的日期。",
       r1: "第1", r2: "第2", r3: "第3",
       cTol: "所填時間前後30分鐘內，提早或延後都可以",
       cSplit: "可以分開坐",
@@ -810,6 +813,7 @@
       nameHint: "这是告诉餐厅的名字。不需要全名，只填姓氏即可。",
       slotsLabel: "希望时间（第1～第3顺位）",
       slotsHint: "若第1顺位已满，我们会在第2、第3顺位范围内当场确定。希望日期可选今天起60天内。",
+      nearHint: "日期太近时，如果餐厅没接电话，可能来不及联系。无法联系上将全额退款。可以的话，请在第2、第3顺位填入稍晚的日期。",
       r1: "第1", r2: "第2", r3: "第3",
       cTol: "所填时间前后30分钟内，提前或延后都可以",
       cSplit: "可以分开坐",
@@ -929,6 +933,7 @@
       nameHint: "This is the name we give the restaurant. A last name is enough — no need for your full name.",
       slotsLabel: "Preferred times (1st to 3rd choice)",
       slotsHint: "If your 1st choice is full, we confirm on the spot within your 2nd and 3rd choices. You can pick dates up to 60 days from today.",
+      nearHint: "For dates this close, we may run out of time if the restaurant does not pick up. If we cannot reach them, you get a full refund. If you can, add a later date as your 2nd or 3rd choice.",
       r1: "1st", r2: "2nd", r3: "3rd",
       cTol: "Within 30 minutes either side of the times above is fine",
       cSplit: "Separate tables are fine",
@@ -1048,6 +1053,7 @@
       nameHint: "식당에 전할 이름입니다. 성만 적으셔도 충분합니다.",
       slotsLabel: "희망 일시 (1~3순위)",
       slotsHint: "1순위가 만석이면 2·3순위 범위 안에서 통화 중에 바로 확정합니다. 희망일은 오늘부터 60일 이내로 선택할 수 있습니다.",
+      nearHint: "가까운 날짜는 식당이 전화를 받지 않으면 시간이 부족할 수 있습니다. 연결되지 않으면 전액 환불됩니다. 가능하면 2·3순위에 조금 더 먼 날짜도 넣어 주세요.",
       r1: "1순위", r2: "2순위", r3: "3순위",
       cTol: "적어둔 시각에서 ±30분이면 당겨도 미뤄도 괜찮습니다",
       cSplit: "자리를 나눠 앉아도 괜찮습니다",
@@ -1413,6 +1419,17 @@
     sel.value = sel.getAttribute("data-def");
   });
 
+  /* ---------- 가까운 날짜 안내: 채운 희망일이 모두 48시간 안이면 보여준다 ---------- */
+  function drawNear() {
+    var el = $("nearHint"); if (!el) return;
+    var ts = [["d1","t1"],["d2","t2"],["d3","t3"]].map(function (p) {
+      var d = $(p[0]).value, tm = $(p[1]).value;
+      return (d && tm) ? new Date(d + "T" + tm + ":00+09:00").getTime() : null;
+    }).filter(function (x) { return x; });
+    var lim = Date.now() + 48 * 3600000;
+    el.style.display = (ts.length && ts.every(function (x) { return x < lim; })) ? "" : "none";
+  }
+
   /* ---------- 순위 채움 표시 ---------- */
   Array.prototype.forEach.call(document.querySelectorAll(".slot"), function (s) {
     var ins = s.querySelectorAll("input, select");
@@ -1420,6 +1437,7 @@
       var any = Array.prototype.some.call(ins, function (i) { return i.value; });
       s.classList.toggle("filled", any);
       drawSummary();
+      drawNear();
     }
     Array.prototype.forEach.call(ins, function (i) {
       i.addEventListener("change", check); i.addEventListener("input", check);

@@ -1,5 +1,58 @@
 {
   "rewrites": [
-    { "source": "/card", "destination": "/card.html" }
+    {
+      "source": "/card",
+      "destination": "/card.html"
+    }
+  ],
+  "redirects": [
+    {
+      "source": "/guide/:slug([a-z0-9-]+)\\.html",
+      "has": [
+        {
+          "type": "query",
+          "key": "lang",
+          "value": "en"
+        }
+      ],
+      "destination": "/guide/en/:slug.html",
+      "permanent": true
+    },
+    {
+      "source": "/guide/:slug([a-z0-9-]+)\\.html",
+      "has": [
+        {
+          "type": "query",
+          "key": "lang",
+          "value": "ko"
+        }
+      ],
+      "destination": "/guide/ko/:slug.html",
+      "permanent": true
+    },
+    {
+      "source": "/guide/:slug([a-z0-9-]+)\\.html",
+      "has": [
+        {
+          "type": "query",
+          "key": "lang",
+          "value": "zh-TW"
+        }
+      ],
+      "destination": "/guide/zh-tw/:slug.html",
+      "permanent": true
+    },
+    {
+      "source": "/guide/:slug([a-z0-9-]+)\\.html",
+      "has": [
+        {
+          "type": "query",
+          "key": "lang",
+          "value": "zh-CN"
+        }
+      ],
+      "destination": "/guide/zh-cn/:slug.html",
+      "permanent": true
+    }
   ]
 }

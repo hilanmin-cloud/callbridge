@@ -1419,6 +1419,13 @@
     });
     if (langNow) langNow.textContent = T[lang].label;
     try { localStorage.setItem("cb-lang", lang); } catch (e) {}
+    /* 식당 가이드 카드는 고른 언어의 정적 페이지로 (guide/en/… 등) */
+    Array.prototype.forEach.call(document.querySelectorAll("a.gcard"), function (a) {
+      var m = (a.getAttribute("href") || "").match(/([a-z0-9-]+)\.html$/);
+      if (!m) return;
+      var d = { "zh-TW": "zh-tw/", "zh-CN": "zh-cn/", en: "en/", ko: "ko/" }[lang] || "";
+      a.setAttribute("href", "guide/" + d + m[1] + ".html");
+    });
     if (typeof drawAuth === "function") drawAuth();
   }
 

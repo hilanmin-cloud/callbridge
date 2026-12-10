@@ -1737,6 +1737,58 @@
       ft:"TamoCall - 전화로만 예약되는 한국 식당, 저희가 대신 전화합니다" }
   };
 
+  /* 연결 대기 중간 안내(w) · 연결 실패 결과(u) 메일 문구 */
+  var MAILT2 = {
+    ja: { sw:"【お店に連絡中】{v}｜まだ電話がつながっていません",
+      mw1:"お店がまだ電話に出ないため、引き続きお電話しています。",
+      mw2:"お待ちいただく場合、何もしなくて大丈夫です。{d}まで電話を続け、それまでにつながらなければ全額返金いたします。",
+      mw3:"お待ちにならない場合は、下のボタンから今すぐキャンセルでき、全額返金いたします。",
+      bw:"リクエストを確認・キャンセル",
+      su:"【つながりませんでした】{v}",
+      mu:"何度もお電話しましたが、お店とつながらず、予約を進めることができませんでした。料金は全額返金いたします。返金は韓国ウォン建てのため、カード会社の為替レートにより、円での金額がお支払い時と異なる場合があります。",
+      mu2:"別のお店や別の日付で、もう一度リクエストしていただけます。",
+      bu:"もう一度リクエストする" },
+    "zh-TW": { sw:"【聯絡中】{v}｜餐廳尚未接聽",
+      mw1:"餐廳還沒有接電話，我們會繼續撥打。",
+      mw2:"若您願意等候，不需要做任何事。我們會持續撥打到{d}，若仍無法聯繫上，將全額退款。",
+      mw3:"若不想等候，可從下方按鈕立即取消，費用將全額退還。",
+      bw:"查看或取消委託",
+      su:"【無法聯繫餐廳】{v}",
+      mu:"我們多次致電，但無法與餐廳取得聯繫，因此未能訂位。費用將全額退還。退款以韓元計算，依發卡機構匯率換算後的金額可能與付款時不同。",
+      mu2:"您可以改選其他餐廳或日期再次委託。",
+      bu:"再次委託" },
+    "zh-CN": { sw:"【联系中】{v}｜餐厅尚未接听",
+      mw1:"餐厅还没有接电话，我们会继续拨打。",
+      mw2:"如果您愿意等待，不需要做任何事。我们会持续拨打到{d}，若仍无法联系上，将全额退款。",
+      mw3:"如果不想等待，可以通过下方按钮立即取消，费用将全额退还。",
+      bw:"查看或取消委托",
+      su:"【无法联系餐厅】{v}",
+      mu:"我们多次致电，但无法与餐厅取得联系，因此未能预订。费用将全额退还。退款以韩元计算，按发卡机构汇率换算后的金额可能与付款时不同。",
+      mu2:"您可以改选其他餐厅或日期再次委托。",
+      bu:"再次委托" },
+    en: { sw:"Still calling - {v} has not picked up yet",
+      mw1:"The restaurant has not answered the phone yet, so we are still calling.",
+      mw2:"If you are happy to wait, you do not need to do anything. We will keep trying until {d}, and if we still cannot reach them, you will be refunded in full.",
+      mw3:"If you would rather not wait, you can cancel now with the button below and get a full refund.",
+      bw:"Check or cancel your request",
+      su:"We could not reach {v}",
+      mu:"We called several times but could not reach the restaurant, so we were not able to make the booking. You will be refunded in full. Refunds are made in Korean won, so the amount in your currency may differ from what you paid because of your card issuer's exchange rate.",
+      mu2:"You can send a new request for another restaurant or another date.",
+      bu:"Send a new request" },
+    ko: { sw:"[연결 중] {v} - 식당이 아직 전화를 받지 않습니다",
+      mw1:"식당이 아직 전화를 받지 않아 계속 연락하고 있습니다.",
+      mw2:"기다리시려면 따로 하실 일은 없습니다. {d}까지 계속 시도하고, 그때까지 연결되지 않으면 전액 환불해 드립니다.",
+      mw3:"기다리지 않으시려면 아래 버튼에서 지금 바로 취소하실 수 있고, 전액 환불됩니다.",
+      bw:"요청 확인·취소하기",
+      su:"[연결 실패] {v}",
+      mu:"여러 번 전화드렸지만 식당과 연결되지 않아 예약을 진행하지 못했습니다. 요금은 전액 환불해 드립니다. 환불은 원화 기준으로 이루어지므로, 카드사 환율에 따라 고객 통화로 환산한 금액은 결제 때와 다를 수 있습니다.",
+      mu2:"다른 식당이나 다른 날짜로 다시 요청하실 수 있습니다.",
+      bu:"다시 요청하기" }
+  };
+  Object.keys(MAILT2).forEach(function (l) {
+    Object.keys(MAILT2[l]).forEach(function (k) { MAILT[l][k] = MAILT2[l][k]; });
+  });
+
   function mt(lang, k) {
     var d = MAILT[lang] || MAILT.ja;
     return d[k] || MAILT.ja[k] || "";
@@ -1751,8 +1803,15 @@
     var l = d.lang, k = d.kind;
     var ok = k === "confirmed" || k === "alt_confirmed";
     var hc = ok ? "#C9962F" : k === "hold" ? "#F0603F" : "#8A5A52";
-    var msg = k === "confirmed" ? mt(l, "m1") : k === "alt_confirmed" ? mt(l, "m2")
-            : k === "hold" ? mt(l, "m3") : mt(l, "m4");
+    var msgs = k === "confirmed" ? [mt(l, "m1")] : k === "alt_confirmed" ? [mt(l, "m2")]
+             : k === "hold" ? [mt(l, "m3")]
+             : k === "waiting" ? [mt(l, "mw1"), mt(l, "mw2").replace("{d}", d.until || "-"), mt(l, "mw3")]
+             : k === "unreachable" ? [mt(l, "mu"), mt(l, "mu2")]
+             : [mt(l, "m4")];
+    var msgHtml = msgs.map(function (m, i) {
+      return "<p style='margin:0 0 " + (i === msgs.length - 1 ? 18 : 10) + "px;font-size:15px;color:" +
+        (i === 0 && msgs.length > 1 ? "#1A2422" : "#6B7A77") + ";line-height:1.65'>" + esc(m) + "</p>";
+    }).join("");
 
     function row(a, b2) {
       return "<tr><td style='padding:7px 0;color:#6B7A77;font-size:14px;width:38%'>" + esc(a) +
@@ -1776,7 +1835,10 @@
         "<p style='margin:0;font-size:17px;font-weight:700;color:#1A2422;line-height:1.65;" +
         "background:#F3F7F6;border-radius:9px;padding:14px'>" + esc(d.koText) + "</p></div>" : "";
 
-    var url = "https://tamocall.com/result.html#" + encodeURIComponent(d.code || "");
+    var url = k === "unreachable"
+      ? "https://tamocall.com/intake.html?lang=" + encodeURIComponent(l)
+      : "https://tamocall.com/result.html#" + encodeURIComponent(d.code || "");
+    var btnText = k === "waiting" ? mt(l, "bw") : k === "unreachable" ? mt(l, "bu") : mt(l, "btn");
 
     return "<!doctype html><html><body style='margin:0;padding:0;background:#FFFBF8'>" +
       "<table width='100%' cellpadding='0' cellspacing='0' style='background:#FFFBF8;padding:28px 14px'>" +
@@ -1787,7 +1849,7 @@
       "<span style='display:inline-block;width:8px;height:8px;border-radius:4px;background:#F0603F;margin-right:7px'></span>TamoCall</p></td></tr>" +
       "<tr><td style='padding:18px 24px 0'><p style='margin:0 0 14px;font-size:15px;color:#1A2422'>" +
       esc(mt(l, "hi").replace("{n}", d.name || "")) + "</p>" +
-      "<p style='margin:0 0 18px;font-size:15px;color:#6B7A77;line-height:1.65'>" + esc(msg) + "</p></td></tr>" +
+      msgHtml + "</td></tr>" +
       (ok ? "<tr><td style='padding:0 24px'><div style='background:" + hc +
         ";border-radius:14px;padding:22px 20px;color:#fff'>" +
         "<p style='margin:0 0 5px;font-size:12.5px;opacity:.85'>" + esc(mt(l, "lw")) + "</p>" +
@@ -1800,7 +1862,7 @@
       "<tr><td style='padding:0 24px'>" + gb + kb + "</td></tr>" +
       "<tr><td align='center' style='padding:22px 24px 6px'><a href='" + url +
       "' style='display:inline-block;background:#F0603F;color:#fff;text-decoration:none;" +
-      "font-size:15px;font-weight:700;padding:15px 34px;border-radius:10px'>" + esc(mt(l, "btn")) + "</a></td></tr>" +
+      "font-size:15px;font-weight:700;padding:15px 34px;border-radius:10px'>" + esc(btnText) + "</a></td></tr>" +
       (ok ? "<tr><td style='padding:14px 24px 0'><p style='margin:0;font-size:12.5px;color:#6B7A77;line-height:1.6'>" +
         esc(mt(l, "cn")) + "</p></td></tr>" : "") +
       "<tr><td style='padding:20px 24px 24px'><p style='margin:0;padding-top:16px;" +
@@ -1844,13 +1906,14 @@
         var res = (a[0] && a[0][0]) || null;
         var cst = (a[1] && a[1][0]) || {};
         if (!res) throw new Error("저장된 결과가 없습니다. 통화를 마치고 결과를 저장하세요.");
-        if ((res.pending_items || []).indexOf("unreachable") >= 0)
-          throw new Error("식당 연결 실패로 종료된 건입니다. 지금 결과 메일은 '만석' 문구라 맞지 않습니다. 고객에게 직접 안내해 주세요(연결 실패 메일은 2단계에서 추가).");
+        var unr = (res.pending_items || []).indexOf("unreachable") >= 0;
         if (!cst.email) throw new Error("고객 이메일이 없습니다.");
 
         var mlang = cst.locale || "ja";
-        var kind = res.outcome || "unavailable";
-        var when = res.confirmed_at ? whenForISO(mlang, res.confirmed_at) : "-";
+        var kind = unr ? "unreachable" : (res.outcome || "unavailable");
+        var s0 = slotList()[0];
+        var when = res.confirmed_at ? whenForISO(mlang, res.confirmed_at)
+                 : (unr && s0 ? whenForISO(mlang, s0.raw.slot_at) : "-");
 
         var koText = "";
         if (res.confirmed_at) {
@@ -1865,11 +1928,11 @@
           when: when, party: partyFor(mlang, cur.party_size),
           name: cur.booking_name || cst.display_name || "",
           code: cur.lookup_code || "",
-          guides: guidesFor(mlang), asOf: asOfMail(mlang), koText: koText
+          guides: unr ? [] : guidesFor(mlang), asOf: unr ? "" : asOfMail(mlang), koText: koText
         };
 
         var sk = kind === "confirmed" ? "s1" : kind === "alt_confirmed" ? "s2"
-               : kind === "hold" ? "s3" : "s4";
+               : kind === "hold" ? "s3" : kind === "unreachable" ? "su" : "s4";
         var subject = mt(mlang, sk).replace("{v}", d.venue).replace("{w}", d.when);
 
         return fetch(cfg.url + "/functions/v1/sendmail", {
@@ -1912,6 +1975,48 @@
             { year: "numeric", month: "long" }).format(new Date(u));
     } catch (e) { s = new Date(u).getFullYear() + "." + (new Date(u).getMonth() + 1); }
     return mt(lang, "ao").replace("{d}", s);
+  }
+
+  /* 연결 대기 중간 안내 메일: 기다리기(아무것도 안 해도 됨) 또는 지금 취소하고 전액 환불 */
+  function sendWaitNotice() {
+    if (!cur) return;
+    var p = connPlan(cur, ATT[cur.id] || []);
+    var b = $("noticeMail"), m = $("noticeMsg");
+    if (!p.deadline || p.expired) { alert("마감이 지났습니다. 중간 안내 대신 '연결 실패로 종료'를 쓰세요."); return; }
+    b.disabled = true; m.textContent = "보내는 중…";
+    api("customers?select=email,display_name,locale&id=eq." + cur.customer_id)
+      .then(function (a) {
+        var cst = (a && a[0]) || {};
+        if (!cst.email) throw new Error("고객 이메일이 없습니다.");
+        var ml = cst.locale || "ja", s0 = slotList()[0];
+        var venue = matchedVenue ? matchedVenue.name : (function (v) { return v.name || v.phone || "-"; })(vparts(cur.venue_name_raw));
+        var d = { lang: ml, kind: "waiting", venue: venue,
+                  when: s0 ? whenForISO(ml, s0.raw.slot_at) : "-",
+                  until: whenForISO(ml, p.deadline.toISOString()),
+                  party: partyFor(ml, cur.party_size),
+                  name: cur.booking_name || cst.display_name || "",
+                  code: cur.lookup_code || "", guides: [], asOf: "", koText: "" };
+        if (!confirm("고객(" + cst.email + ", " + ml + ")에게 중간 안내 메일을 보냅니다.\n\n" +
+                     mt("ko", "mw2").replace("{d}", fmtK(p.deadline)) + "\n\n보낼까요?"))
+          throw new Error("cancelled");
+        return fetch(cfg.url + "/functions/v1/sendmail", {
+          method: "POST",
+          headers: { "Content-Type": "application/json", "apikey": cfg.key, "Authorization": "Bearer " + authToken },
+          body: JSON.stringify({ to: cst.email, subject: mt(ml, "sw").replace("{v}", venue), html: buildMailHtml(d) })
+        }).then(function (r) { return r.json(); });
+      })
+      .then(function (r) {
+        if (!r || !r.ok) throw new Error("메일 실패: " + ((r && r.msg) || "알 수 없음"));
+        /* 보낸 사실을 시도 기록에 남겨 중복 발송을 막는다. 기록이 실패해도 메일은 이미 나갔다. */
+        return api("call_attempts", { method: "POST", body: { request_id: cur.id, result: "notice_sent", note: "고객 중간 안내 메일" } })
+          .then(function () { return loadAttempts([cur.id]); })
+          .then(function () { drawConn(); drawConnBadges(); alert("중간 안내 메일을 보냈습니다."); })
+          .catch(function () { m.textContent = "메일은 보냈지만 기록 저장 실패 (call-attempts-notice.sql 실행 필요)"; });
+      })
+      .catch(function (e) {
+        b.disabled = false;
+        m.textContent = e.message === "cancelled" ? "" : e.message;
+      });
   }
 
   function sendResultMail() {
@@ -1958,7 +2063,7 @@
         };
 
         var sk = kind === "confirmed" ? "s1" : kind === "alt_confirmed" ? "s2"
-               : kind === "hold" ? "s3" : "s4";
+               : kind === "hold" ? "s3" : kind === "unreachable" ? "su" : "s4";
         var subject = mt(d.lang, sk).replace("{v}", d.venue).replace("{w}", d.when);
 
         // 운영자 로그인 토큰을 함께 보낸다. 토큰이 없으면 서버가 거절한다.
@@ -1998,7 +2103,7 @@
 
   /* ---------- 식당 연결 시도·회신 (연결실패-회신-규칙, 2026-12-09) ---------- */
   var ATT = {};               // request_id -> [{at, result, note, id}] (최근순)
-  var ATT_LABEL = { no_answer: "안 받음", busy: "통화 중", callback_promised: "회신 약속",
+  var ATT_LABEL = { notice_sent: "고객 중간 안내 메일 보냄", no_answer: "안 받음", busy: "통화 중", callback_promised: "회신 약속",
                     wrong_number: "번호 오류", sms_sent: "부재중 문자", callback_in: "회신 받음" };
   function loadAttempts(ids) {
     ids = (ids || []).filter(Boolean);
@@ -2021,6 +2126,8 @@
   /* 규칙: 남은 시간 24h 미만 급함 / 48h 미만 내일 / 그 이상 여유 */
   function connPlan(r, atts) {
     var now = new Date();
+    var noticed = (atts || []).filter(function (a) { return a.result === "notice_sent"; });
+    atts = (atts || []).filter(function (a) { return a.result !== "notice_sent"; });
     var left = (r.request_slots || []).map(function (s) { return new Date(s.slot_at); })
       .filter(function (d) { return d > now; });
     var fails = (atts || []).filter(function (a) { return FAILS.indexOf(a.result) >= 0; });
@@ -2053,6 +2160,8 @@
     if (p.tier === "급함") p.notice = fails.length >= 2;
     else if (p.tier === "내일") p.notice = todayCnt(now) >= 3;
     else p.notice = fails.length >= 1 && now - new Date(r.created_at) >= 864e5;
+    p.noticed = noticed.length ? new Date(noticed[0].at) : null;
+    if (p.noticed) p.notice = false;
     return p;
   }
   function venuePhone() {
@@ -2082,7 +2191,10 @@
     var h = "<b>식당 연결 시도</b> <span class='badge' style='background:" + (p.tier === "급함" ? "var(--no);color:#fff" : "var(--soft)") + "'>" + p.tier + "</span>";
     h += "<div class='kv'><b>마감</b><span>" + (p.deadline ? fmtK(p.deadline) : "-") + (p.expired ? " — <b style='color:var(--no)'>지남</b>" : "") + "</span></div>";
     h += "<div class='kv'><b>시도</b><span>" + p.total + "건 (실패 " + p.fails + ")" + (p.next ? " · 다음 권장 " + fmtK(p.next) : (p.expired ? "" : " · 마감 전 추가 시도 시간 없음")) + "</span></div>";
-    if (p.notice && !p.expired) h += "<p class='hint' style='color:var(--no)'>고객 중간 안내가 필요합니다: \"식당이 아직 전화를 받지 않아 계속 시도 중 — 기다리기 / 지금 취소하고 전액 환불\". (자동 메일은 2단계에서 추가, 지금은 직접 안내)</p>";
+    if (p.noticed) h += "<p class='hint' style='margin:6px 0 0'>고객 중간 안내 메일 보냄: " + fmtK(p.noticed) + "</p>";
+    if (!p.expired && !p.noticed && p.fails >= 1)
+      h += "<div style='margin-top:6px'>" + (p.notice ? "<p class='hint' style='color:var(--no);margin:0 0 4px'>고객 중간 안내가 필요합니다 (기다리기 / 지금 취소하고 전액 환불).</p>" : "") +
+        "<button class='" + (p.notice ? "" : "ghost ") + "small' id='noticeMail'>고객 중간 안내 메일 보내기</button> <span class='hint' id='noticeMsg'></span></div>";
     h += "<div class='row' style='flex-wrap:wrap;gap:6px;margin-top:6px'>" +
       "<button class='ghost small' data-att='no_answer'>안 받음</button>" +
       "<button class='ghost small' data-att='busy'>통화 중</button>" +
@@ -2112,6 +2224,7 @@
       (navigator.clipboard ? navigator.clipboard.writeText(sms) : Promise.reject()).then(function () { sc.textContent = "복사됨"; })
         .catch(function () { window.prompt("복사해서 쓰세요", sms); }); });
     var cf = $("connFail"); if (cf) cf.addEventListener("click", failUnreachable);
+    var nm = $("noticeMail"); if (nm) nm.addEventListener("click", sendWaitNotice);
   }
   function addAttempt(result) {
     if (!cur) return;
@@ -2131,7 +2244,7 @@
       .then(function () { return api("requests?id=eq." + cur.id, { method: "PATCH", body: { status: "failed" } }); })
       .then(function () { return refundCard(cur.id, "식당 연결 실패").then(function (m) { msg = m; }); })
       .then(function () {
-        alert("연결 실패로 종료했습니다." + (msg ? "\n" + msg : "") + "\n\n결과 메일은 아직 '만석' 문구뿐이라 보내지 마시고, 고객에게 직접 안내해 주세요.");
+        alert("연결 실패로 종료했습니다." + (msg ? "\n" + msg : "") + "\n\n이어서 '결과 메일 보내기'를 누르면 연결 실패 안내 메일(전액 환불·다시 요청 안내)이 고객 언어로 나갑니다.");
         loadList();
       })
       .catch(function (e) { alert("처리 실패: " + e.message); });
