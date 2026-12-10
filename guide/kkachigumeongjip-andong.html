@@ -7,11 +7,11 @@
 <meta name="description" content="安東の郷土料理ホッチェサパプの老舗、カチグモンチプ（헛제사밥 까치구멍집）の予約方法。営業時間、メニュー、TamoCallの予約代行についてまとめました。">
 <link rel="canonical" href="https://tamocall.com/guide/kkachigumeongjip-andong.html">
 
-<link rel="alternate" hreflang="ja" href="https://tamocall.com/guide/kkachigumeongjip-andong.html?lang=ja">
-<link rel="alternate" hreflang="zh-Hant" href="https://tamocall.com/guide/kkachigumeongjip-andong.html?lang=zh-TW">
-<link rel="alternate" hreflang="zh-Hans" href="https://tamocall.com/guide/kkachigumeongjip-andong.html?lang=zh-CN">
-<link rel="alternate" hreflang="en" href="https://tamocall.com/guide/kkachigumeongjip-andong.html?lang=en">
-<link rel="alternate" hreflang="ko" href="https://tamocall.com/guide/kkachigumeongjip-andong.html?lang=ko">
+<link rel="alternate" hreflang="ja" href="https://tamocall.com/guide/kkachigumeongjip-andong.html">
+<link rel="alternate" hreflang="zh-Hant" href="https://tamocall.com/guide/zh-tw/kkachigumeongjip-andong.html">
+<link rel="alternate" hreflang="zh-Hans" href="https://tamocall.com/guide/zh-cn/kkachigumeongjip-andong.html">
+<link rel="alternate" hreflang="en" href="https://tamocall.com/guide/en/kkachigumeongjip-andong.html">
+<link rel="alternate" hreflang="ko" href="https://tamocall.com/guide/ko/kkachigumeongjip-andong.html">
 <link rel="alternate" hreflang="x-default" href="https://tamocall.com/guide/kkachigumeongjip-andong.html">
 
 <meta property="og:type" content="article">
@@ -227,6 +227,14 @@
     .keybox dl { grid-template-columns: 1fr; gap: 2px 0; }
     .keybox dd { margin-bottom: 8px; }
   }
+
+  /* 정적 언어 페이지 */
+  .langs a { display: flex; align-items: center; font-size: 14px; min-height: 42px; padding: 0 13px; border-radius: 8px;
+    color: var(--ink); text-decoration: none; }
+  .langs a:hover { background: var(--mist); }
+  .langs a[aria-current="true"] { background: var(--mist); color: var(--teal); font-weight: 700; }
+  .offer { margin: 0; padding: 9px 24px; background: var(--mist); text-align: center; font-size: 14px; }
+  .offer a { color: var(--teal); font-weight: 700; }
 </style>
 <!-- 방문 통계: Cloudflare Web Analytics (쿠키 없음) -->
 <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "98c5f690cf8c470f8c30abceac907850"}'></script>
@@ -251,29 +259,31 @@
 
 <header class="bar">
   <div class="wrap in">
-    <a class="logo" href="../index.html"><span class="dot"></span>TamoCall</a>
+    <a class="logo" href="/index.html"><span class="dot"></span>TamoCall</a>
     <div class="right">
-      <a href="../intake.html" data-cta class="btn sm" data-t="navCta">予約する</a>
+      <a href="/intake.html" data-cta class="btn sm" data-t="navCta">予約する</a>
       <div class="langwrap">
         <button type="button" class="langbtn" id="langBtn" aria-expanded="false" aria-haspopup="listbox" aria-label="Language">
           <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18"/><path d="M12 3a15 15 0 0 1 0 18a15 15 0 0 1 0-18"/></svg>
           <span id="langNow" class="langTxt">日本語</span>
         </button>
-        <nav class="langs" id="langs" role="listbox" aria-label="Language"></nav>
+        <nav class="langs" id="langs" role="listbox" aria-label="Language"><a href="https://tamocall.com/guide/kkachigumeongjip-andong.html" data-l="ja" lang="ja" hreflang="ja" aria-current="true">日本語</a><a href="https://tamocall.com/guide/zh-tw/kkachigumeongjip-andong.html" data-l="zh-TW" lang="zh-Hant" hreflang="zh-Hant">繁體中文</a><a href="https://tamocall.com/guide/zh-cn/kkachigumeongjip-andong.html" data-l="zh-CN" lang="zh-Hans" hreflang="zh-Hans">简体中文</a><a href="https://tamocall.com/guide/en/kkachigumeongjip-andong.html" data-l="en" lang="en" hreflang="en">English</a><a href="https://tamocall.com/guide/ko/kkachigumeongjip-andong.html" data-l="ko" lang="ko" hreflang="ko">한국어</a></nav>
       </div>
     </div>
   </div>
 </header>
 
+<p id="langOffer" class="offer" hidden></p>
+
 <main id="main" class="wrap">
-  <p class="crumb"><a href="../index.html">TamoCall</a> › <span data-t="crumbArea">安東</span> › <span data-t="name">カチグモンチプ</span></p>
+  <p class="crumb"><a href="/index.html">TamoCall</a> › <span data-t="crumbArea">安東</span> › <span data-t="name">カチグモンチプ</span></p>
 
   <section class="hero">
     <span data-t="tag" class="tag">電話予約・韓国語のみ</span>
     <h1 data-t="h1">カチグモンチプ（安東ホッチェサパプ）の予約方法</h1>
     <p class="ko-name" lang="ko">헛제사밥 까치구멍집 · 경북 안동</p>
     <p data-t="lead" class="lead">安東（アンドン）の郷土料理「ホッチェサパプ」の老舗で、月映橋（ウォリョンギョ）の近くにあります。両班の家のような韓屋風の建物で、韓国の予約アプリでは見つかりません。予約は韓国語の電話です。TamoCallが代わりに電話します。</p>
-    <a href="../intake.html" data-cta class="btn" data-t="cta">このお店の予約を依頼する</a>
+    <a href="/intake.html" data-cta class="btn" data-t="cta">このお店の予約を依頼する</a>
   </section>
 
   <h2 data-t="hKey">予約のポイント</h2>
@@ -334,7 +344,7 @@
 
   <div class="close">
     <p data-t="closeT">このお店に行きたい方へ</p>
-    <a href="../intake.html" data-cta class="btn" data-t="cta">このお店の予約を依頼する</a>
+    <a href="/intake.html" data-cta class="btn" data-t="cta">このお店の予約を依頼する</a>
   </div>
 
   <p data-t="checked" class="checked">この情報は2026年12月時点で確認できた韓国観光公社などの公開情報をもとにしています。訪問前に変更がないかご確認ください。</p>
@@ -343,9 +353,9 @@
 <footer>
   <div class="wrap in">
     <span>TamoCall by TAMO</span>
-    <a href="../terms.html" data-t="tosLink">利用規約</a>
-    <a href="../privacy.html" data-t="privLink">プライバシーポリシー</a>
-    <a href="../contact.html" data-t="contactLink">お問い合わせ</a>
+    <a href="/terms.html" data-t="tosLink">利用規約</a>
+    <a href="/privacy.html" data-t="privLink">プライバシーポリシー</a>
+    <a href="/contact.html" data-t="contactLink">お問い合わせ</a>
   </div>
 </footer>
 
@@ -691,60 +701,46 @@
 };
 
   var ORDER = ["ja", "zh-TW", "zh-CN", "en", "ko"];
-  var HTML_LANG = { ja: "ja", "zh-TW": "zh-Hant", "zh-CN": "zh-Hans", en: "en", ko: "ko" };
-  var lang = "ja";
-
-  // index.html과 같은 순서: 저장값 → URL 파라미터 → 브라우저 설정
-  var saved = null;
-  try { saved = localStorage.getItem("cb-lang"); } catch (e) {}
-  if (saved && T[saved]) lang = saved;
-  var p = (location.search.match(/[?&]lang=([^&]+)/) || [])[1];
-  if (p && T[decodeURIComponent(p)]) lang = decodeURIComponent(p);
-  else if (!saved) {
-    var nav = (navigator.language || "ja").toLowerCase();
-    if (nav.indexOf("ko") === 0) lang = "ko";
-    else if (nav.indexOf("zh-tw") === 0 || nav.indexOf("zh-hant") === 0 || nav.indexOf("zh-hk") === 0) lang = "zh-TW";
-    else if (nav.indexOf("zh") === 0) lang = "zh-CN";
-    else if (nav.indexOf("ja") === 0) lang = "ja";
-    else lang = "en";
-  }
+  var lang = "ja";   /* 이 페이지의 언어는 고정 (tools/build-guides.py 가 만든 정적 페이지) */
+  var URLS = {"ja": "https://tamocall.com/guide/kkachigumeongjip-andong.html", "zh-TW": "https://tamocall.com/guide/zh-tw/kkachigumeongjip-andong.html", "zh-CN": "https://tamocall.com/guide/zh-cn/kkachigumeongjip-andong.html", "en": "https://tamocall.com/guide/en/kkachigumeongjip-andong.html", "ko": "https://tamocall.com/guide/ko/kkachigumeongjip-andong.html"};
+  var OFFER = {"ja": "日本語のページがあります", "zh-TW": "這個頁面有繁體中文版", "zh-CN": "这个页面有简体中文版", "en": "This page is available in English", "ko": "이 페이지는 한국어로도 볼 수 있습니다"};
 
   function t(k) { var v = T[lang] && T[lang][k]; return v === undefined ? (T.ja[k] || "") : v; }
 
+  /* 언어 선택: 저장값 → 주소의 ?lang= → 브라우저 */
+  var saved = null;
+  try { saved = localStorage.getItem("cb-lang"); } catch (e) {}
+  var qp = (location.search.match(/[?&]lang=([^&]+)/) || [])[1];
+  qp = qp && decodeURIComponent(qp);
+  /* 옛 주소(?lang=xx)로 들어오면 그 언어 페이지로 옮긴다. 서버(vercel.json)도 같은 일을 한다. */
+  if (qp && URLS[qp] && qp !== lang) { location.replace(URLS[qp] + location.hash); return; }
+  /* 대표 주소(일본어)에 왔는데 전에 다른 언어를 골랐던 사람이면 그 언어 페이지로 */
+  if (!qp && lang === "ja" && saved && saved !== "ja" && URLS[saved]) { location.replace(URLS[saved] + location.hash); return; }
+
+  try { localStorage.setItem("cb-lang", lang); } catch (e) {}
+
+  /* 브라우저 언어가 이 페이지와 다르면, 옮기지 않고 위에 링크만 보여준다 */
+  (function () {
+    var nav = (navigator.language || "").toLowerCase(), want = null;
+    if (nav.indexOf("ko") === 0) want = "ko";
+    else if (nav.indexOf("zh-tw") === 0 || nav.indexOf("zh-hant") === 0 || nav.indexOf("zh-hk") === 0) want = "zh-TW";
+    else if (nav.indexOf("zh") === 0) want = "zh-CN";
+    else if (nav.indexOf("ja") === 0) want = "ja";
+    else if (nav) want = "en";
+    var el = document.getElementById("langOffer");
+    if (!el || !want || want === lang || qp) return;
+    el.innerHTML = "<a href='" + URLS[want] + "' lang='" + want + "' data-l='" + want + "'>" + OFFER[want] + " →</a>";
+    el.hidden = false;
+  })();
+
+  /* 언어 링크를 누르면 그 언어를 기억한다 */
+  document.addEventListener("click", function (e) {
+    var a = e.target.closest && e.target.closest("a[data-l]");
+    if (a) { try { localStorage.setItem("cb-lang", a.getAttribute("data-l")); } catch (er) {} }
+  });
+
   var box = document.getElementById("langs");
   var langBtn = document.getElementById("langBtn");
-  var langNow = document.getElementById("langNow");
-  box.innerHTML = ORDER.map(function (l) {
-    return "<button type='button' data-l='" + l + "' lang='" + HTML_LANG[l] + "'>" + T[l].label + "</button>";
-  }).join("");
-
-  function apply() {
-    document.documentElement.lang = HTML_LANG[lang];
-    document.title = t("title");
-    /* 검색엔진용: ?lang= 주소로 들어오면 대표 주소(canonical)와 설명을 그 언어로 맞춘다 */
-    (function () {
-      var hasP = /[?&]lang=/.test(location.search);
-      var u = "https://tamocall.com" + location.pathname + (hasP ? "?lang=" + lang : "");
-      var c = document.querySelector('link[rel="canonical"]'); if (c) c.setAttribute("href", u);
-      var og = document.querySelector('meta[property="og:url"]'); if (og) og.setAttribute("content", u);
-      var d = t("lead"); var md = document.querySelector('meta[name="description"]');
-      if (d && md) md.setAttribute("content", d.length > 160 ? d.slice(0, 157) + "…" : d);
-    })();
-    Array.prototype.forEach.call(document.querySelectorAll("[data-t]"), function (el) {
-      el.textContent = t(el.getAttribute("data-t"));
-    });
-    Array.prototype.forEach.call(box.querySelectorAll("button"), function (b) {
-      b.setAttribute("aria-pressed", b.getAttribute("data-l") === lang ? "true" : "false");
-    });
-    langNow.textContent = T[lang].label;
-    try { localStorage.setItem("cb-lang", lang); } catch (e) {}
-    /* 예약 버튼은 이 식당 이름·예약 번호를 채운 접수 폼으로 */
-    var href = "../intake.html?lang=" + encodeURIComponent(lang) +
-      "&venue=" + encodeURIComponent((lang === "ko" ? "" : t("name") + " / ") + "헛제사밥 까치구멍집 (안동 석주로 203)") +
-      "&vphone=" + encodeURIComponent("054-821-1056");
-    Array.prototype.forEach.call(document.querySelectorAll("a[data-cta]"), function (a) { a.href = href; });
-  }
-
   function closeLang() { box.classList.remove("open"); langBtn.setAttribute("aria-expanded", "false"); }
   langBtn.addEventListener("click", function (e) {
     e.stopPropagation();
@@ -753,14 +749,12 @@
   });
   document.addEventListener("click", function (e) { if (!box.contains(e.target) && e.target !== langBtn) closeLang(); });
   document.addEventListener("keydown", function (e) { if (e.key === "Escape") closeLang(); });
-  box.addEventListener("click", function (e) {
-    var b = e.target.closest("button[data-l]");
-    if (!b) return;
-    lang = b.getAttribute("data-l");
-    apply(); closeLang();
-  });
 
-  apply();
+  /* 예약 버튼은 이 식당 이름·예약 번호를 채운 접수 폼으로 */
+  var href = "/intake.html?lang=" + encodeURIComponent(lang) +
+    "&venue=" + encodeURIComponent((lang === "ko" ? "" : t("name") + " / ") + "헛제사밥 까치구멍집 (안동 석주로 203)") +
+    "&vphone=" + encodeURIComponent("054-821-1056");
+  Array.prototype.forEach.call(document.querySelectorAll("a[data-cta]"), function (a) { a.href = href; });
 })();
 </script>
 </body>
