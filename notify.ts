@@ -37,7 +37,9 @@ text += "\n\n고객이 보류 조건을 수락했습니다. 식당에 확정을 
 } else {
 text += "\n\n운영자 화면에서 처리하세요.";
 }
+const code = String(body.code || "").replace(/[^A-Za-z0-9-]/g, "");
 text += "\n\n※ 예약자명은 운영자 화면에서 확인하세요.";
+if (code) text += "\n바로 열기: https://tamocall.com/console.html?open=" + code;
 }
 
 await fetch("https://api.telegram.org/bot" + token + "/sendMessage", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ chat_id: chatId, text: text, disable_web_page_preview: true }) });

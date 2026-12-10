@@ -185,6 +185,25 @@
   <div class="col call">
     <div class="card">
       <h2>통화</h2>
+      <div id="changeBox" style="display:none; margin-bottom:12px; border:1px solid var(--gold);
+           border-radius:10px; padding:12px">
+        <div id="changeInfo"></div>
+        <div class="row" style="margin-top:9px">
+          <button class="ghost small" id="applyChange">변경 반영 완료</button>
+          <button class="ghost small" id="rejectChange">변경 불가</button>
+        </div>
+      </div>
+      <div id="cancelBox" style="display:none; margin-bottom:12px; border:1px solid var(--no);
+           border-radius:10px; padding:12px">
+        <b style="color:var(--no); font-size:13px">취소 요청 들어옴</b>
+        <p id="cancelInfo" style="margin:6px 0 0; font-size:13px; color:var(--muted)"></p>
+        <div class="row" style="margin-top:9px">
+          <button class="ghost small" id="copyCancelScript">취소 통화 지시문 복사</button>
+          <button class="ghost small" id="doneCancel">식당에 전달 완료</button>
+        </div>
+      </div>
+      <div id="holdReplyBox" style="display:none; margin-bottom:12px; border:1px solid var(--line);
+           border-radius:10px; padding:12px"></div>
       <div id="reqinfo"><p class="msg">왼쪽에서 요청을 선택하세요.</p></div>
       <div id="connBox" style="display:none; margin-top:12px; padding-top:12px; border-top:1px solid var(--line)"></div>
 
@@ -311,27 +330,6 @@
         <button class="ghost small" id="blockVenue">이 식당 차단</button>
       </div>
 
-      <div id="holdReplyBox" style="display:none; margin-top:12px; border:1px solid var(--line);
-           border-radius:10px; padding:12px"></div>
-
-      <div id="changeBox" style="display:none; margin-top:12px; border:1px solid var(--gold);
-           border-radius:10px; padding:12px">
-        <div id="changeInfo"></div>
-        <div class="row" style="margin-top:9px">
-          <button class="ghost small" id="applyChange">변경 반영 완료</button>
-          <button class="ghost small" id="rejectChange">변경 불가</button>
-        </div>
-      </div>
-
-      <div id="cancelBox" style="display:none; margin-top:12px; border:1px solid var(--no);
-           border-radius:10px; padding:12px">
-        <b style="color:var(--no); font-size:13px">취소 요청 들어옴</b>
-        <p id="cancelInfo" style="margin:6px 0 0; font-size:13px; color:var(--muted)"></p>
-        <div class="row" style="margin-top:9px">
-          <button class="ghost small" id="copyCancelScript">취소 통화 지시문 복사</button>
-          <button class="ghost small" id="doneCancel">식당에 전달 완료</button>
-        </div>
-      </div>
       <p class="msg" id="saveMsg" style="margin-top:8px"></p>
     </div>
   </div>
@@ -464,7 +462,27 @@
         el.addEventListener("click", function () { select(el.getAttribute("data-id")); });
       });
       loadAttempts(reqs.map(function (r) { return r.id; })).then(drawConnBadges);
+      openFromLink();
     }).catch(function (e) { $("list").innerHTML = "<p class='msg'>불러오기 실패: " + e.message + "</p>"; });
+  }
+
+  /* 텔레그램 알림의 링크(console.html?open=조회코드)로 들어오면 그 건을 바로 연다 — 한 번만 */
+  var pendingOpen = (function () {
+    try { var v = new URLSearchParams(location.search).get("open") || ""; return /^[A-Za-z0-9-]{4,24}$/.test(v) ? v : ""; }
+    catch (e) { return ""; }
+  })();
+  function openFromLink() {
+    if (!pendingOpen) return;
+    var code = pendingOpen; pendingOpen = "";
+    try { history.replaceState(null, "", location.pathname); } catch (e) {}
+    var hit = reqs.filter(function (r) { return (r.lookup_code || "").toUpperCase() === code.toUpperCase(); })[0];
+    if (hit) { select(hit.id); return; }
+    api("requests?select=*,request_slots(*),request_conditions(*)&lookup_code=eq." + encodeURIComponent(code) + "&limit=1")
+      .then(function (rows) {
+        if (!rows || !rows[0]) { alert("조회코드 " + code + " 건을 찾지 못했습니다."); return; }
+        reqs.unshift(rows[0]); select(rows[0].id);
+      })
+      .catch(function (e) { alert("링크로 연 건을 불러오지 못했습니다: " + e.message); });
   }
 
   function select(id) {
@@ -517,6 +535,9 @@
     drawHoldReply();
     drawChange();
     loadAttempts([cur.id]).then(drawConn);
+    if (cur.status === "change_requested" || cur.status === "cancel_requested") {
+      var cb = document.querySelector(".col.call .card"); if (cb && cb.scrollIntoView) cb.scrollIntoView({ block: "start", behavior: "smooth" });
+    }
     if (window.innerWidth <= 760 && window.switchTab) window.switchTab("call");
     $("vq").value = vname.replace(/\(.*?\)/g, "").trim();
     $("nv-name").value = vname === "-" ? "" : vname;
@@ -589,17 +610,33 @@
     if (!cq || cur.status !== "change_requested") { box.style.display = "none"; return; }
 
     var at = cq.at ? new Date(cq.at) : null;
+    var s0 = (cur.request_slots || []).slice().sort(function (a, b) { return a.rank - b.rank; })[0];
+    var was = s0 ? new Date(s0.slot_at) : null;
+    var td = "padding:3px 8px; border-bottom:1px solid var(--line)";
     box.style.display = "block";
     $("changeInfo").innerHTML =
-      "<b style='font-size:13px; color:var(--gold)'>변경 요청 (" +
+      "<b style='font-size:14px; color:var(--gold)'>⚠ 변경 요청 건 (" +
         (cq.free ? "무료 1회차" : "유료 — 9,900원 청구 대상") + ")</b>" +
-      "<p style='margin:7px 0 0; font-size:13px'>" +
-        "새 일시: " + (at ? dateKo(at) + " " + speak(at.getHours() * 60 + at.getMinutes()) : "-") +
-        "<br>인원: " + (cq.party || "-") + "명" +
-        (cq.note ? "<br>전달 메모: " + cq.note : "") + "</p>" +
+      "<p style='margin:5px 0 0; font-size:12.5px'>아래 '통화' 정보와 지시문은 <b>변경 전</b> 내용입니다. 식당에는 <b>새 내용</b>으로 전하세요.</p>" +
+      "<table style='margin-top:7px; font-size:13px; border-collapse:collapse'>" +
+        "<tr><td style='" + td + "'></td><td style='" + td + "; color:var(--muted)'>변경 전</td><td style='" + td + "'><b>변경 후</b></td></tr>" +
+        "<tr><td style='" + td + "'>일시</td><td id='chgWas' style='" + td + "; color:var(--muted); text-decoration:line-through'>" +
+          (was ? dateKo(was) + " " + speak(was.getHours() * 60 + was.getMinutes()) + " (1순위)" : "-") + "</td>" +
+          "<td style='" + td + "'><b>" + (at ? dateKo(at) + " " + speak(at.getHours() * 60 + at.getMinutes()) : "변경 없음") + "</b></td></tr>" +
+        "<tr><td style='" + td + "'>인원</td><td style='" + td + "; color:var(--muted)" + (cq.party && cq.party !== cur.party_size ? "; text-decoration:line-through" : "") + "'>" + cur.party_size + "명</td>" +
+          "<td style='" + td + "'><b>" + (cq.party || cur.party_size) + "명</b></td></tr>" +
+        "<tr><td style='" + td + "'>예약자</td><td style='" + td + "' colspan='2'>" + esc(cur.booking_name || "-") + "</td></tr>" +
+      "</table>" +
+      (cq.note ? "<p style='margin:6px 0 0; font-size:13px'>전달 메모: " + esc(cq.note) + "</p>" : "") +
       "<p style='margin:6px 0 0; font-size:12px; color:var(--muted)'>" +
         (cur.change_req_at ? new Date(cur.change_req_at).toLocaleString("ko-KR") : "") +
         " · 같은 식당에 다시 전화해 변경을 요청하세요.</p>";
+    var rid = cur.id;
+    api("results?select=confirmed_at&request_id=eq." + rid).then(function (rows) {
+      var ca = rows && rows[0] && rows[0].confirmed_at;
+      var el = $("chgWas");
+      if (ca && el && cur && cur.id === rid) { var d = new Date(ca); el.textContent = dateKo(d) + " " + speak(d.getHours() * 60 + d.getMinutes()) + " (확정)"; }
+    }).catch(function () {});
   }
 
   /* 변경 요청을 마무리한다 — 반영했거나, 식당이 안 된다고 했거나 */
@@ -2181,8 +2218,14 @@
   }
 
   /* ---------- 이벤트 ---------- */
+  function changeGuard() {
+    if (cur && cur.status === "change_requested")
+      return window.confirm("변경 요청 건입니다.\n이 통화·지시문은 변경 전 내용으로 만들어져 있습니다.\n위쪽 '변경 후' 내용으로 식당에 전하세요.\n\n그래도 진행할까요?");
+    return true;
+  }
   $("start").addEventListener("click", function () {
     if (!cur) return;
+    if (!changeGuard()) return;
     var slots = slotList();
     if (!slots.length) { alert("희망 일시가 없습니다."); return; }
     S = { slots: slots, idx: 0, trace: [], conds: [], offered: [], turns: 0, done: false, wait: 0 };
@@ -2263,6 +2306,7 @@
   });
 
   $("copyScript").addEventListener("click", function () {
+    if (!changeGuard()) return;
     var t = $("script").textContent;
     if (navigator.clipboard) navigator.clipboard.writeText(t);
     $("copyScript").textContent = "복사됨";
