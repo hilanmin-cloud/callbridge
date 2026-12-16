@@ -176,6 +176,25 @@
         </div>
         <div id="srcOut" style="margin-top:8px"><p class="msg">테스트 건은 빼고 셉니다. 방문자 수는 Cloudflare → Web Analytics에서 같은 기간으로 보세요.</p></div>
       </details>
+      <details id="probeBox" style="margin-top:12px">
+        <summary style="cursor:pointer; font-weight:700">예약 방법 확인 통화 — 요청 없이 식당에 묻기</summary>
+        <p class="hint" style="margin:6px 0">예약은 하지 않고 "외국인 손님 예약이 되는지·방법"만 묻는 통화입니다. 연결률·응대 환경 분석에만 쓰고 예약 성공률에는 넣지 않습니다.</p>
+        <input id="qName" placeholder="식당 이름 (필수)">
+        <div class="row" style="margin-top:6px">
+          <input id="qPhone" placeholder="전화번호" inputmode="tel">
+          <select id="qRegion" style="min-height:36px;flex:0 1 120px"><option value="">지역</option><option>서울</option><option>부산</option><option>경기·인천</option><option>강원</option><option>충청</option><option>경상</option><option>전라</option><option>제주</option><option>기타</option></select>
+        </div>
+        <div id="qMeas"></div>
+        <span class="hint" id="qMsg"></span>
+      </details>
+      <details id="measBox" style="margin-top:12px">
+        <summary style="cursor:pointer; font-weight:700">통화 실측 현황 — 100건 목표</summary>
+        <div class="row" style="margin-top:8px">
+          <button class="ghost small" id="mLoad" style="flex:0 1 90px">불러오기</button>
+          <button class="ghost small" id="mCsv" style="flex:0 1 120px">CSV 내려받기</button>
+        </div>
+        <div id="mOut" style="margin-top:8px"><p class="msg">통화 실측 기록을 모아 연결률·통화 시간·실패 유형을 보여 줍니다.</p></div>
+      </details>
     </div>
 
 
@@ -518,6 +537,8 @@
       (vlink ? "<div class='kv'><b>지도 링크</b><span><a href='" + vlink +
         "' target='_blank' rel='noopener' style='color:var(--teal)'>지도에서 열기 ↗</a></span></div>" : "") +
       "<div class='kv'><b>인원·예약자</b><span>" + cur.party_size + "명 · " + (cur.booking_name || "-") + "</span></div>" +
+      "<div class='kv'><b>실측 구분</b><span><select id='originSel' style='min-height:30px;width:auto'>" +
+        opts([["customer", "고객 의뢰"], ["own_visit", "실제 방문(대표·지인)"]], cur.call_origin || "customer") + "</select></span></div>" +
       slots.map(function (s) {
         return "<div class='kv'><b>" + s.rank + "순위</b><span>" + new Date(s.slot_at).toLocaleString("ko-KR", { month: "long", day: "numeric", hour: "2-digit", minute: "2-digit" }) + "</span></div>";
       }).join("") +
@@ -525,6 +546,12 @@
       (cur.note_to_venue ? "<div class='kv'><b>전달 메모</b><span>" + cur.note_to_venue + "</span></div>" : "") +
       grpInfoHtml(cur);
     $("grpPanel").style.display = (cur.party_size || 0) >= 8 ? "block" : "none";
+    $("originSel").addEventListener("change", function () {
+      var v = this.value, id = cur.id;
+      api("requests?id=eq." + id, { method: "PATCH", body: { call_origin: v }, prefer: "return=minimal" })
+        .then(function () { reqs.forEach(function (r) { if (r.id === id) r.call_origin = v; }); })
+        .catch(function (e) { alert("실측 구분 저장 실패: " + e.message); });
+    });
 
     $("start").disabled = false;
     $("venueBox").style.display = "block";
@@ -2104,11 +2131,11 @@
   /* ---------- 식당 연결 시도·회신 (연결실패-회신-규칙, 2026-12-09) ---------- */
   var ATT = {};               // request_id -> [{at, result, note, id}] (최근순)
   var ATT_LABEL = { notice_sent: "고객 중간 안내 메일 보냄", no_answer: "안 받음", busy: "통화 중", callback_promised: "회신 약속",
-                    wrong_number: "번호 오류", sms_sent: "부재중 문자", callback_in: "회신 받음" };
+                    wrong_number: "번호 오류", sms_sent: "부재중 문자", callback_in: "회신 받음", connected: "연결됨(통화)" };
   function loadAttempts(ids) {
     ids = (ids || []).filter(Boolean);
     if (!ids.length) return Promise.resolve();
-    return api("call_attempts?select=id,request_id,at,result,note&order=at.desc&request_id=in.(" + ids.join(",") + ")")
+    return api("call_attempts?select=id,request_id,at,result,note,started_at,ended_at,fail_code&order=at.desc&request_id=in.(" + ids.join(",") + ")")
       .then(function (rows) {
         ids.forEach(function (id) { ATT[id] = []; });
         (rows || []).forEach(function (a) { (ATT[a.request_id] = ATT[a.request_id] || []).push(a); });
@@ -2195,6 +2222,7 @@
     if (!p.expired && !p.noticed && p.fails >= 1)
       h += "<div style='margin-top:6px'>" + (p.notice ? "<p class='hint' style='color:var(--no);margin:0 0 4px'>고객 중간 안내가 필요합니다 (기다리기 / 지금 취소하고 전액 환불).</p>" : "") +
         "<button class='" + (p.notice ? "" : "ghost ") + "small' id='noticeMail'>고객 중간 안내 메일 보내기</button> <span class='hint' id='noticeMsg'></span></div>";
+    h += "<div id='rMeas'></div><p class='hint' style='margin:8px 0 0'>빠른 기록(시간 없이):</p>";
     h += "<div class='row' style='flex-wrap:wrap;gap:6px;margin-top:6px'>" +
       "<button class='ghost small' data-att='no_answer'>안 받음</button>" +
       "<button class='ghost small' data-att='busy'>통화 중</button>" +
@@ -2207,7 +2235,9 @@
     else if (digits) h += "<p class='hint' style='margin:6px 0 0'>일반전화·070·0507 번호는 문자를 받기 어려워요. 회신을 기다리지 말고 다시 거세요." + (/^0507/.test(digits) ? " 0507은 안심번호라 회신이 다른 번호로 올 수 있어요." : "") + "</p>";
     if (p.expired) h += "<button id='connFail' style='margin-top:8px;background:var(--no);color:#fff'>연결 실패로 종료 (전액 환불)</button>";
     if (a.length) h += "<ul style='margin:8px 0 0;padding-left:18px;font-size:12.5px'>" + a.map(function (x) {
-      return "<li>" + fmtK(x.at) + " · " + (ATT_LABEL[x.result] || x.result) + (x.note ? " — " + esc(x.note) : "") +
+      return "<li>" + fmtK(x.at) + " · " + (ATT_LABEL[x.result] || x.result) +
+        (x.started_at && x.ended_at ? " (" + mmss(new Date(x.ended_at) - new Date(x.started_at)) + ")" : "") +
+        (x.fail_code ? " [" + x.fail_code + "]" : "") + (x.note ? " — " + esc(x.note) : "") +
         " <a href='#' data-del='" + x.id + "' style='color:var(--muted)'>삭제</a></li>"; }).join("") + "</ul>";
     box.innerHTML = h; box.style.display = "block";
     Array.prototype.forEach.call(box.querySelectorAll("[data-att]"), function (b) {
@@ -2225,6 +2255,161 @@
         .catch(function () { window.prompt("복사해서 쓰세요", sms); }); });
     var cf = $("connFail"); if (cf) cf.addEventListener("click", failUnreachable);
     var nm = $("noticeMail"); if (nm) nm.addEventListener("click", sendWaitNotice);
+    mountReqMeasure();
+  }
+  /* ---------- 통화 실측 기록 (2027 지원사업 보완, 2026-12-16) ----------
+     통화 시작/끝 버튼으로 통화 시간을 재고, 연결된 통화는 응대 환경·실패 유형·AI 대체 가능 여부를 남긴다.
+     예약 방법 확인 통화(요청 없이 식당에 묻기만 하는 통화)도 같은 표(call_attempts, origin=inquiry)에 쌓는다. */
+  var MEAS = {};   // 패널별 상태 { start: Date|null, end: Date|null, timer: id }
+  var ORIGIN_LABEL = { customer: "고객 의뢰", own_visit: "실제 방문(대표·지인)", inquiry: "예약 방법 확인 통화" };
+  var RESULT_OPTS = [["connected", "연결됨(통화함)"], ["callback_in", "회신 받음(통화함)"], ["no_answer", "안 받음"],
+                     ["busy", "통화 중"], ["callback_promised", "회신 약속"], ["wrong_number", "번호 오류·결번"]];
+  var FAIL_OPTS = [["", "없음 (예약·확인 완료, 진행 중)"], ["R1", "R1 만석"], ["R2", "R2 휴무·영업시간 외"], ["R3", "R3 예약 안 받음(선착순)"],
+                   ["R4", "R4 외국인·대행 예약 거절"], ["R5", "R5 예약금 계좌이체만"], ["C1", "C1 소음으로 시간·인원 못 들음"],
+                   ["C2", "C2 방언·말 속도로 못 들음"], ["C3", "C3 바빠서 용건 전에 끊음"], ["C4", "C4 위임 범위 밖 조건 → 보류"],
+                   ["C5", "C5 대행·AI·스팸 의심 거절"]];
+  var AUTO_FAIL = { no_answer: "N1", busy: "N2", wrong_number: "N3" };
+  var REGIONS = ["서울", "경기·인천", "강원", "충청", "경상", "전라", "제주", "기타"];
+  function opts(list, sel) {
+    return list.map(function (o) { return "<option value='" + o[0] + "'" + (o[0] === sel ? " selected" : "") + ">" + o[1] + "</option>"; }).join("");
+  }
+  function mmss(ms) { var s = Math.max(0, Math.round(ms / 1000)); return Math.floor(s / 60) + ":" + String(s % 60).padStart(2, "0"); }
+  /* box: 넣을 자리, p: 패널 접두어('r' 요청 / 'q' 확인 통화), base(): 저장할 기본 값, onSaved(): 저장 후 */
+  function mountMeasure(box, p, base, onSaved, key) {
+    if (!box) return;
+    key = key || p;
+    var st = MEAS[key] = MEAS[key] || { start: null, end: null, timer: null };
+    Object.keys(MEAS).forEach(function (k) { if (MEAS[k].timer) { clearInterval(MEAS[k].timer); MEAS[k].timer = null; } });
+    if (st.timer) { clearInterval(st.timer); st.timer = null; }
+    var h = "<div style='margin-top:8px;padding:10px;border:1px dashed var(--line);border-radius:10px'>" +
+      "<b style='font-size:13px'>통화 실측 기록</b> <span class='hint' style='margin:0'>(100건 실측용 — 통화 시간·응대 환경)</span>";
+    if (!st.start) {
+      h += "<div style='margin-top:6px'><button class='small' id='" + p + "mStart'>📞 통화 시작</button>" +
+        " <button class='ghost small' id='" + p + "mSkip'>시간 없이 기록</button></div>";
+    } else if (!st.end) {
+      h += "<div style='margin-top:6px'><b id='" + p + "mClock' style='font-size:16px'>" + mmss(new Date() - st.start) + "</b> 통화 중 " +
+        "<button class='small' id='" + p + "mStop' style='margin-left:6px'>통화 끝 → 기록</button>" +
+        " <a href='#' id='" + p + "mCancel' style='color:var(--muted);font-size:12px'>취소</a></div>";
+    } else {
+      var dur = st.start && st.end ? mmss(st.end - st.start) : "-";
+      h += "<div class='hint' style='margin:6px 0'>통화 시간 " + dur + "</div>" +
+        "<div class='row' style='flex-wrap:wrap;gap:6px'>" +
+        "<label style='margin:0;flex:1 1 140px'>결과<select id='" + p + "mRes'>" + opts(RESULT_OPTS, "connected") + "</select></label>" +
+        "<label style='margin:0;flex:1 1 140px'>응대자<select id='" + p + "mWho'>" +
+          opts([["", "-"], ["owner", "사장"], ["staff", "직원"], ["family", "가족"], ["machine", "자동응답"], ["other", "기타"]], "") + "</select></label></div>" +
+        "<div id='" + p + "mMore' class='row' style='flex-wrap:wrap;gap:6px;margin-top:6px'>" +
+        "<label style='margin:0;flex:1 1 120px'>주변 소음<select id='" + p + "mNoise'>" + opts([["", "-"], ["1", "1 조용"], ["2", "2 보통"], ["3", "3 시끄러움"]], "") + "</select></label>" +
+        "<label style='margin:0;flex:1 1 120px'>말 속도·방언<select id='" + p + "mDia'>" + opts([["", "-"], ["1", "1 표준"], ["2", "2 약간"], ["3", "3 강함"]], "") + "</select></label>" +
+        "<label style='margin:0;flex:1 1 120px'>방언 지역<select id='" + p + "mDReg'>" + opts([["", "-"]].concat(REGIONS.map(function (x) { return [x, x]; })), "") + "</select></label>" +
+        "<label style='margin:0;flex:0 1 90px'>되물음<input id='" + p + "mRep' type='number' min='0' max='50' value='0'></label>" +
+        "<label style='margin:0;flex:1 1 100%'>결과 코드<select id='" + p + "mFail'>" + opts(FAIL_OPTS, "") + "</select></label>" +
+        "<label style='margin:0;flex:1 1 160px'>AI로 했어도 됐을까<select id='" + p + "mAi'>" + opts([["", "-"], ["yes", "예"], ["maybe", "애매"], ["no", "아니오"]], "") + "</select></label>" +
+        "<label style='margin:0;flex:1 1 160px;display:flex;align-items:center;gap:6px'><input type='checkbox' id='" + p + "mHung' style='width:auto'> 식당이 먼저 끊음</label></div>" +
+        "<input id='" + p + "mNote' placeholder='메모(선택): 예) 점심 장사 중, 2시 이후 다시' style='margin-top:6px'>" +
+        "<div style='margin-top:6px'><button class='small' id='" + p + "mSave'>기록 저장</button> " +
+        "<a href='#' id='" + p + "mCancel' style='color:var(--muted);font-size:12px'>취소</a> <span class='hint' id='" + p + "mMsg'></span></div>";
+    }
+    h += "</div>";
+    box.innerHTML = h;
+    var g = function (id) { return $(p + id); };
+    if (g("mStart")) g("mStart").addEventListener("click", function () { st.start = new Date(); st.end = null; mountMeasure(box, p, base, onSaved, key); });
+    if (g("mSkip")) g("mSkip").addEventListener("click", function () { st.start = null; st.end = new Date(); mountMeasure(box, p, base, onSaved, key); });
+    if (g("mStop")) g("mStop").addEventListener("click", function () { st.end = new Date(); mountMeasure(box, p, base, onSaved, key); });
+    if (g("mCancel")) g("mCancel").addEventListener("click", function (e) { e.preventDefault();
+      if (!confirm("이 통화 기록을 버릴까요?")) return; st.start = null; st.end = null; mountMeasure(box, p, base, onSaved, key); });
+    if (g("mClock")) st.timer = setInterval(function () { var c = g("mClock"); if (!c) { clearInterval(st.timer); return; } c.textContent = mmss(new Date() - st.start); }, 1000);
+    if (g("mRes")) {
+      var sync = function () { var talked = ["connected", "callback_in"].indexOf(g("mRes").value) >= 0;
+        g("mMore").style.display = talked ? "flex" : "none"; };
+      g("mRes").addEventListener("change", sync); sync();
+      g("mSave").addEventListener("click", function () {
+        var b = base(); if (!b) return;
+        var res = g("mRes").value, talked = ["connected", "callback_in"].indexOf(res) >= 0;
+        var num = function (id) { var v = g(id).value; return v === "" ? null : parseInt(v, 10); };
+        var body = Object.assign({}, b, {
+          result: res,
+          started_at: st.start ? st.start.toISOString() : null,
+          ended_at: st.start && st.end ? st.end.toISOString() : null,
+          responder: talked ? (g("mWho").value || null) : null,
+          noise: talked ? num("mNoise") : null,
+          dialect: talked ? num("mDia") : null,
+          dialect_region: talked ? (g("mDReg").value || null) : null,
+          repeat_count: talked ? num("mRep") : null,
+          hung_up: talked ? g("mHung").checked : null,
+          fail_code: talked ? (g("mFail").value || null) : (AUTO_FAIL[res] || null),
+          ai_ok: talked ? (g("mAi").value || null) : null,
+          note: g("mNote").value.trim() || null
+        });
+        g("mSave").disabled = true; g("mMsg").textContent = "저장 중…";
+        api("call_attempts", { method: "POST", body: body, prefer: "return=minimal" })
+          .then(function () { st.start = null; st.end = null; mountMeasure(box, p, base, onSaved, key); if (onSaved) onSaved(); })
+          .catch(function (e) { g("mSave").disabled = false; g("mMsg").textContent = "저장 실패: " + e.message + " (call-measure.sql 실행 확인)"; });
+      });
+    }
+  }
+  /* 요청에 딸린 통화 */
+  function mountReqMeasure() {
+    mountMeasure($("rMeas"), "r", function () {
+      if (!cur) return null;
+      return { request_id: cur.id, origin: cur.call_origin === "own_visit" ? "own_visit" : "customer" };
+    }, function () { loadAttempts([cur.id]).then(function () { drawConn(); drawConnBadges(); }); }, "r:" + (cur && cur.id));
+  }
+  /* 예약 방법 확인 통화(요청 없음) */
+  function mountProbe() {
+    mountMeasure($("qMeas"), "q", function () {
+      var name = $("qName").value.trim();
+      if (!name) { alert("식당 이름을 먼저 입력하세요."); return null; }
+      return { request_id: null, origin: "inquiry", venue_name: name,
+               venue_phone: $("qPhone").value.trim() || null, region: $("qRegion").value || null };
+    }, function () { $("qName").value = ""; $("qPhone").value = ""; $("qMsg").textContent = "저장했습니다."; loadMeasureStats(); });
+  }
+  /* 실측 현황 */
+  var MEAS_ROWS = [];
+  function pct(a, b) { return b ? Math.round(a / b * 1000) / 10 + "%" : "-"; }
+  function median(xs) { if (!xs.length) return null; xs = xs.slice().sort(function (a, b) { return a - b; });
+    var m = Math.floor(xs.length / 2); return xs.length % 2 ? xs[m] : (xs[m - 1] + xs[m]) / 2; }
+  function loadMeasureStats() {
+    var out = $("mOut"); if (!out) return;
+    out.innerHTML = "<p class='msg'>불러오는 중…</p>";
+    api("call_attempts?select=*&result=neq.notice_sent&order=at.desc&limit=2000")
+      .then(function (rows) {
+        MEAS_ROWS = rows || [];
+        var m = MEAS_ROWS.filter(function (r) { return r.started_at || r.responder || r.fail_code || r.origin === "inquiry"; });
+        var talked = m.filter(function (r) { return r.result === "connected" || r.result === "callback_in"; });
+        var durs = m.filter(function (r) { return r.started_at && r.ended_at; })
+          .map(function (r) { return (new Date(r.ended_at) - new Date(r.started_at)) / 1000; });
+        var cnt = function (arr, f) { return arr.filter(f).length; };
+        var byOrigin = ["customer", "own_visit", "inquiry"].map(function (o) {
+          return ORIGIN_LABEL[o] + " " + cnt(m, function (r) { return r.origin === o; }); }).join(" · ");
+        var codes = {}; m.forEach(function (r) { if (r.fail_code) codes[r.fail_code] = (codes[r.fail_code] || 0) + 1; });
+        var noisy = talked.filter(function (r) { return r.noise === 3; }), dial = talked.filter(function (r) { return r.dialect === 3; });
+        var ai = { yes: 0, maybe: 0, no: 0 }; talked.forEach(function (r) { if (r.ai_ok) ai[r.ai_ok]++; });
+        var md = median(durs);
+        out.innerHTML =
+          "<div class='kv'><b>기록한 통화</b><span>" + m.length + "건 / 목표 100 (" + byOrigin + ")</span></div>" +
+          "<div class='kv'><b>연결률</b><span>" + pct(talked.length, m.length) + " (" + talked.length + "건 통화)</span></div>" +
+          "<div class='kv'><b>통화 시간</b><span>" + (md == null ? "-" : "중앙값 " + mmss(md * 1000) + " · " + durs.length + "건") + "</span></div>" +
+          "<div class='kv'><b>소음·방언 실패</b><span>C1 " + (codes.C1 || 0) + " · C2 " + (codes.C2 || 0) + " / 통화 " + talked.length +
+            " (" + pct((codes.C1 || 0) + (codes.C2 || 0), talked.length) + ") · 시끄러움 " + noisy.length + "건 · 방언 강함 " + dial.length + "건</span></div>" +
+          "<div class='kv'><b>결과 코드</b><span>" + (Object.keys(codes).sort().map(function (k) { return k + " " + codes[k]; }).join(" · ") || "-") + "</span></div>" +
+          "<div class='kv'><b>AI 대체 가능</b><span>예 " + ai.yes + " · 애매 " + ai.maybe + " · 아니오 " + ai.no +
+            " (예 " + pct(ai.yes, ai.yes + ai.maybe + ai.no) + ")</span></div>" +
+          "<p class='hint' style='margin:6px 0 0'>예약 성공률은 고객 의뢰·실제 방문 건의 최종 결과(확정)로 따로 계산합니다. 확인 통화는 연결률·응대 환경 분석에만 씁니다.</p>";
+      })
+      .catch(function (e) { out.innerHTML = "<p class='msg'>불러오기 실패: " + esc(e.message) + "</p>"; });
+  }
+  function exportMeasureCsv() {
+    var cols = ["at", "origin", "request_id", "venue_name", "venue_phone", "region", "result", "started_at", "ended_at", "duration_sec",
+                "responder", "noise", "dialect", "dialect_region", "repeat_count", "hung_up", "fail_code", "ai_ok", "note"];
+    var q = function (v) { v = v == null ? "" : String(v); return /[",\n]/.test(v) ? "\"" + v.replace(/"/g, "\"\"") + "\"" : v; };
+    var lines = [cols.join(",")].concat(MEAS_ROWS.map(function (r) {
+      var d = r.started_at && r.ended_at ? Math.round((new Date(r.ended_at) - new Date(r.started_at)) / 1000) : "";
+      return cols.map(function (c) { return q(c === "duration_sec" ? d : r[c]); }).join(",");
+    }));
+    var blob = new Blob(["﻿" + lines.join("\n")], { type: "text/csv;charset=utf-8" });
+    var a = document.createElement("a"); a.href = URL.createObjectURL(blob);
+    a.download = "tamocall_call_measure_" + new Date().toISOString().slice(0, 10) + ".csv"; a.click();
+    setTimeout(function () { URL.revokeObjectURL(a.href); }, 2000);
   }
   function addAttempt(result) {
     if (!cur) return;
@@ -2497,6 +2682,12 @@
           "<td style='padding:4px; text-align:right'>" + Math.round(r.ok * 100 / r.n) + "%</td></tr>";
       }).join("") + "</table>";
   }
+  $("probeBox").addEventListener("toggle", function () { if (this.open && !$("qMeas").innerHTML) mountProbe(); });
+  $("mLoad").addEventListener("click", loadMeasureStats);
+  $("mCsv").addEventListener("click", function () {
+    (MEAS_ROWS.length ? Promise.resolve() : new Promise(function (ok) { loadMeasureStats(); setTimeout(ok, 1500); }))
+      .then(function () { if (!MEAS_ROWS.length) { alert("내보낼 기록이 없습니다."); return; } exportMeasureCsv(); });
+  });
   $("srcLoad").addEventListener("click", function () {
     var days = parseInt($("srcDays").value, 10) || 30;
     var since = new Date(Date.now() - days * 864e5).toISOString();
