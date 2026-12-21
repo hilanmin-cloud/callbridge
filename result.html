@@ -240,8 +240,9 @@
   /* 식당에 보여줄 한국어 시각 */
   function fmtKoTime(iso) {
     if (!iso) return "";
-    var d = new Date(iso);
-    var h = d.getHours(), m = d.getMinutes();
+    // 손님 휴대폰 시간대와 관계없이 한국 시각(UTC+9, 서머타임 없음)으로 쓴다
+    var d = new Date(new Date(iso).getTime() + 9 * 3600 * 1000);
+    var h = d.getUTCHours(), m = d.getUTCMinutes();
     return (h < 12 ? "오전 " : "오후 ") + (h > 12 ? h - 12 : h === 0 ? 12 : h) + "시" + (m ? " " + m + "분" : "");
   }
 
@@ -304,6 +305,14 @@
       rManual: "担当者が直接確認しています。",
       rOutOfScope: "ご希望の日時ではお席をご用意できませんでした。",
       rDeposit: "お店から予約金を求められました。",
+      rFull: "ご希望の日時はすでに満席とのことでした。",
+      rClosed: "ご希望の日はお店の定休日、または営業時間外とのことでした。",
+      rNoBooking: "このお店は予約を受け付けておらず、来店順のご案内とのことでした。",
+      rNoForeign: "お店が代行での予約を受け付けていないとのことでした。",
+      rPrepay: "お店から来店前の予約金の振込を求められました。TamoCallでは事前振込が必要なお店の予約はお受けしていません。",
+      sBar: "カウンター",
+      sFloor: "座敷（床に座る）",
+      sOutdoor: "屋外・テラス",
       cTimeLimit: "ご利用時間は{n}分までです。",
       cSeatType: "席の種類：{v}",
       yourCode: "確認コード",
@@ -387,6 +396,14 @@
       rManual: "負責人正在直接確認。",
       rOutOfScope: "您希望的時段無法安排座位。",
       rDeposit: "餐廳要求訂金。",
+      rFull: "餐廳表示您希望的時段已客滿。",
+      rClosed: "您希望的日期餐廳公休，或不在營業時間內。",
+      rNoBooking: "這家餐廳不接受訂位，採現場依序入座。",
+      rNoForeign: "餐廳表示不接受代訂。",
+      rPrepay: "餐廳要求到店前先匯訂金。TamoCall不代辦需要事先匯款的訂位。",
+      sBar: "吧台座位",
+      sFloor: "席地而坐的座位",
+      sOutdoor: "戶外・露台座位",
       cTimeLimit: "用餐時間限{n}分鐘。",
       cSeatType: "座位類型：{v}",
       yourCode: "查詢代碼",
@@ -470,6 +487,14 @@
       rManual: "负责人正在直接确认。",
       rOutOfScope: "您希望的时段无法安排座位。",
       rDeposit: "餐厅要求订金。",
+      rFull: "餐厅表示您希望的时段已客满。",
+      rClosed: "您希望的日期餐厅休息，或不在营业时间内。",
+      rNoBooking: "这家餐厅不接受预订，现场按顺序入座。",
+      rNoForeign: "餐厅表示不接受代订。",
+      rPrepay: "餐厅要求到店前先转账付订金。TamoCall不代办需要事先转账的预订。",
+      sBar: "吧台座位",
+      sFloor: "席地而坐的座位",
+      sOutdoor: "户外・露台座位",
       cTimeLimit: "用餐时间限{n}分钟。",
       cSeatType: "座位类型：{v}",
       yourCode: "查询代码",
@@ -553,6 +578,14 @@
       rManual: "We are checking this directly.",
       rOutOfScope: "We could not get a table for the times you gave us.",
       rDeposit: "The restaurant asks for a deposit.",
+      rFull: "The restaurant is fully booked at the times you asked for.",
+      rClosed: "The restaurant is closed on that day or at that time.",
+      rNoBooking: "This restaurant does not take bookings. Tables are first come, first served.",
+      rNoForeign: "The restaurant does not accept bookings made on someone else\u0027s behalf.",
+      rPrepay: "The restaurant asks for a deposit to be paid before your visit. TamoCall does not book restaurants that require advance payment.",
+      sBar: "bar (counter) seats",
+      sFloor: "floor seating",
+      sOutdoor: "outdoor seats",
       cTimeLimit: "Your table is for up to {n} minutes.",
       cSeatType: "Seating: {v}",
       yourCode: "Your code",
@@ -636,6 +669,14 @@
       rManual: "담당자가 직접 확인하고 있습니다.",
       rOutOfScope: "희망하신 일시로는 자리를 잡지 못했습니다.",
       rDeposit: "식당에서 예약금을 요구했습니다.",
+      rFull: "희망하신 일시는 이미 만석이라고 합니다.",
+      rClosed: "희망하신 날은 식당 휴무일이거나 영업시간이 아니라고 합니다.",
+      rNoBooking: "이 식당은 예약을 받지 않고 오신 순서대로 안내한다고 합니다.",
+      rNoForeign: "식당에서 대행 예약은 받지 않는다고 합니다.",
+      rPrepay: "식당에서 방문 전에 예약금 입금을 요구했습니다. TamoCall은 사전 입금이 필요한 예약은 진행하지 않습니다.",
+      sBar: "바(카운터)",
+      sFloor: "좌식",
+      sOutdoor: "야외·테라스",
       cTimeLimit: "이용 시간은 {n}분까지입니다.",
       cSeatType: "좌석 형태: {v}",
       yourCode: "조회 코드",
@@ -690,12 +731,16 @@
   /* 운영자가 저장한 코드를 고객 언어로 바꾼다 */
   var REASON_KEY = { human: "rHuman", slow: "rSlow", manual: "rManual",
                      out_of_scope: "rOutOfScope", deposit: "rDeposit",
-                     split: "rSplit", course: "rCourse", seat_type: "rSeatType" };
+                     split: "rSplit", course: "rCourse", seat_type: "rSeatType",
+                     full: "rFull", closed: "rClosed", no_booking: "rNoBooking",
+                     no_foreign: "rNoForeign", prepay: "rPrepay" };
+  var SEAT_KEY = { bar: "sBar", floor: "sFloor", outdoor: "sOutdoor" };
+  var HOLD_WAIT = { slow: 1, human: 1, manual: 1 };   // 손님 답이 아니라 식당 회신을 기다리는 보류
 
   function reasonText(x) {
     if (!x) return "";
     if (typeof x === "object") {
-      if (x.k === "seat_type") return L("rSeatType").replace("{v}", x.v || "");
+      if (x.k === "seat_type") return L("rSeatType").replace("{v}", SEAT_KEY[x.v] ? L(SEAT_KEY[x.v]) : (x.v || ""));
       var ko = REASON_KEY[x.k];
       return ko ? L(ko) : "";
     }
@@ -707,7 +752,7 @@
     if (!x) return "";
     if (typeof x === "string") return "";   // 옛 한국어 데이터는 숨긴다
     if (x.k === "time_limit") return L("cTimeLimit").replace("{n}", x.v);
-    if (x.k === "seat_type") return L("cSeatType").replace("{v}", x.v);
+    if (x.k === "seat_type") return L("cSeatType").replace("{v}", SEAT_KEY[x.v] ? L(SEAT_KEY[x.v]) : x.v);
     return "";
   }
 
@@ -900,7 +945,8 @@
     } else if (kind === "unavailable") {
       hero = " unavailable"; tag = L("tagNo");
       title = (res.pending_items || []).indexOf("unreachable") >= 0 ? L("titleUnr") : L("titleNo");
-      desc = L("descNo");
+      var nr = mapClean(res.pending_items, reasonText);
+      desc = (nr.length ? nr.join(" ") + " " : "") + L("descNo");
     } else {
       hero = " hold"; tag = L("tagRun");
       title = L("titleRun");
@@ -932,7 +978,7 @@
     }
 
     // 미확정 항목
-    var pend = (kind !== "hold" && kind !== "cancelled" && kind !== "changing")
+    var pend = (kind !== "hold" && kind !== "cancelled" && kind !== "changing" && kind !== "unavailable")
       ? mapClean(res && res.pending_items, reasonText) : [];
     if (pend.length) {
       html += "<div class='card'><h2>" + L("pendTitle") + "</h2><p style='margin:0;font-size:15px'>" +
@@ -991,7 +1037,11 @@
     }
 
     // 보류 — 고객이 조건을 받아들일지 결정한다
-    if (kind === "hold" && !req.hold_reply) {
+    var waitOnly = kind === "hold" && !groupTerms(res) && (res.pending_items || []).length &&
+      (res.pending_items || []).every(function (c) { return HOLD_WAIT[c && c.k || c]; });
+    if (waitOnly) {
+      html += "<div class='card'><div class='note' style='margin:0'>" + L("pendNote") + "</div></div>";
+    } else if (kind === "hold" && !req.hold_reply) {
       html += "<div class='card holdCard'><h2>" + L("holdQ") + "</h2>" +
         "<div class='holdBtns'>" +
         "<button type='button' class='btn' id='holdYes'>" + L("holdYes") + "</button>" +
