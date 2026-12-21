@@ -265,6 +265,55 @@
         <button id="start" disabled>통화 시작</button>
         <button class="ghost" id="handoff" disabled>사람 인계</button>
       </div>
+      <div id="dirPanel" style="display:none; margin-top:14px; border:1px solid var(--line); border-left:4px solid var(--teal); border-radius:10px; padding:12px 14px">
+        <b>대표 직접 통화 결과 입력</b>
+        <p class="msg" style="margin:4px 0 10px">AI·모의 통화 없이 대표가 직접 전화한 결과를 고릅니다. '이 결과로 정리'를 누르면 오른쪽 결과 보고에 반영되고, 그다음 'DB에 결과 저장' → '결과 메일 보내기' 순서는 같습니다.</p>
+        <div style="display:grid; gap:8px">
+          <select id="d-kind">
+            <option value="ok">확정 — 예약 잡음</option>
+            <option value="hold">보류 — 손님 확인 필요 / 식당 회신 대기</option>
+            <option value="no">불가 — 예약 안 됨 (카드 결제는 자동 전액 환불)</option>
+          </select>
+          <div id="d-okBox" style="display:grid; gap:8px">
+            <div style="display:flex; gap:8px; flex-wrap:wrap">
+              <select id="d-rank" style="flex:1 1 180px"></select>
+              <input id="d-time" type="time" step="300" style="flex:0 1 130px" title="확정 시각">
+            </div>
+            <input id="d-limit" inputmode="numeric" placeholder="이용 시간 제한(분) — 없으면 비워 두기 (예: 120)">
+            <span class="hint" id="d-okHint" style="margin:0"></span>
+          </div>
+          <div id="d-holdBox" style="display:none; gap:8px">
+            <select id="d-hold">
+              <option value="slow">식당이 확인 후 다시 연락 주기로 함 (회신 대기)</option>
+              <option value="course">코스 메뉴만 가능 → 손님 확인</option>
+              <option value="split">자리가 떨어짐 → 손님 확인</option>
+              <option value="seat_type">좌석 형태 확인 필요 → 손님 확인</option>
+              <option value="human">식당이 담당자 직접 통화 원함</option>
+              <option value="manual">기타 — 대표가 직접 확인 중</option>
+            </select>
+            <select id="d-seat" style="display:none">
+              <option value="bar">바(카운터) 좌석</option>
+              <option value="floor">좌식(바닥에 앉는) 자리</option>
+              <option value="outdoor">야외·테라스 자리</option>
+            </select>
+          </div>
+          <div id="d-noBox" style="display:none; gap:8px">
+            <select id="d-no">
+              <option value="full">R1 만석 (희망 일시 모두 자리 없음)</option>
+              <option value="closed">R2 휴무일·영업시간 외</option>
+              <option value="no_booking">R3 예약 안 받음 (선착순)</option>
+              <option value="no_foreign">R4 외국인·대행 예약 거절</option>
+              <option value="prepay">R5 방문 전 예약금 입금 요구</option>
+              <option value="out_of_scope">가능 시간이 위임 범위 밖</option>
+            </select>
+          </div>
+          <input id="d-alt" style="display:none" placeholder="식당이 말한 가능 시간 (선택, 예: 18:00, 21:30) — 손님에게 보입니다">
+          <input id="d-memo" placeholder="내부 메모 (선택, 손님에게 안 보임. 예: 사장님 통화, 2시 이후 회신)">
+          <label style="margin:0; display:flex; align-items:center; gap:6px; font-size:12.5px; color:var(--muted)">
+            <input type="checkbox" id="d-meas" checked style="width:auto; min-height:0"> 통화 실측 기록에도 남기기 (실패 코드 자동, 위 '통화 시작/끝'으로 잰 시간 함께)</label>
+          <button id="d-apply">이 결과로 정리</button>
+        </div>
+      </div>
       <div id="grpPanel" style="display:none; margin-top:14px; border:1px solid var(--line); border-left:4px solid var(--hold); border-radius:10px; padding:12px 14px">
         <b>단체 조건 입력</b>
         <p class="msg" style="margin:4px 0 10px">식당과 통화로 확인한 조건을 넣으면 '보류'로 저장되고, 손님이 결과 화면에서 수락·거절합니다. 계좌이체 예약금만 받는 식당이면 여기 말고 '예약 불가'로 저장하세요(자동 환불).</p>
@@ -546,6 +595,7 @@
       (cur.note_to_venue ? "<div class='kv'><b>전달 메모</b><span>" + cur.note_to_venue + "</span></div>" : "") +
       grpInfoHtml(cur);
     $("grpPanel").style.display = (cur.party_size || 0) >= 8 ? "block" : "none";
+    drawDirect();
     $("originSel").addEventListener("change", function () {
       var v = this.value, id = cur.id;
       api("requests?id=eq." + id, { method: "PATCH", body: { call_origin: v }, prefer: "return=minimal" })
@@ -1406,7 +1456,12 @@
         if (reason.note) L.push("식당 안내: " + reason.note);
       }
     }
-    else { L.push("결과: 예약 불가 — " + reason); }
+    else { L.push("결과: 예약 불가 — " + (reasonKo(reason) || reason)); }
+    if (S.direct) {
+      L.push("통화: 대표 직접 통화");
+      if (S.direct.code) L.push("실패 코드: " + S.direct.code);
+      if (S.direct.memo) L.push("내부 메모: " + S.direct.memo);
+    }
     L.push("식당 조건: " + (S.conds.length ? S.conds.map(condKo).join(" · ") : "없음"));
     if (kind !== "ok" && S.offered.length) L.push("가능 시간: " + S.offered.join(", "));
     L.push("통화 턴 수: " + S.turns + "회");
@@ -1436,7 +1491,10 @@
                     manual: "운영자 수동 인계", out_of_scope: "모든 순위가 위임 범위 밖",
                     deposit: "예약금 요구", split: "자리 분리 불수용",
                     course: "코스 메뉴만 가능", seat_type: "좌석 형태 확인 필요",
-                    group_terms: "단체 조건 — 손님 승인 대기" };
+                    group_terms: "단체 조건 — 손님 승인 대기",
+                    full: "만석 (R1)", closed: "휴무·영업시간 외 (R2)", no_booking: "예약 안 받음 (R3)",
+                    no_foreign: "외국인·대행 예약 거절 (R4)", prepay: "방문 전 예약금 입금 요구 (R5)" };
+  var SEAT_KO = { bar: "바(카운터) 좌석", floor: "좌식 자리", outdoor: "야외·테라스" };
   var GMENU_KO = { course: "코스 요리", alacarte: "단품 여러 개", venue: "식당 추천대로" };
   function grpInfoHtml(r) {
     var gi = r && r.group_info;
@@ -1451,7 +1509,7 @@
   function reasonKo(r) {
     if (!r) return "";
     if (typeof r === "object") {
-      return (REASON_KO[r.k] || r.k) + (r.v ? " (" + r.v + ")" : "");
+      return (REASON_KO[r.k] || r.k) + (r.v ? " (" + (SEAT_KO[r.v] || r.v) + ")" : "");
     }
     return REASON_KO[r] || r;
   }
@@ -1459,7 +1517,7 @@
     if (!x) return "";
     if (typeof x === "string") return x;
     if (x.k === "time_limit") return "이용 시간 " + x.v + "분 제한";
-    if (x.k === "seat_type") return "좌석 형태: " + x.v;
+    if (x.k === "seat_type") return "좌석 형태: " + (SEAT_KO[x.v] || x.v);
     return "";
   }
 
@@ -1585,7 +1643,7 @@
     if (!x) return "";
     if (typeof x === "string") return x;
     if (x.k === "time_limit") return "이용 시간 " + x.v + "분 제한";
-    if (x.k === "seat_type") return "좌석 형태: " + x.v;
+    if (x.k === "seat_type") return "좌석 형태: " + (SEAT_KO[x.v] || x.v);
     return "";
   }
 
@@ -1704,7 +1762,7 @@
     if (!x) return "";
     if (typeof x === "string") return x;
     if (x.k === "time_limit") return "이용 시간 " + x.v + "분 제한";
-    if (x.k === "seat_type") return "좌석 형태: " + x.v;
+    if (x.k === "seat_type") return "좌석 형태: " + (SEAT_KO[x.v] || x.v);
     return "";
   }
 
@@ -1816,6 +1874,60 @@
     Object.keys(MAILT2[l]).forEach(function (k) { MAILT[l][k] = MAILT2[l][k]; });
   });
 
+  /* 보류·불가 사유 (결과 화면 result.html 문구와 같게 유지) */
+  var MAILR = {
+    ja: { sh:"【お店の返事待ち】{v}", s5:"【予約できませんでした】{v}", pn:"お店から折り返しがあり次第、すぐにお知らせします。",
+      human:"お店が担当者との直接のやり取りを希望しています。", slow:"お店が確認に時間が必要とのことです。", manual:"担当者が直接確認しています。",
+      out_of_scope:"ご希望の日時ではお席をご用意できませんでした。", deposit:"お店から予約金を求められました。",
+      split:"お席が離れてしまうとのことです。", course:"コース料理のみのご案内とのことです。", seat_type:"{v}のお席になるとのことです。",
+      full:"ご希望の日時はすでに満席とのことでした。", closed:"ご希望の日はお店の定休日、または営業時間外とのことでした。",
+      no_booking:"このお店は予約を受け付けておらず、来店順のご案内とのことでした。", no_foreign:"お店が代行での予約を受け付けていないとのことでした。",
+      prepay:"お店から来店前の予約金の振込を求められました。TamoCallでは事前振込が必要なお店の予約はお受けしていません。",
+      bar:"カウンター", floor:"座敷（床に座る）", outdoor:"屋外・テラス" },
+    "zh-TW": { sh:"【等待餐廳回覆】{v}", s5:"【無法訂位】{v}", pn:"餐廳回覆後會立即通知您。",
+      human:"餐廳希望直接與負責人聯繫。", slow:"餐廳表示需要時間確認。", manual:"負責人正在直接確認。",
+      out_of_scope:"您希望的時段無法安排座位。", deposit:"餐廳要求訂金。",
+      split:"座位可能無法安排在一起。", course:"店家表示只提供套餐。", seat_type:"座位會是{v}。",
+      full:"餐廳表示您希望的時段已客滿。", closed:"您希望的日期餐廳公休，或不在營業時間內。",
+      no_booking:"這家餐廳不接受訂位，採現場依序入座。", no_foreign:"餐廳表示不接受代訂。",
+      prepay:"餐廳要求到店前先匯訂金。TamoCall不代辦需要事先匯款的訂位。",
+      bar:"吧台座位", floor:"席地而坐的座位", outdoor:"戶外・露台座位" },
+    "zh-CN": { sh:"【等待餐厅回复】{v}", s5:"【无法预订】{v}", pn:"餐厅回复后会立即通知您。",
+      human:"餐厅希望直接与负责人联系。", slow:"餐厅表示需要时间确认。", manual:"负责人正在直接确认。",
+      out_of_scope:"您希望的时段无法安排座位。", deposit:"餐厅要求订金。",
+      split:"座位可能无法安排在一起。", course:"店家表示只提供套餐。", seat_type:"座位会是{v}。",
+      full:"餐厅表示您希望的时段已客满。", closed:"您希望的日期餐厅休息，或不在营业时间内。",
+      no_booking:"这家餐厅不接受预订，现场按顺序入座。", no_foreign:"餐厅表示不接受代订。",
+      prepay:"餐厅要求到店前先转账付订金。TamoCall不代办需要事先转账的预订。",
+      bar:"吧台座位", floor:"席地而坐的座位", outdoor:"户外・露台座位" },
+    en: { sh:"Waiting for the restaurant - {v}", s5:"Could not book - {v}", pn:"We will tell you as soon as the restaurant gets back to us.",
+      human:"The restaurant wants to speak with a person directly.", slow:"The restaurant needs time to check.", manual:"We are checking this directly.",
+      out_of_scope:"We could not get a table for the times you gave us.", deposit:"The restaurant asks for a deposit.",
+      split:"Your seats may not be together.", course:"The restaurant serves a set course only.", seat_type:"Your seating would be {v}.",
+      full:"The restaurant is fully booked at the times you asked for.", closed:"The restaurant is closed on that day or at that time.",
+      no_booking:"This restaurant does not take bookings. Tables are first come, first served.", no_foreign:"The restaurant does not accept bookings made on someone else's behalf.",
+      prepay:"The restaurant asks for a deposit to be paid before your visit. TamoCall does not book restaurants that require advance payment.",
+      bar:"bar (counter) seats", floor:"floor seating", outdoor:"outdoor seats" },
+    ko: { sh:"[식당 회신 대기] {v}", s5:"[예약 불가] {v}", pn:"식당에서 회신이 오면 바로 알려드립니다.",
+      human:"식당에서 담당자와 직접 통화를 원합니다.", slow:"식당에서 확인할 시간이 필요하다고 합니다.", manual:"담당자가 직접 확인하고 있습니다.",
+      out_of_scope:"희망하신 일시로는 자리를 잡지 못했습니다.", deposit:"식당에서 예약금을 요구했습니다.",
+      split:"자리가 떨어질 수 있다고 합니다.", course:"코스 메뉴만 가능하다고 합니다.", seat_type:"{v} 자리가 된다고 합니다.",
+      full:"희망하신 일시는 이미 만석이라고 합니다.", closed:"희망하신 날은 식당 휴무일이거나 영업시간이 아니라고 합니다.",
+      no_booking:"이 식당은 예약을 받지 않고 오신 순서대로 안내한다고 합니다.", no_foreign:"식당에서 대행 예약은 받지 않는다고 합니다.",
+      prepay:"식당에서 방문 전에 예약금 입금을 요구했습니다. TamoCall은 사전 입금이 필요한 예약은 진행하지 않습니다.",
+      bar:"바(카운터)", floor:"좌식", outdoor:"야외·테라스" }
+  };
+  Object.keys(MAILR).forEach(function (l) {
+    ["sh", "s5", "pn"].forEach(function (k) { MAILT[l][k] = MAILR[l][k]; });
+  });
+  var HOLD_WAIT = { slow: 1, human: 1, manual: 1 };
+  function reasonMail(l, c) {
+    var k = c && c.k || c, d = MAILR[l] || MAILR.ja, t = d[k];
+    if (!t || ["sh", "s5", "pn", "bar", "floor", "outdoor"].indexOf(k) >= 0) return "";
+    if (k === "seat_type") t = t.replace("{v}", (c.v && d[c.v]) || c.v || "");
+    return t;
+  }
+
   function mt(lang, k) {
     var d = MAILT[lang] || MAILT.ja;
     return d[k] || MAILT.ja[k] || "";
@@ -1830,8 +1942,12 @@
     var l = d.lang, k = d.kind;
     var ok = k === "confirmed" || k === "alt_confirmed";
     var hc = ok ? "#C9962F" : k === "hold" ? "#F0603F" : "#8A5A52";
+    var rs = (d.reasons || []).map(function (c) { return reasonMail(l, c); }).filter(function (x) { return x; });
+    var waitOnly = k === "hold" && d.reasons && d.reasons.length && d.reasons.every(function (c) { return HOLD_WAIT[c && c.k || c]; });
     var msgs = k === "confirmed" ? [mt(l, "m1")] : k === "alt_confirmed" ? [mt(l, "m2")]
-             : k === "hold" ? [mt(l, "m3")]
+             : waitOnly ? rs.concat([mt(l, "pn")])
+             : k === "hold" ? [mt(l, "m3")].concat(rs)
+             : k === "unavailable" && rs.length ? rs.concat([mt(l, "m4")])
              : k === "waiting" ? [mt(l, "mw1"), mt(l, "mw2").replace("{d}", d.until || "-"), mt(l, "mw3")]
              : k === "unreachable" ? [mt(l, "mu"), mt(l, "mu2")]
              : [mt(l, "m4")];
@@ -1955,11 +2071,15 @@
           when: when, party: partyFor(mlang, cur.party_size),
           name: cur.booking_name || cst.display_name || "",
           code: cur.lookup_code || "",
-          guides: unr ? [] : guidesFor(mlang), asOf: unr ? "" : asOfMail(mlang), koText: koText
+          guides: unr ? [] : guidesFor(mlang), asOf: unr ? "" : asOfMail(mlang), koText: koText,
+          reasons: (res.pending_items || []).filter(function (c) { return c && c !== "unreachable" && (c.k || c) !== "memo" && (c.k || c) !== "group_terms"; })
         };
 
+        var rk = d.reasons.map(function (c) { return c.k || c; });
         var sk = kind === "confirmed" ? "s1" : kind === "alt_confirmed" ? "s2"
-               : kind === "hold" ? "s3" : kind === "unreachable" ? "su" : "s4";
+               : kind === "hold" ? (rk.length && rk.every(function (c) { return HOLD_WAIT[c]; }) ? "sh" : "s3")
+               : kind === "unreachable" ? "su"
+               : (!rk.length || rk.indexOf("full") >= 0 || rk.indexOf("out_of_scope") >= 0) ? "s4" : "s5";
         var subject = mt(mlang, sk).replace("{v}", d.venue).replace("{w}", d.when);
 
         return fetch(cfg.url + "/functions/v1/sendmail", {
@@ -2086,11 +2206,15 @@
           code: cur.lookup_code || "",
           guides: guidesFor(mlang),
           asOf: asOfMail(mlang),
-          koText: koText
+          koText: koText,
+          reasons: (S.kind !== "ok" && S.reason && !(S.reason.k === "group_terms")) ? [S.reason] : []
         };
 
+        var rk = d.reasons.map(function (c) { return c.k || c; });
         var sk = kind === "confirmed" ? "s1" : kind === "alt_confirmed" ? "s2"
-               : kind === "hold" ? "s3" : kind === "unreachable" ? "su" : "s4";
+               : kind === "hold" ? (rk.length && rk.every(function (c) { return HOLD_WAIT[c]; }) ? "sh" : "s3")
+               : kind === "unreachable" ? "su"
+               : (!rk.length || rk.indexOf("full") >= 0 || rk.indexOf("out_of_scope") >= 0) ? "s4" : "s5";
         var subject = mt(d.lang, sk).replace("{v}", d.venue).replace("{w}", d.when);
 
         // 운영자 로그인 토큰을 함께 보낸다. 토큰이 없으면 서버가 거절한다.
@@ -2479,7 +2603,7 @@
       confirmed_at: S.matched ? new Date(S.matched.slot.date.getFullYear(), S.matched.slot.date.getMonth(),
                       S.matched.slot.date.getDate(), Math.floor(S.matched.at / 60), S.matched.at % 60).toISOString() : null,
       venue_conditions: S.conds,
-      pending_items: S.kind === "hold" ? [S.reason] : [],
+      pending_items: (S.kind === "hold" || (S.kind === "no" && S.direct && S.reason)) ? [S.reason] : [],
       alternatives: S.offered
     };
     var newStatus = S.kind === "ok" ? "confirmed" : S.kind === "hold" ? "hold" : "failed";
@@ -2507,9 +2631,11 @@
       .then(function () {
         if (newStatus === "failed") return refundCard(cur.id, "예약 불가").then(function (m) { refundMsg = m; });
       })
+      .then(function () { return saveDirectMeasure(); })
       .then(function () {
         $("saveMsg").textContent = "저장 완료 — 요청 상태: " + newStatus + (refundMsg ? " · " + refundMsg : "") +
-          (matchedVenue && S.turns > 0 ? " · 식당 번호 검증 기록됨" : "");
+          (matchedVenue && S.turns > 0 ? " · 식당 번호 검증 기록됨" : "") +
+          (S.direct && S.direct.measSaved ? " · 통화 실측 기록됨" + (S.direct.code ? "(" + S.direct.code + ")" : "") : "");
         loadList();
       })
       .catch(function (e) { $("saveMsg").textContent = "저장 실패: " + e.message; $("saveResult").disabled = false; });
@@ -2543,6 +2669,102 @@
     if (!t || !S || S.done) return;
     $("utter").value = ""; onOwner(t);
   });
+
+  /* ---------- 대표 직접 통화 결과 (2026-12-21) ----------
+     KT 회선이 없거나 대표가 직접 전화한 건을 모의 통화 없이 확정·보류·불가로 정리한다.
+     저장은 기존 'DB에 결과 저장'(saveResult)을 그대로 쓴다. */
+  var DIRECT_CODE = { full: "R1", out_of_scope: "R1", closed: "R2", no_booking: "R3", no_foreign: "R4", prepay: "R5",
+                      course: "C4", split: "C4", seat_type: "C4" };
+  function drawDirect() {
+    var box = $("dirPanel"); if (!box) return;
+    if (!cur) { box.style.display = "none"; return; }
+    box.style.display = "block";
+    var slots = slotList();
+    $("d-rank").innerHTML = slots.map(function (s, i) {
+      return "<option value='" + i + "'>" + s.rank + "순위 · " + dateKo(s.date) + " " + fmt(s.min) + (s.tol ? " (±" + s.tol + "분)" : "") + "</option>";
+    }).join("");
+    $("d-kind").value = "ok"; $("d-hold").value = "slow"; $("d-no").value = "full";
+    $("d-limit").value = ""; $("d-alt").value = ""; $("d-memo").value = ""; $("d-meas").checked = true;
+    if (slots[0]) $("d-time").value = fmt(slots[0].min);
+    syncDirect();
+  }
+  function syncDirect() {
+    var k = $("d-kind").value;
+    $("d-okBox").style.display = k === "ok" ? "grid" : "none";
+    $("d-holdBox").style.display = k === "hold" ? "grid" : "none";
+    $("d-noBox").style.display = k === "no" ? "grid" : "none";
+    $("d-seat").style.display = k === "hold" && $("d-hold").value === "seat_type" ? "block" : "none";
+    $("d-alt").style.display = k === "ok" ? "none" : "block";
+    $("d-apply").textContent = k === "ok" ? "확정으로 정리" : k === "hold" ? "보류로 정리" : "불가로 정리";
+    okHint();
+  }
+  function okHint() {
+    var s = slotList()[parseInt($("d-rank").value, 10) || 0], h = $("d-okHint");
+    var t = ($("d-time").value || "").split(":");
+    if (!s || t.length < 2) { h.textContent = ""; return; }
+    var at = parseInt(t[0], 10) * 60 + parseInt(t[1], 10), gap = Math.abs(at - s.min);
+    h.style.color = gap > s.tol ? "var(--no)" : "var(--muted)";
+    h.textContent = gap === 0 ? s.rank + "순위 그대로 확정"
+      : gap <= s.tol ? s.rank + "순위 기준 " + gap + "분 차이 — 손님 허용 범위(±" + s.tol + "분) 안, '시간 조정됨'으로 안내"
+      : "주의: " + s.rank + "순위 기준 " + gap + "분 차이로 손님 허용 범위(±" + s.tol + "분) 밖입니다. 보통은 '보류'로 손님께 먼저 물어야 합니다.";
+  }
+  ["d-kind", "d-hold", "d-rank"].forEach(function (id) { $(id).addEventListener("change", syncDirect); });
+  $("d-time").addEventListener("input", okHint);
+  $("d-rank").addEventListener("change", function () {
+    var s = slotList()[parseInt(this.value, 10) || 0]; if (s) $("d-time").value = fmt(s.min); okHint();
+  });
+  $("d-apply").addEventListener("click", function () {
+    if (!cur) return;
+    if (!changeGuard()) return;
+    if (S && S.done && !window.confirm("이미 정리된 통화 결과가 있습니다. 대표 직접 통화 결과로 바꿀까요?")) return;
+    var k = $("d-kind").value, slots = slotList();
+    if (!slots.length) { alert("희망 일시가 없습니다."); return; }
+    var memo = ($("d-memo").value || "").trim().slice(0, 300);
+    var alt = ($("d-alt").value || "").split(/[,\s、，]+/).map(function (x) { return x.trim(); })
+      .filter(function (x) { return /^\d{1,2}:\d{2}(~\d{1,2}:\d{2})?$/.test(x); }).slice(0, 8);
+    if (($("d-alt").value || "").trim() && !alt.length && k !== "ok") { alert("가능 시간은 18:00, 21:30 처럼 적어 주세요."); return; }
+    S = { slots: slots, idx: 0, trace: [], conds: [], offered: k === "ok" ? [] : alt, turns: 1, done: false, wait: 0,
+          direct: { memo: memo || null, code: null, meas: $("d-meas").checked } };
+    $("talk").innerHTML = "";
+    var sd = document.createElement("div"); sd.className = "sys"; sd.textContent = "— 대표 직접 통화 —"; $("talk").appendChild(sd);
+    var tr = [{ k: "info", t: "대표 직접 통화 결과 입력" }];
+    if (k === "ok") {
+      var s = slots[parseInt($("d-rank").value, 10) || 0];
+      var t = ($("d-time").value || "").split(":");
+      if (t.length < 2) { alert("확정 시각을 입력하세요."); return; }
+      var at = parseInt(t[0], 10) * 60 + parseInt(t[1], 10), gap = Math.abs(at - s.min);
+      if (gap > s.tol && !window.confirm(s.rank + "순위 기준 " + gap + "분 차이로 손님 허용 범위(±" + s.tol + "분)를 벗어납니다.\n손님과 이미 합의했나요? 확정으로 정리할까요?")) return;
+      var lim = parseInt(String($("d-limit").value || "").replace(/[^0-9]/g, ""), 10);
+      if (lim >= 30 && lim <= 600) S.conds.push({ k: "time_limit", v: lim });
+      tr.push({ k: "pass", t: s.rank + "순위 기준 " + fmt(at) + (gap ? " (" + gap + "분 차이)" : "") + " 확정" });
+      return done("ok", gap === 0 ? "요청 조건대로 확정" : "허용 범위 내 대안 확정", tr, { slot: s, at: at, gap: gap }, null);
+    }
+    var r = k === "hold" ? $("d-hold").value : $("d-no").value;
+    var reason = r === "seat_type" ? { k: "seat_type", v: $("d-seat").value } : r;
+    S.direct.code = DIRECT_CODE[r] || null;
+    if (r === "seat_type") S.conds.push({ k: "seat_type", v: $("d-seat").value });
+    tr.push({ k: k === "hold" ? "info" : "fail", t: (k === "hold" ? "보류 — " : "불가 — ") + reasonKo(reason) });
+    if (alt.length) tr.push({ k: "info", t: "식당 제시 가능 시간: " + alt.join(", ") });
+    done(k, reason, tr, null, null);
+    if (k === "no") $("saveMsg").textContent = "'DB에 결과 저장'을 누르면 카드 결제는 자동 전액 환불됩니다. 그다음 '결과 메일 보내기'.";
+    else $("saveMsg").textContent = "아래 'DB에 결과 저장' → '결과 메일 보내기' 순서로 누르세요.";
+  });
+  /* 결과 저장 뒤 통화 실측 기록(call_attempts)에 한 줄 남긴다. 위 실측 패널의 통화 시작/끝 시간을 같이 쓴다. */
+  function saveDirectMeasure() {
+    if (!S || !S.direct || !S.direct.meas || S.direct.measSaved || !cur) return null;
+    var key = "r:" + cur.id, st = MEAS[key] || {};
+    var start = st.start || null, end = st.start ? (st.end || new Date()) : null;
+    var body = { request_id: cur.id, origin: cur.call_origin === "own_visit" ? "own_visit" : "customer",
+                 result: "connected", started_at: start ? start.toISOString() : null, ended_at: end ? end.toISOString() : null,
+                 fail_code: S.direct.code, note: ("대표 직접 통화" + (S.direct.memo ? ": " + S.direct.memo : "")).slice(0, 500) };
+    return api("call_attempts", { method: "POST", body: body, prefer: "return=minimal" })
+      .then(function () {
+        S.direct.measSaved = true;
+        if (MEAS[key]) { if (MEAS[key].timer) clearInterval(MEAS[key].timer); MEAS[key] = { start: null, end: null, timer: null }; }
+        return loadAttempts([cur.id]).then(function () { drawConn(); drawConnBadges(); });
+      })
+      .catch(function (e) { $("saveMsg").textContent += " · 실측 기록 실패: " + e.message; });
+  }
 
   $("g-apply").addEventListener("click", function () {
     if (!cur) return;
