@@ -47,7 +47,7 @@ const head = kind === "cancel" ? "[취소 요청]"
 
 let text: string;
 if (kind === "inquiry") {
-text = head + "\n\n문의코드: " + (body.code || "-") + "\n언어: " + (body.lang || "-") + "\n\n운영자 화면 문의함에서 확인하세요.";
+text = head + "\n\n문의코드: " + (body.code || "-") + "\n언어: " + (body.lang || "-") + "\n\n문의함: https://tamocall.com/inbox.html";
 } else {
 text = head + "\n\n식당: " + venue + "\n인원: " + (body.party || "-") + "명\n언어: " + (body.lang || "-") + "\n조회코드: " + (body.code || "-");
 if (link) text += "\n지도: " + link;
