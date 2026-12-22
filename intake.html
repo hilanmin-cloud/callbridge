@@ -246,6 +246,8 @@
     .chip:hover, .pay:hover { transform: none; }
   }
 </style>
+<!-- 채널별 방문 수(하루 합계만, 쿠키 없음) -->
+<script defer src="/visit.js"></script>
 <!-- 방문 통계: Cloudflare Web Analytics (쿠키 없음) -->
 <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "98c5f690cf8c470f8c30abceac907850"}'></script>
 <script>
@@ -466,6 +468,7 @@
       <div class="payBox" id="payBox" style="display:none"></div>
 
       <div class="note"><span class="chk"></span><span data-t="refundShort"></span></div>
+      <p id="chgBar" data-until="2026-12-30" class="legal"><span data-t="chgNote"></span> <a href="terms.html" data-t="chgMore"></a></p>
       <div class="legal"><span data-t="agreeTerms"></span>
         <a href="terms.html" data-t="tosLink"></a> · <a href="privacy.html" data-t="privLink"></a>
         · <a href="contact.html" data-t="contactLink"></a></div>
@@ -490,7 +493,7 @@
       errEmail: "メールアドレスを正しく入力してください。",
       errName: "予約者名を入力してください。",
       errPast: "過去の日時は選べません。",
-      grpTitle: "団体予約（8〜30名）・₩29,900", grpLead: "人数にかかわらず定額です。お店にコース・予算・予約金の条件を確認し、条件をお知らせしてご承認いただいてから確定します。結果は48時間以内にお知らせします。予約金を銀行振込でしか受け付けないお店は予約できず、その場合は全額返金します。", grpMenu: "メニューの希望", grpM1: "コース料理", grpM2: "単品をいくつか注文", grpM3: "お店のおすすめでOK", grpBudget: "1人あたりの予算（ウォン・任意）", grpDiet: "食べられないもの・アレルギー（任意）", grpNote: "その他のご要望（任意）例：到着時間が違う人がいる、子ども連れ", planGrp: "団体予約", planGrpD: "8〜30名・人数にかかわらず定額・条件確認後に確定",
+      grpTitle: "団体予約（8〜30名）・₩29,900", grpLead: "人数にかかわらず定額です。お店にコース・予算・予約金の条件を確認し、条件をお知らせしてご承認いただいてから確定します。結果は48時間以内にお知らせします。予約金を銀行振込でしか受け付けないお店は予約できず、その場合は全額返金します。", grpLeadNew: "人数にかかわらず定額です。お店にコース・予算・当日のお支払い条件を確認し、条件をお知らせしてご承認いただいてから確定します。結果は48時間以内にお知らせします。来店前に予約金の支払いを求めるお店は予約できず、その場合は全額返金します。", grpMenu: "メニューの希望", grpM1: "コース料理", grpM2: "単品をいくつか注文", grpM3: "お店のおすすめでOK", grpBudget: "1人あたりの予算（ウォン・任意）", grpDiet: "食べられないもの・アレルギー（任意）", grpNote: "その他のご要望（任意）例：到着時間が違う人がいる、子ども連れ", planGrp: "団体予約", planGrpD: "8〜30名・人数にかかわらず定額・条件確認後に確定",
       errParty: "31名以上はお問い合わせページからご相談ください。",
       planTitle: "お支払い方法",
       plan1: "今回の1件",
@@ -547,7 +550,7 @@
       totalK: "合計（税込）",
       unfilled: "未入力",
       refundShort: "予約が取れなければ料金はいただきません",
-      tosLink: "利用規約",
+      chgNote: "12月30日から利用規約とプライバシーポリシーを改定します（予約金・つながらない場合の返金・アクセス集計）。", chgMore: "詳しく見る", tosLink: "利用規約",
       contactLink: "お問い合わせ",
       privLink: "プライバシーポリシー",
       agreeTerms: "送信すると、以下に同意したものとみなされます:",
@@ -610,7 +613,7 @@
       errEmail: "請輸入正確的電子郵件。",
       errName: "請輸入訂位人姓名。",
       errPast: "無法選擇過去的時間。",
-      grpTitle: "團體訂位（8〜30人）・₩29,900", grpLead: "不論人數皆為固定費用。我們會向店家確認套餐、預算與訂金條件，告知您並取得同意後才確定。48小時內通知結果。只接受銀行轉帳訂金的店家無法預約，此時全額退款。", grpMenu: "餐點希望", grpM1: "套餐", grpM2: "單點數道", grpM3: "交給店家推薦", grpBudget: "每人預算（韓元・選填）", grpDiet: "不能吃的食物・過敏（選填）", grpNote: "其他要求（選填）例：有人較晚抵達、帶小孩", planGrp: "團體訂位", planGrpD: "8〜30人・不論人數固定費用・確認條件後確定",
+      grpTitle: "團體訂位（8〜30人）・₩29,900", grpLead: "不論人數皆為固定費用。我們會向店家確認套餐、預算與訂金條件，告知您並取得同意後才確定。48小時內通知結果。只接受銀行轉帳訂金的店家無法預約，此時全額退款。", grpLeadNew: "不論人數皆為固定費用。我們會向店家確認套餐、預算與當天付款條件，告知您並取得同意後才確定。48小時內通知結果。要求到店前先付訂金的店家無法預約，此時全額退款。", grpMenu: "餐點希望", grpM1: "套餐", grpM2: "單點數道", grpM3: "交給店家推薦", grpBudget: "每人預算（韓元・選填）", grpDiet: "不能吃的食物・過敏（選填）", grpNote: "其他要求（選填）例：有人較晚抵達、帶小孩", planGrp: "團體訂位", planGrpD: "8〜30人・不論人數固定費用・確認條件後確定",
       errParty: "31人以上請從聯絡我們頁面洽詢。",
       planTitle: "付款方式",
       plan1: "本次1件",
@@ -667,7 +670,7 @@
       totalK: "合計（含稅）",
       unfilled: "未填寫",
       refundShort: "訂不到就不收費",
-      tosLink: "服務條款",
+      chgNote: "服務條款與隱私權政策將於12月30日修訂（訂金、無法聯絡店家時的退款、造訪統計）。", chgMore: "查看詳情", tosLink: "服務條款",
       contactLink: "聯絡我們",
       privLink: "隱私權政策",
       agreeTerms: "送出即表示您同意:",
@@ -730,7 +733,7 @@
       errEmail: "请输入正确的电子邮件。",
       errName: "请输入预订人姓名。",
       errPast: "无法选择过去的时间。",
-      grpTitle: "团体预订（8〜30人）・₩29,900", grpLead: "不论人数均为固定费用。我们会向店家确认套餐、预算和订金条件，告知您并取得同意后才确定。48小时内通知结果。只接受银行转账订金的店家无法预订，此时全额退款。", grpMenu: "餐点希望", grpM1: "套餐", grpM2: "单点几道", grpM3: "交给店家推荐", grpBudget: "每人预算（韩元・选填）", grpDiet: "不能吃的食物・过敏（选填）", grpNote: "其他要求（选填）例：有人较晚到、带小孩", planGrp: "团体预订", planGrpD: "8〜30人・不论人数固定费用・确认条件后确定",
+      grpTitle: "团体预订（8〜30人）・₩29,900", grpLead: "不论人数均为固定费用。我们会向店家确认套餐、预算和订金条件，告知您并取得同意后才确定。48小时内通知结果。只接受银行转账订金的店家无法预订，此时全额退款。", grpLeadNew: "不论人数均为固定费用。我们会向店家确认套餐、预算和当天付款条件，告知您并取得同意后才确定。48小时内通知结果。要求到店前先付订金的店家无法预订，此时全额退款。", grpMenu: "餐点希望", grpM1: "套餐", grpM2: "单点几道", grpM3: "交给店家推荐", grpBudget: "每人预算（韩元・选填）", grpDiet: "不能吃的食物・过敏（选填）", grpNote: "其他要求（选填）例：有人较晚到、带小孩", planGrp: "团体预订", planGrpD: "8〜30人・不论人数固定费用・确认条件后确定",
       errParty: "31人以上请从联系我们页面咨询。",
       planTitle: "付款方式",
       plan1: "本次1件",
@@ -787,7 +790,7 @@
       totalK: "合计（含税）",
       unfilled: "未填写",
       refundShort: "订不到就不收费",
-      tosLink: "服务条款",
+      chgNote: "服务条款与隐私政策将于12月30日修订（订金、无法联系店家时的退款、访问统计）。", chgMore: "查看详情", tosLink: "服务条款",
       contactLink: "联系我们",
       privLink: "隐私政策",
       agreeTerms: "提交即表示您同意:",
@@ -850,7 +853,7 @@
       errEmail: "Please enter a valid email address.",
       errName: "Please enter the booking name.",
       errPast: "You cannot choose a time in the past.",
-      grpTitle: "Group booking (8–30 people) · ₩29,900", grpLead: "One flat fee, whatever the group size. We check the set menu, budget and deposit terms with the restaurant, send them to you, and confirm only after you approve. Results within 48 hours. Restaurants that only accept a deposit by Korean bank transfer can't be booked — in that case you get a full refund.", grpMenu: "Menu preference", grpM1: "Set course", grpM2: "Several dishes to share", grpM3: "Whatever the restaurant recommends", grpBudget: "Budget per person (KRW, optional)", grpDiet: "Foods to avoid / allergies (optional)", grpNote: "Other requests (optional), e.g. some arrive later, children", planGrp: "Group booking", planGrpD: "8–30 people · flat fee · confirmed after you approve the terms",
+      grpTitle: "Group booking (8–30 people) · ₩29,900", grpLead: "One flat fee, whatever the group size. We check the set menu, budget and deposit terms with the restaurant, send them to you, and confirm only after you approve. Results within 48 hours. Restaurants that only accept a deposit by Korean bank transfer can't be booked — in that case you get a full refund.", grpLeadNew: "One flat fee, whatever the group size. We check the set menu, budget and payment terms with the restaurant, send them to you, and confirm only after you approve. Results within 48 hours. Restaurants that ask for a deposit before your visit can't be booked — in that case you get a full refund.", grpMenu: "Menu preference", grpM1: "Set course", grpM2: "Several dishes to share", grpM3: "Whatever the restaurant recommends", grpBudget: "Budget per person (KRW, optional)", grpDiet: "Foods to avoid / allergies (optional)", grpNote: "Other requests (optional), e.g. some arrive later, children", planGrp: "Group booking", planGrpD: "8–30 people · flat fee · confirmed after you approve the terms",
       errParty: "For 31 or more people, please contact us.",
       planTitle: "How to pay",
       plan1: "This one booking",
@@ -907,7 +910,7 @@
       totalK: "Total (VAT incl.)",
       unfilled: "Not set",
       refundShort: "No table, no charge",
-      tosLink: "Terms",
+      chgNote: "Our Terms and Privacy Policy change on 30 December (deposits, refunds when a restaurant can't be reached, visit counts).", chgMore: "See details", tosLink: "Terms",
       contactLink: "Contact",
       privLink: "Privacy",
       agreeTerms: "By submitting you agree to our",
@@ -970,7 +973,7 @@
       errEmail: "이메일을 올바르게 입력해 주세요.",
       errName: "예약자명을 입력해 주세요.",
       errPast: "지난 일시는 선택할 수 없습니다.",
-      grpTitle: "단체 예약 (8~30명) · 29,900원", grpLead: "인원과 관계없이 정액입니다. 식당에 코스·예산·예약금 조건을 확인해 알려 드리고, 승인해 주시면 확정합니다. 결과는 48시간 안에 안내합니다. 예약금을 계좌이체로만 받는 식당은 예약할 수 없으며, 이 경우 전액 환불합니다.", grpMenu: "메뉴 희망", grpM1: "코스 요리", grpM2: "단품 여러 개", grpM3: "식당 추천대로", grpBudget: "1인 예산 (원, 선택)", grpDiet: "못 먹는 음식·알레르기 (선택)", grpNote: "기타 요청 (선택) 예: 늦게 오는 사람이 있음, 아이 동반", planGrp: "단체 예약", planGrpD: "8~30명 · 인원 무관 정액 · 조건 확인 후 확정",
+      grpTitle: "단체 예약 (8~30명) · 29,900원", grpLead: "인원과 관계없이 정액입니다. 식당에 코스·예산·예약금 조건을 확인해 알려 드리고, 승인해 주시면 확정합니다. 결과는 48시간 안에 안내합니다. 예약금을 계좌이체로만 받는 식당은 예약할 수 없으며, 이 경우 전액 환불합니다.", grpLeadNew: "인원과 관계없이 정액입니다. 식당에 코스·예산·당일 결제 조건을 확인해 알려 드리고, 승인해 주시면 확정합니다. 결과는 48시간 안에 안내합니다. 방문 전에 예약금을 요구하는 식당은 예약할 수 없으며, 이 경우 전액 환불합니다.", grpMenu: "메뉴 희망", grpM1: "코스 요리", grpM2: "단품 여러 개", grpM3: "식당 추천대로", grpBudget: "1인 예산 (원, 선택)", grpDiet: "못 먹는 음식·알레르기 (선택)", grpNote: "기타 요청 (선택) 예: 늦게 오는 사람이 있음, 아이 동반", planGrp: "단체 예약", planGrpD: "8~30명 · 인원 무관 정액 · 조건 확인 후 확정",
       errParty: "31명 이상은 문의하기로 상담해 주세요.",
       planTitle: "결제 방법",
       plan1: "이번 1건",
@@ -1027,7 +1030,7 @@
       totalK: "합계 (부가세 포함)",
       unfilled: "미입력",
       refundShort: "예약이 안 되면 요금을 받지 않습니다",
-      tosLink: "이용약관",
+      chgNote: "12월 30일부터 이용약관과 개인정보처리방침이 바뀝니다(예약금, 연결 실패 환불, 방문 수 집계).", chgMore: "자세히 보기", tosLink: "이용약관",
       contactLink: "문의하기",
       privLink: "개인정보처리방침",
       agreeTerms: "요청을 보내면 다음에 동의한 것으로 봅니다:",
@@ -1094,7 +1097,12 @@
     var q = (location.search.match(/[?&]lang=([^&]+)/) || [])[1];
     if (q) { q = decodeURIComponent(q); if (T[q]) lang = q; }
   })();
-  function t(k) { return (T[lang] && T[lang][k]) || T.ja[k] || ""; }
+  function t(k) {
+    if (k === "grpLead" && Date.now() >= CHG_AT) k = "grpLeadNew";   // 시행일부터 새 예약금 안내
+    return (T[lang] && T[lang][k]) || T.ja[k] || "";
+  }
+  var CHG_AT = Date.parse("2026-12-30T00:00:00+09:00");   // 약관·처리방침 개정 시행일
+  if (Date.now() >= CHG_AT) { var chgBar = document.getElementById("chgBar"); if (chgBar) chgBar.style.display = "none"; }
 
   var TEST_MODE = /[?&]test=1/.test(location.search);
 

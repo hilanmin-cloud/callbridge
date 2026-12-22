@@ -441,6 +441,8 @@
   }
 </style>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
+<!-- 채널별 방문 수(하루 합계만, 쿠키 없음) -->
+<script defer src="/visit.js"></script>
 <!-- 방문 통계: Cloudflare Web Analytics (쿠키 없음) -->
 <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "98c5f690cf8c470f8c30abceac907850"}'></script>
 <script>
@@ -779,6 +781,7 @@
 </main>
 
 <footer>
+  <div id="chgBar" data-until="2026-12-30" class="wrap" style="padding-bottom:12px;font-size:13px"><span data-t="chgNote"></span> <a href="terms.html" data-t="chgMore"></a></div>
   <div class="wrap in">
     <span>TamoCall</span>
     <a href="about.html" data-t="aboutLink"></a>
@@ -812,7 +815,7 @@
       checkNav: "予約を確認",
       checkFoot: "予約状況の確認",
       gdLabel: "お店別ガイド", gdTitle: "電話でしか予約できないお店の予約方法", gdLead: "アプリでは予約できない人気店の受付時間・定休日・メニューと、予約のコツをまとめました。", gdMore: "予約方法を見る", gYuArea: "慶州", gYuName: "ユスジョン・サムパプ", gYuDesc: "仏国寺近くのサムパプ店。予約は韓国語の電話のみ", gImArea: "江陵", gImName: "イモネセンソンチム", gImDesc: "当日分のみの電話予約。受付は昼9:30・夜15:30から", gJmArea: "ソウル・孔徳", gJmName: "真味食堂", gJmDesc: "ミシュラン掲載のカンジャンケジャン。予約は電話のみ・日曜定休", gDcArea: "統営", gDcName: "テチュナム", gDcDesc: "統営名物ダチの小さなお店。材料がなくなると早じまい", gKkArea: "安東", gKkName: "カチグモンチプ", gKkDesc: "安東の郷土料理ホッチェサパプの老舗。月映橋の近く", gJlArea: "全州", gJlName: "全羅道料理物語", gJlDesc: "全州の伝統韓定食。2階に個室あり・月曜定休", gHsArea: "麗水", gHsName: "ファンソ食堂", gHsDesc: "麗水名物トルケジャン定食。朝8時から・1人用定食あり", gIlArea: "ソウル・長安洞", gIlName: "一味カンジャンケジャン", gIlDesc: "日本のテレビでも紹介。24時間営業のケジャン店", gdSoon: "ガイドは順次追加していきます。",
-      aboutLink: "TAMOについて", tosLink: "利用規約",
+      aboutLink: "TAMOについて", chgNote: "12月30日から利用規約とプライバシーポリシーを改定します（予約金・つながらない場合の返金・アクセス集計）。", chgMore: "詳しく見る", tosLink: "利用規約",
       contactLink: "お問い合わせ",
       privLink: "プライバシーポリシー",
       signIn: "Googleでログイン",
@@ -822,7 +825,7 @@
       p2d2: "3件・60日間有効・1件あたり約₩6,633",
       p2amt: "₩19,900",
       p5n: "団体（8〜30名）",
-      p5d: "人数にかかわらず定額・コースや予約金の条件を確認してから確定",
+      p5d: "人数にかかわらず定額・コースや料金の条件を確認してから確定",
       p5amt: "₩29,900",
       h1a: "言葉が通じなくても、",
       h1b: "あのお店を予約できます",
@@ -924,7 +927,7 @@
       checkNav: "查詢訂位",
       checkFoot: "查詢訂位狀態",
       gdLabel: "店家預約指南", gdTitle: "只能電話預約的店家怎麼訂", gdLead: "整理了無法用 App 預約的人氣店家的受理時間、公休日、菜單與預約訣竅。", gdMore: "查看預約方法", gYuArea: "慶州", gYuName: "Yusujeong 包飯", gYuDesc: "佛國寺附近的包飯店。只能用韓語電話預約", gImArea: "江陵", gImName: "姨母家燉魚", gImDesc: "只受理當天的電話預約。午餐 9:30、晚餐 15:30 開始受理", gJmArea: "首爾・孔德", gJmName: "真味食堂", gJmDesc: "米其林推薦的醬蟹店。僅限電話預約、週日公休", gDcArea: "統營", gDcName: "大棗樹", gDcDesc: "統營特色多吉小店。食材用完就提早打烊", gKkArea: "安東", gKkName: "喜鵲洞家", gKkDesc: "安東鄉土料理假祭祀飯老店。月映橋附近", gJlArea: "全州", gJlName: "全羅道料理故事", gJlDesc: "全州傳統韓定食。2 樓有包廂・週一公休", gHsArea: "麗水", gHsName: "黃牛食堂", gHsDesc: "麗水名產石蟹醬定食。早上 8 點營業・有一人份", gIlArea: "首爾・長安洞", gIlName: "一味醬蟹", gIlDesc: "上過日本電視的醬蟹店。24 小時營業", gdSoon: "指南會陸續增加。",
-      aboutLink: "關於 TAMO", tosLink: "服務條款",
+      aboutLink: "關於 TAMO", chgNote: "服務條款與隱私權政策將於12月30日修訂（訂金、無法聯絡店家時的退款、造訪統計）。", chgMore: "查看詳情", tosLink: "服務條款",
       contactLink: "聯絡我們",
       privLink: "隱私權政策",
       signIn: "使用 Google 登入",
@@ -934,7 +937,7 @@
       p2d2: "3次・60天有效・每次約₩6,633",
       p2amt: "₩19,900",
       p5n: "團體（8〜30人）",
-      p5d: "不論人數固定費用・確認套餐與訂金條件後才確定",
+      p5d: "不論人數固定費用・確認套餐與費用條件後才確定",
       p5amt: "₩29,900",
       h1a: "語言不通，",
       h1b: "也能訂到那家店",
@@ -1036,7 +1039,7 @@
       checkNav: "查询预订",
       checkFoot: "查询预订状态",
       gdLabel: "店家预约指南", gdTitle: "只能电话预约的店家怎么订", gdLead: "整理了无法用 App 预约的人气店家的受理时间、休息日、菜单和预约技巧。", gdMore: "查看预约方法", gYuArea: "庆州", gYuName: "Yusujeong 包饭", gYuDesc: "佛国寺附近的包饭店。只能用韩语电话预约", gImArea: "江陵", gImName: "姨母家炖鱼", gImDesc: "只受理当天的电话预约。午餐 9:30、晚餐 15:30 开始受理", gJmArea: "首尔・孔德", gJmName: "真味食堂", gJmDesc: "米其林推荐的酱蟹店。仅限电话预约、周日休息", gDcArea: "统营", gDcName: "大枣树", gDcDesc: "统营特色多吉小店。食材用完就提前关门", gKkArea: "安东", gKkName: "喜鹊洞家", gKkDesc: "安东乡土料理假祭祀饭老店。月映桥附近", gJlArea: "全州", gJlName: "全罗道料理故事", gJlDesc: "全州传统韩定食。2 楼有包间・周一休息", gHsArea: "丽水", gHsName: "黄牛食堂", gHsDesc: "丽水名产石蟹酱定食。早上 8 点营业・有一人份", gIlArea: "首尔・长安洞", gIlName: "一味酱蟹", gIlDesc: "上过日本电视的酱蟹店。24 小时营业", gdSoon: "指南会陆续增加。",
-      aboutLink: "关于 TAMO", tosLink: "服务条款",
+      aboutLink: "关于 TAMO", chgNote: "服务条款与隐私政策将于12月30日修订（订金、无法联系店家时的退款、访问统计）。", chgMore: "查看详情", tosLink: "服务条款",
       contactLink: "联系我们",
       privLink: "隐私政策",
       signIn: "使用 Google 登录",
@@ -1046,7 +1049,7 @@
       p2d2: "3次・60天有效・每次约₩6,633",
       p2amt: "₩19,900",
       p5n: "团体（8〜30人）",
-      p5d: "不论人数固定费用・确认套餐与订金条件后才确定",
+      p5d: "不论人数固定费用・确认套餐与费用条件后才确定",
       p5amt: "₩29,900",
       h1a: "语言不通，",
       h1b: "也能订到那家店",
@@ -1148,7 +1151,7 @@
       checkNav: "Check booking",
       checkFoot: "Check your booking",
       gdLabel: "Restaurant guides", gdTitle: "How to book places that only take phone reservations", gdLead: "Opening hours, closing days, menus and booking tips for popular restaurants you can't book in an app.", gdMore: "See how to book", gYuArea: "Gyeongju", gYuName: "Yusujeong Ssambap", gYuDesc: "Ssambap near Bulguksa Temple. Bookings by phone in Korean only", gImArea: "Gangneung", gImName: "Imone Saengseon-jjim", gImDesc: "Same-day phone bookings only. Lines open at 9:30 for lunch and 15:30 for dinner", gJmArea: "Seoul · Gongdeok", gJmName: "Jinmi Sikdang", gJmDesc: "Michelin-listed soy sauce crab. Phone bookings only, closed Sundays", gDcArea: "Tongyeong", gDcName: "Daechunamu", gDcDesc: "A tiny Tongyeong dachi bar that closes early when the food runs out", gKkArea: "Andong", gKkName: "Kkachigumeong-jip", gKkDesc: "Long-running Andong heotjesabap restaurant near Woryeonggyo Bridge", gJlArea: "Jeonju", gJlName: "Jeollado Eumsik Iyagi", gJlDesc: "Traditional Jeonju hanjeongsik with private rooms. Closed Mondays", gHsArea: "Yeosu", gHsName: "Hwangso Sikdang", gHsDesc: "Yeosu dolgejang crab set. Opens at 8:00, sets for one", gIlArea: "Seoul · Jangan-dong", gIlName: "Ilmi Ganjang Gejang", gIlDesc: "Soy sauce crab seen on Japanese TV. Open 24 hours", gdSoon: "More guides are on the way.",
-      aboutLink: "About TAMO", tosLink: "Terms",
+      aboutLink: "About TAMO", chgNote: "Our Terms and Privacy Policy change on 30 December (deposits, refunds when a restaurant can't be reached, visit counts).", chgMore: "See details", tosLink: "Terms",
       contactLink: "Contact",
       privLink: "Privacy",
       signIn: "Sign in with Google",
@@ -1158,7 +1161,7 @@
       p2d2: "Three bookings · valid 60 days · about ₩6,633 each",
       p2amt: "₩19,900",
       p5n: "Groups (8–30 people)",
-      p5d: "One flat fee · confirmed after you approve the set menu and deposit terms",
+      p5d: "One flat fee · confirmed after you approve the set menu and price",
       p5amt: "₩29,900",
       h1a: "No Korean, no local number —",
       h1b: "still booked",
@@ -1260,7 +1263,7 @@
       checkNav: "예약 조회",
       checkFoot: "예약 상태 조회",
       gdLabel: "식당별 안내", gdTitle: "전화로만 예약받는 식당, 이렇게 예약하세요", gdLead: "앱으로는 예약할 수 없는 인기 식당의 접수 시간, 휴무일, 메뉴와 예약 요령을 정리했습니다.", gdMore: "예약 방법 보기", gYuArea: "경주", gYuName: "유수정쌈밥", gYuDesc: "불국사 근처 쌈밥집. 한국어 전화 예약만 받습니다", gImArea: "강릉", gImName: "이모네생선찜", gImDesc: "당일 전화 예약만 받습니다. 점심 9:30, 저녁 15:30부터 접수", gJmArea: "서울 공덕", gJmName: "진미식당", gJmDesc: "미쉐린 가이드 간장게장집. 전화 예약만, 일요일 휴무", gDcArea: "통영", gDcName: "대추나무", gDcDesc: "통영 다찌를 즐기는 작은 가게. 재료가 떨어지면 일찍 마감", gKkArea: "안동", gKkName: "헛제사밥 까치구멍집", gKkDesc: "안동 향토음식 헛제사밥 노포. 월영교 근처", gJlArea: "전주", gJlName: "전라도음식이야기", gJlDesc: "전주 전통 한정식. 2층 룸, 월요일 휴무", gHsArea: "여수", gHsName: "황소식당", gHsDesc: "여수 돌게장 백반. 아침 8시부터, 1인 정식 있음", gIlArea: "서울 장안동", gIlName: "일미간장게장", gIlDesc: "일본 방송에 나온 24시간 간장게장집", gdSoon: "안내는 차례로 늘려 갑니다.",
-      aboutLink: "TAMO 소개", tosLink: "이용약관",
+      aboutLink: "TAMO 소개", chgNote: "12월 30일부터 이용약관과 개인정보처리방침이 바뀝니다(예약금, 연결 실패 환불, 방문 수 집계).", chgMore: "자세히 보기", tosLink: "이용약관",
       contactLink: "문의하기",
       privLink: "개인정보처리방침",
       signIn: "Google로 로그인",
@@ -1270,7 +1273,7 @@
       p2d2: "3건 · 60일 유효 · 건당 약 6,633원",
       p2amt: "₩19,900",
       p5n: "단체 (8~30명)",
-      p5d: "인원 무관 정액 · 코스·예약금 조건 확인 후 확정",
+      p5d: "인원 무관 정액 · 코스·금액 조건 확인 후 확정",
       p5amt: "₩29,900",
       h1a: "말이 안 통해도,",
       h1b: "그 식당 예약됩니다",
@@ -1402,6 +1405,8 @@
 
 
   function t(k) { return (T[lang] && T[lang][k]) || T.ja[k] || ""; }
+  var CHG_AT = Date.parse("2026-12-30T00:00:00+09:00");   // 약관·처리방침 개정 시행일
+  if (Date.now() >= CHG_AT) { var chgBar = document.getElementById("chgBar"); if (chgBar) chgBar.style.display = "none"; }
 
   var box = document.getElementById("langs");
   box.innerHTML = ORDER.map(function (l) {

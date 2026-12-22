@@ -7,6 +7,31 @@ const chatId = Deno.env.get("TELEGRAM_CHAT_ID");
 if (!token || !chatId) return new Response(JSON.stringify({ ok: false, reason: "not configured" }), { status: 200, headers: { ...cors, "Content-Type": "application/json" } });
 const body = await req.json();
 
+/* 가짜 알림 막기: 실제로 있는 조회 코드일 때만 보낸다. 식당명·인원도 화면이 보낸 값이 아니라 DB 값을 쓴다.
+   DB 조회 자체가 실패하면(장애) 진짜 주문을 놓치지 않도록 '확인 못 함' 표시를 달아 보낸다. */
+const json = (o: unknown) => new Response(JSON.stringify(o), { status: 200, headers: { ...cors, "Content-Type": "application/json" } });
+const KINDS = ["new", "cancel", "change", "hold_accept", "inquiry"];
+if (body.kind && !KINDS.includes(body.kind)) return json({ ok: false, reason: "bad kind" });
+body.code = String(body.code || "").trim().toUpperCase().slice(0, 20);
+body.lang = String(body.lang || "").replace(/[^A-Za-z-]/g, "").slice(0, 8);
+if (!/^[A-Z0-9-]{4,20}$/.test(body.code)) return json({ ok: false, reason: "bad code" });
+let unchecked = false;
+try {
+const key = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY") || "";
+const path = body.kind === "inquiry"
+  ? "inquiries?select=inquiry_code&inquiry_code=ilike." + encodeURIComponent(body.code)
+  : "requests?select=venue_name_raw,party_size&lookup_code=ilike." + encodeURIComponent(body.code);
+const r = await fetch(Deno.env.get("SUPABASE_URL") + "/rest/v1/" + path + "&limit=1", { headers: { apikey: key, Authorization: "Bearer " + key } });
+if (!r.ok) throw new Error("db " + r.status);
+const rows = await r.json();
+if (!rows.length) return json({ ok: false, reason: "unknown code" });
+if (body.kind !== "inquiry") {
+body.venue = rows[0].venue_name_raw || "";
+if (body.kind !== "change") body.party = rows[0].party_size;
+}
+} catch (_) { unchecked = true; body.venue = "(확인 못 함)"; }
+body.party = parseInt(String(body.party), 10) || "-";
+
 /* 개인정보 최소화: 예약자명은 텔레그램으로 보내지 않는다.
    이름이 필요하면 조회코드로 운영자 화면에서 연다. */
 const parts = String(body.venue || "").split(" | ");
@@ -20,7 +45,7 @@ const head = kind === "cancel" ? "[취소 요청]"
   : kind === "inquiry" ? "[새 문의]"
   : "[새 예약 요청]";
 
-let text;
+let text: string;
 if (kind === "inquiry") {
 text = head + "\n\n문의코드: " + (body.code || "-") + "\n언어: " + (body.lang || "-") + "\n\n운영자 화면 문의함에서 확인하세요.";
 } else {
@@ -41,6 +66,8 @@ const code = String(body.code || "").replace(/[^A-Za-z0-9-]/g, "");
 text += "\n\n※ 예약자명은 운영자 화면에서 확인하세요.";
 if (code) text += "\n바로 열기: https://tamocall.com/console.html?open=" + code;
 }
+
+if (unchecked) text = "※ 조회 코드를 확인하지 못한 알림입니다. 운영자 화면에서 확인하세요.\n\n" + text;
 
 await fetch("https://api.telegram.org/bot" + token + "/sendMessage", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ chat_id: chatId, text: text, disable_web_page_preview: true }) });
 return new Response(JSON.stringify({ ok: true }), { status: 200, headers: { ...cors, "Content-Type": "application/json" } });
