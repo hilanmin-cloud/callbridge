@@ -970,6 +970,14 @@
       html += "</div>";
     }
 
+    // 담당자가 직접 쓴 안내 (운영자 화면에서 손님 언어로 번역해 저장)
+    var nt = ((res && res.pending_items) || []).filter(function (c) { return c && c.k === "note" && c.text; })[0];
+    if (nt) {
+      var NT = { ja: "担当者からのご案内", "zh-TW": "負責人的說明", "zh-CN": "负责人的说明", en: "A note from our team", ko: "담당자 안내" };
+      html += "<div class='card'><h2>" + esc(NT[lang] || NT.en) + "</h2><p style='margin:0;font-size:15px;line-height:1.7;white-space:pre-wrap'>" +
+        esc(nt.text) + "</p></div>";
+    }
+
     // 식당 조건
     var conds = mapClean(res && res.venue_conditions, condText);
     if (conds.length) {
@@ -1037,8 +1045,9 @@
     }
 
     // 보류 — 고객이 조건을 받아들일지 결정한다
-    var waitOnly = kind === "hold" && !groupTerms(res) && (res.pending_items || []).length &&
-      (res.pending_items || []).every(function (c) { return HOLD_WAIT[c && c.k || c]; });
+    var rsn = (res && res.pending_items || []).filter(function (c) { return !(c && c.k === "note"); });
+    var waitOnly = kind === "hold" && !groupTerms(res) && rsn.length &&
+      rsn.every(function (c) { return HOLD_WAIT[c && c.k || c]; });
     if (waitOnly) {
       html += "<div class='card'><div class='note' style='margin:0'>" + L("pendNote") + "</div></div>";
     } else if (kind === "hold" && !req.hold_reply) {
