@@ -310,6 +310,15 @@
           </div>
           <input id="d-alt" style="display:none" placeholder="식당이 말한 가능 시간 (선택, 예: 18:00, 21:30) — 손님에게 보입니다">
           <input id="d-memo" placeholder="내부 메모 (선택, 손님에게 안 보임. 예: 사장님 통화, 2시 이후 회신)">
+          <div style="border:1px dashed var(--line); border-radius:10px; padding:10px; display:grid; gap:6px">
+            <b style="font-size:13px">손님께 전할 말 (선택)</b>
+            <textarea id="d-note" rows="3" maxlength="600" placeholder="한국어로 적으면 손님 언어로 번역돼 결과 화면과 메일에 함께 나갑니다. 예: 식당에 직접 확인해 보니 25일 당일은 예약을 받지 않고 오시는 순서대로 안내한다고 합니다. 오픈 시간인 11시 30분쯤 가시면 덜 기다리실 거예요."></textarea>
+            <div style="display:flex; gap:6px; flex-wrap:wrap">
+              <button class="ghost small" id="d-noteTr" type="button">번역 미리보기</button>
+              <button class="ghost small" id="d-noteSave" type="button" title="이미 결과를 저장한 건에 이 말만 덧붙입니다">저장된 결과에 이 말만 추가</button>
+            </div>
+            <div id="d-noteOut" class="hint" style="margin:0"></div>
+          </div>
           <label style="margin:0; display:flex; align-items:center; gap:6px; font-size:12.5px; color:var(--muted)">
             <input type="checkbox" id="d-meas" checked style="width:auto; min-height:0"> 통화 실측 기록에도 남기기 (실패 코드 자동, 위 '통화 시작/끝'으로 잰 시간 함께)</label>
           <button id="d-apply">이 결과로 정리</button>
@@ -1958,6 +1967,14 @@
     ["sh", "s5", "pn"].forEach(function (k) { MAILT[l][k] = MAILR[l][k]; });
   });
   var HOLD_WAIT = { slow: 1, human: 1, manual: 1 };
+  /* 대표가 직접 쓴 안내 (2026-12-22) */
+  var NOTE_T = { ja: "担当者からのご案内", "zh-TW": "負責人的說明", "zh-CN": "负责人的说明", en: "A note from our team", ko: "담당자 안내" };
+  function noteMailHtml(d) {
+    var n = d.note; if (!n || !n.text) return "";
+    return "<div style='border-left:4px solid #0F5E5C;background:#F3F7F6;border-radius:10px;padding:14px 16px;margin:0 0 18px'>" +
+      "<p style='margin:0 0 6px;font-size:13px;font-weight:700;color:#0F5E5C'>" + esc(NOTE_T[d.lang] || NOTE_T[n.lang] || NOTE_T.en) + "</p>" +
+      "<p style='margin:0;font-size:15px;color:#1A2422;line-height:1.7;white-space:pre-wrap'>" + esc(n.text) + "</p></div>";
+  }
   function reasonMail(l, c) {
     var k = c && c.k || c, d = MAILR[l] || MAILR.ja, t = d[k];
     if (!t || ["sh", "s5", "pn", "bar", "floor", "outdoor"].indexOf(k) >= 0) return "";
@@ -2029,7 +2046,7 @@
       "<span style='display:inline-block;width:8px;height:8px;border-radius:4px;background:#F0603F;margin-right:7px'></span>TamoCall</p></td></tr>" +
       "<tr><td style='padding:18px 24px 0'><p style='margin:0 0 14px;font-size:15px;color:#1A2422'>" +
       esc(mt(l, "hi").replace("{n}", d.name || "")) + "</p>" +
-      msgHtml + "</td></tr>" +
+      msgHtml + noteMailHtml(d) + "</td></tr>" +
       (ok ? "<tr><td style='padding:0 24px'><div style='background:" + hc +
         ";border-radius:14px;padding:22px 20px;color:#fff'>" +
         "<p style='margin:0 0 5px;font-size:12.5px;opacity:.85'>" + esc(mt(l, "lw")) + "</p>" +
@@ -2109,7 +2126,8 @@
           name: cur.booking_name || cst.display_name || "",
           code: cur.lookup_code || "",
           guides: unr ? [] : guidesFor(mlang), asOf: unr ? "" : asOfMail(mlang), koText: koText,
-          reasons: (res.pending_items || []).filter(function (c) { return c && c !== "unreachable" && (c.k || c) !== "memo" && (c.k || c) !== "group_terms"; })
+          reasons: (res.pending_items || []).filter(function (c) { return c && c !== "unreachable" && (c.k || c) !== "memo" && (c.k || c) !== "group_terms" && (c.k || c) !== "note"; }),
+          note: (res.pending_items || []).filter(function (c) { return c && c.k === "note"; })[0] || null
         };
 
         var rk = d.reasons.map(function (c) { return c.k || c; });
@@ -2244,7 +2262,8 @@
           guides: guidesFor(mlang),
           asOf: asOfMail(mlang),
           koText: koText,
-          reasons: (S.kind !== "ok" && S.reason && !(S.reason.k === "group_terms")) ? [S.reason] : []
+          reasons: (S.kind !== "ok" && S.reason && !(S.reason.k === "group_terms")) ? [S.reason] : [],
+          note: noteItem()
         };
 
         var rk = d.reasons.map(function (c) { return c.k || c; });
@@ -2630,6 +2649,10 @@
   /* ---------- 결과 저장 ---------- */
   function saveResult() {
     if (!S || !S.done) return;
+    if (($("d-note").value || "").trim() && !noteItem()) {
+      alert("'손님께 전할 말'이 아직 번역 확인 전입니다.\n'번역 미리보기'를 눌러 뜻을 확인한 뒤 저장하세요. (보내지 않으려면 칸을 비우세요)");
+      return;
+    }
     $("saveResult").disabled = true; $("saveMsg").textContent = "저장 중…";
     var outcome = S.kind === "ok" ? (S.matched.gap === 0 ? "confirmed" : "alt_confirmed")
                 : S.kind === "hold" ? "hold" : "unavailable";
@@ -2640,7 +2663,8 @@
       confirmed_at: S.matched ? new Date(S.matched.slot.date.getFullYear(), S.matched.slot.date.getMonth(),
                       S.matched.slot.date.getDate(), Math.floor(S.matched.at / 60), S.matched.at % 60).toISOString() : null,
       venue_conditions: S.conds,
-      pending_items: (S.kind === "hold" || (S.kind === "no" && S.reason && (S.direct || S.reason === "prepay"))) ? [S.reason] : [],
+      pending_items: ((S.kind === "hold" || (S.kind === "no" && S.reason && (S.direct || S.reason === "prepay"))) ? [S.reason] : [])
+                       .concat(noteItem() ? [noteItem()] : []),
       alternatives: S.offered
     };
     var newStatus = S.kind === "ok" ? "confirmed" : S.kind === "hold" ? "hold" : "failed";
@@ -2712,6 +2736,73 @@
      저장은 기존 'DB에 결과 저장'(saveResult)을 그대로 쓴다. */
   var DIRECT_CODE = { full: "R1", out_of_scope: "R1", closed: "R2", no_booking: "R3", no_foreign: "R4", prepay: "R5",
                       course: "C4", onsite_pay: "C4", split: "C4", seat_type: "C4" };
+  /* ---------- 손님께 전할 말: 한국어 → 손님 언어 (translate 함수) ---------- */
+  var NOTE = null;   // { ko, lang, text, back }
+  var LANG_KO = { ja: "일본어", "zh-TW": "중국어 번체", "zh-CN": "중국어 간체", en: "영어", ko: "한국어" };
+  function noteItem() {
+    var ko = ($("d-note") && $("d-note").value || "").trim();
+    if (!ko || !NOTE || NOTE.ko !== ko) return null;
+    return { k: "note", lang: NOTE.lang, text: NOTE.text, ko: NOTE.ko };
+  }
+  function drawNote(msg) {
+    var o = $("d-noteOut"); if (!o) return;
+    var ko = ($("d-note").value || "").trim();
+    if (msg) { o.innerHTML = msg; return; }
+    if (!ko) { o.textContent = ""; return; }
+    if (!NOTE || NOTE.ko !== ko) { o.innerHTML = "<span style='color:var(--no)'>'번역 미리보기'를 눌러 번역을 확인해야 손님께 나갑니다.</span>"; return; }
+    o.innerHTML = NOTE.lang === "ko" ? "손님 언어가 한국어라 그대로 나갑니다."
+      : "<div style='color:var(--ink)'><b>" + esc(LANG_KO[NOTE.lang] || NOTE.lang) + "로 나갈 글</b><div style='white-space:pre-wrap;margin:3px 0 6px'>" + esc(NOTE.text) + "</div>" +
+        "<b>다시 한국어로 옮기면 (뜻 확인용)</b><div style='white-space:pre-wrap;margin-top:3px'>" + esc(NOTE.back || "-") + "</div></div>" +
+        "<span>뜻이 다르면 한국어를 고쳐 다시 '번역 미리보기'를 누르세요.</span>";
+  }
+  function customerLang() {
+    return api("customers?select=locale&id=eq." + cur.customer_id)
+      .then(function (rs) { return (rs && rs[0] && rs[0].locale) || "ja"; });
+  }
+  function translateNote() {
+    if (!cur) return Promise.reject(new Error("요청을 먼저 고르세요."));
+    var ko = ($("d-note").value || "").trim();
+    if (!ko) return Promise.reject(new Error("손님께 전할 말을 한국어로 적어 주세요."));
+    if (NOTE && NOTE.ko === ko) return Promise.resolve(NOTE);
+    drawNote("번역하는 중…");
+    return customerLang().then(function (lang) {
+      if (lang === "ko") return { ko: ko, lang: "ko", text: ko, back: ko };
+      return fetch(cfg.url + "/functions/v1/translate", {
+        method: "POST",
+        headers: { "Content-Type": "application/json", "apikey": cfg.key, "Authorization": "Bearer " + authToken },
+        body: JSON.stringify({ text: ko, lang: lang })
+      }).then(function (r) { return r.json(); }).then(function (d) {
+        if (!d || !d.ok || !d.text) throw new Error("번역 실패: " + ((d && d.msg) || "알 수 없음"));
+        return { ko: ko, lang: lang, text: d.text, back: d.back || "" };
+      });
+    }).then(function (n) { NOTE = n; drawNote(); return n; });
+  }
+  $("d-note").addEventListener("input", function () { drawNote(); });
+  $("d-noteTr").addEventListener("click", function () {
+    var b = this; b.disabled = true;
+    translateNote().catch(function (e) {
+      drawNote("<span style='color:var(--no)'>" + esc(e.message) + (/404|Failed to fetch|not found/i.test(e.message) ? " (번역 함수 translate가 아직 배포되지 않았을 수 있어요)" : "") + "</span>");
+    }).then(function () { b.disabled = false; });
+  });
+  /* 이미 저장된 결과에 안내만 덧붙인다 (결과·환불은 다시 처리하지 않음) */
+  $("d-noteSave").addEventListener("click", function () {
+    if (!cur) return;
+    var b = this; b.disabled = true;
+    translateNote().then(function () {
+      return api("results?select=pending_items&request_id=eq." + cur.id + "&order=created_at.desc&limit=1");
+    }).then(function (rs) {
+      if (!rs || !rs[0]) throw new Error("저장된 결과가 없습니다. 위에서 결과를 정리하고 'DB에 결과 저장'을 누르면 이 말도 함께 저장됩니다.");
+      var items = (rs[0].pending_items || []).filter(function (c) { return !(c && c.k === "note"); }).concat([noteItem()]);
+      return api("results?request_id=eq." + cur.id, { method: "PATCH", body: { pending_items: items }, prefer: "return=minimal" });
+    }).then(function () {
+      $("saveMsg").textContent = "손님께 전할 말을 저장된 결과에 넣었습니다. 손님 결과 화면에 바로 보이고, '결과 메일 보내기'를 누르면 메일에도 함께 나갑니다.";
+      if (S && S.done) S = null;   // 메일은 저장된 결과 기준으로 보낸다
+      $("sendMail").disabled = false;
+    }).catch(function (e) {
+      drawNote("<span style='color:var(--no)'>" + esc(e.message) + "</span>");
+    }).then(function () { b.disabled = false; });
+  });
+
   function drawDirect() {
     var box = $("dirPanel"); if (!box) return;
     if (!cur) { box.style.display = "none"; return; }
@@ -2722,6 +2813,7 @@
     }).join("");
     $("d-kind").value = "ok"; $("d-hold").value = "slow"; $("d-no").value = "full";
     $("d-limit").value = ""; $("d-alt").value = ""; $("d-memo").value = ""; $("d-meas").checked = true;
+    $("d-note").value = ""; NOTE = null; drawNote();
     if (slots[0]) $("d-time").value = fmt(slots[0].min);
     syncDirect();
   }
