@@ -18,10 +18,12 @@ if (!/^[A-Z0-9-]{4,20}$/.test(body.code)) return json({ ok: false, reason: "bad 
 let unchecked = false;
 try {
 const key = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY") || "";
-const path = body.kind === "inquiry"
-  ? "inquiries?select=inquiry_code&inquiry_code=ilike." + encodeURIComponent(body.code)
-  : "requests?select=venue_name_raw,party_size&lookup_code=ilike." + encodeURIComponent(body.code);
-const r = await fetch(Deno.env.get("SUPABASE_URL") + "/rest/v1/" + path + "&limit=1", { headers: { apikey: key, Authorization: "Bearer " + key } });
+const rest = Deno.env.get("SUPABASE_URL") + "/rest/v1/";
+const auth = { apikey: key, Authorization: "Bearer " + key };
+// inquiries 표는 service_role도 직접 읽을 수 없어 get_inquiry 함수로 확인한다.
+const r = body.kind === "inquiry"
+  ? await fetch(rest + "rpc/get_inquiry", { method: "POST", headers: { ...auth, "Content-Type": "application/json" }, body: JSON.stringify({ p_code: body.code }) })
+  : await fetch(rest + "requests?select=venue_name_raw,party_size&lookup_code=ilike." + encodeURIComponent(body.code) + "&limit=1", { headers: auth });
 if (!r.ok) throw new Error("db " + r.status);
 const rows = await r.json();
 if (!rows.length) return json({ ok: false, reason: "unknown code" });
